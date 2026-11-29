@@ -88,7 +88,9 @@ export const load = (async (event) => {
     const pdsEndpoint = didDocument?.service?.find(
       (s) => s.id === '#atproto_pds',
     )?.serviceEndpoint
-    if (pdsEndpoint && typeof pdsEndpoint === 'string' && pdsEndpoint.includes('.bsky.')) {
+    if (typeof pdsEndpoint !== 'string') {
+      mushroom = undefined
+    } else if (pdsEndpoint.includes('.bsky.')) {
       mushroom = new URL(pdsEndpoint).hostname.split('.')[0]
     } else {
       mushroom = pdsEndpoint
