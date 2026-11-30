@@ -82,8 +82,7 @@ export class AgentController {
 			toCheck: followsToCheck.length,
 		})
 
-		const results = await sidequest(followsToCheck, didFollow)
-		// log.info(`results`, results.length)
+		await sidequest(followsToCheck, didFollow)
 
 		// CHART
 		const now = new Date()
@@ -172,7 +171,7 @@ const getFollows = async (did: string, didFollow: string, withCheck = false) => 
 
 			globalcount += follows.nbRequest
 			console.info(`nbRequest`, { did, req: follows.nbRequest, tot: globalcount })
-			const follow = follows.records.at(-1)
+			const follow = follows.records.at(-1)!
 			if (withCheck) {
 				const ins = await repo(RecordFollower).upsert({
 					where: {

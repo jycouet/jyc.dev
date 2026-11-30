@@ -1,10 +1,6 @@
 <script lang="ts">
 	import { SqlController } from '$modules/sql/SqlController'
 
-	import type { PageData } from './$types'
-
-	let { data }: { data: PageData } = $props()
-
 	let sqlInput = $state(`SELECT * 
 FROM "bskyties" 
 ORDER BY "firstTimeHere" DESC

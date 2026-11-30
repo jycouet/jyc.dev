@@ -5,6 +5,8 @@
 
 	import { page } from '$app/state'
 
+	const REGEX_ISO_DURATION = /PT(\d+M)?(\d+S)?/
+
 	let { data } = $props()
 	let locale = $derived(page.data.locale)
 
@@ -53,7 +55,7 @@
 
 	function parseISOToTime(isoDuration: string) {
 		try {
-			const match = isoDuration.match(/PT(\d+M)?(\d+S)?/)
+			const match = isoDuration.match(REGEX_ISO_DURATION)
 			if (match) {
 				const minutes = match[1] ? parseInt(match[1]) : 0
 				const seconds = match[2] ? parseInt(match[2]) : 0

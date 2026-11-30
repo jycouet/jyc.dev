@@ -59,10 +59,8 @@ export const GET: RequestHandler = async ({ fetch }) => {
 	let totalProcessed = 0
 	let hasMore = true
 	const batchSize = 1000
-	let i = 0
 
 	while (hasMore) {
-		i++
 		loopStartTime = Date.now()
 
 		let emptyResponseCount = 0
@@ -110,7 +108,6 @@ export const GET: RequestHandler = async ({ fetch }) => {
 
 		if (emptyResponseCount === maxEmptyResponses) {
 			console.info(`No records found after ${maxEmptyResponses} attempts`)
-			hasMore = false
 			break
 		}
 
@@ -187,11 +184,10 @@ export const GET: RequestHandler = async ({ fetch }) => {
 			])
 		}
 
-		cursor = records.at(-1)?.createdAt
+		cursor = records.at(-1)?.createdAt ?? cursor
 
 		// Let's go out
 		if (records.length < 100) {
-			hasMore = false
 			break
 		}
 	}

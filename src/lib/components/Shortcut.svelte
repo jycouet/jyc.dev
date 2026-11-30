@@ -28,7 +28,7 @@
 
 			// But we've traded that earlier complexity for needing to loop all of
 			// our bound key flags.
-			for (const [key, flag] of lookup) {
+			for (const flag of lookup.values()) {
 				// If any flag is `false`, we just early return to skip.
 				if (!flag) return
 			}

@@ -1,7 +1,9 @@
 import { defineParams } from '@sveltejs/kit/params'
 
+const REGEX_INT = /^\d+$/
+
 const matchInt = (param: string) => {
-	return /^\d+$/.test(param)
+	return REGEX_INT.test(param)
 }
 
 export const params = defineParams({

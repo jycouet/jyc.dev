@@ -1,10 +1,13 @@
 import { getFilesUnder, read } from '@kitql/internals'
 
+const REGEX_MD_EXT = /\.md$/
+const REGEX_FRONTMATTER = /^---([\s\S]*?)---/
+
 export const getMdsInfo = () => {
 	const files = getFilesUnder('./src/lib/content').reverse()
 
 	return files.map((file) => {
-		return { link_under_blog: file.replace(/\.md$/, '') }
+		return { link_under_blog: file.replace(REGEX_MD_EXT, '') }
 	})
 }
 
@@ -21,8 +24,7 @@ export const getMdInfo = (link_under_blog: string) => {
 }
 
 const extractMarkdownInfo = (markdown: string) => {
-	const charactersBetweenGroupedHyphens = /^---([\s\S]*?)---/
-	const metadataMatched = markdown.match(charactersBetweenGroupedHyphens)
+	const metadataMatched = markdown.match(REGEX_FRONTMATTER)
 	const metadata = metadataMatched?.[1]
 
 	if (!metadata) {

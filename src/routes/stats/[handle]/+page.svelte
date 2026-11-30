@@ -18,6 +18,8 @@
 	import { route } from '#lib/ROUTES.js'
 
 	import RowStarterPack from '../wolf/RowStarterPack.svelte'
+
+	const REGEX_PROTOCOL = /^https?:\/\//
 	import type { PageData } from './$types'
 	import JsonStyle from './JsonStyle.svelte'
 
@@ -267,7 +269,7 @@
 			if (part.content.startsWith(`https://${data.handle}`)) {
 				return ` <a href="${part.content}" 
         class="text-secondary hover:underline" 
-        target="_blank">${part.content.replace(/^https?:\/\//, '')}</a> `
+        target="_blank">${part.content.replace(REGEX_PROTOCOL, '')}</a> `
 			} else if (part.content.startsWith('https://github.com')) {
 				return ` <a href="${part.content}" 
         class="text-white hover:underline" 
@@ -285,7 +287,7 @@
 			} else {
 				return ` <a href="${part.content}" 
         class="text-white hover:underline" 
-        target="_blank">${part.content.replace(/^https?:\/\//, '')}</a> `
+        target="_blank">${part.content.replace(REGEX_PROTOCOL, '')}</a> `
 			}
 		}
 	}
