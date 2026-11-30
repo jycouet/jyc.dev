@@ -5,7 +5,7 @@ services:
     repo: https://github.com/jycouet/jyc.dev
     region: oregon
     branch: main
-    buildCommand: npm i -g pnpm@9.0.1; pnpm install --production=false; pnpm build
+    buildCommand: npm i -g pnpm@11.28.6; pnpm install --production=false; pnpm build
     startCommand: pnpm start
     numInstances: 1
     domains:
@@ -14,7 +14,7 @@ services:
     healthCheckPath: /api/healthz
     envVars:
       - key: NODE_VERSION
-        value: 22.11.0
+        value: '22'
       - key: NODE_OPTIONS
         value: --max_old_space_size=4096
       - key: TZ
