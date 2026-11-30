@@ -67,7 +67,7 @@ import { repo } from 'remult'
 import { User } from '$shared/entities/user'
 
 const sales = await repo(User).find({
-  where: { isSale: true }
+	where: { isSale: true },
 })
 ```
 
@@ -75,8 +75,8 @@ I can also work with relations, like
 
 ```ts
 const sales = await repo(User).find({
-  where: { isSale: true },
-  include: { orders: true }
+	where: { isSale: true },
+	include: { orders: true },
 })
 ```
 
@@ -105,7 +105,7 @@ import { repo } from 'remult'
 import { User } from '$shared/entities/user'
 
 const sales = await repo(User).find({
-  where: { isSale: true }
+	where: { isSale: true },
 })
 ```
 
@@ -165,13 +165,13 @@ Example:
 
 ```ts
 @Entity('salaries', {
-  // All users authenticated can see salaries
-  allowApiRead: Allow.authenticated,
-  // SUPER_ADMIN can edit salaries (so better be friend with SUPER_ADMIN!)
-  allowApiCrud: Role.SUPER_ADMIN
+	// All users authenticated can see salaries
+	allowApiRead: Allow.authenticated,
+	// SUPER_ADMIN can edit salaries (so better be friend with SUPER_ADMIN!)
+	allowApiCrud: Role.SUPER_ADMIN,
 })
 export class Salary {
-  // ...
+	// ...
 }
 ```
 

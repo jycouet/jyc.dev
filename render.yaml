@@ -1,37 +1,37 @@
 services:
-  - type: web
-    name: jyc.dev
-    env: node
-    repo: https://github.com/jycouet/jyc.dev
-    region: oregon
-    branch: main
-    buildCommand: npm i -g pnpm@9.0.1; pnpm install --production=false; pnpm build
-    startCommand: pnpm start
-    numInstances: 1
-    domains:
-      - jyc.dev
-      - skyzoo.blue
-    healthCheckPath: /api/healthz
-    envVars:
-      - key: NODE_VERSION
-        value: 22.11.0
-      - key: NODE_OPTIONS
-        value: --max_old_space_size=4096
-      - key: TZ
-        value: utc
-      - key: NODE_ENV
-        value: production
-      # - key: PORT
-      #   value: 10000
-      - fromGroup: jyc-dev
-      - key: DATABASE_URL
-        fromDatabase:
-          name: jyc-dev-db
-          property: connectionString
+ - type: web
+   name: jyc.dev
+   env: node
+   repo: https://github.com/jycouet/jyc.dev
+   region: oregon
+   branch: main
+   buildCommand: npm i -g pnpm@9.0.1; pnpm install --production=false; pnpm build
+   startCommand: pnpm start
+   numInstances: 1
+   domains:
+    - jyc.dev
+    - skyzoo.blue
+   healthCheckPath: /api/healthz
+   envVars:
+    - key: NODE_VERSION
+      value: 24.22.1
+    - key: NODE_OPTIONS
+      value: --max_old_space_size=4096
+    - key: TZ
+      value: utc
+    - key: NODE_ENV
+      value: production
+    # - key: PORT
+    #   value: 10000
+    - fromGroup: jyc-dev
+    - key: DATABASE_URL
+      fromDatabase:
+       name: jyc-dev-db
+       property: connectionString
 
 databases:
-  - name: jyc-dev-db
-    databaseName: main_db
-    region: oregon
-    plan: Basic-256mb
-    diskSizeGB: 10
+ - name: jyc-dev-db
+   databaseName: main_db
+   region: oregon
+   plan: Basic-256mb
+   diskSizeGB: 10

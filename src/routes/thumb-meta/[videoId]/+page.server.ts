@@ -1,65 +1,65 @@
 import { redirect } from '@sveltejs/kit'
+import { fetchImageAsBase64 } from '#lib'
 import { google } from 'googleapis'
 
 import { cyan, green, Log } from '@kitql/helpers'
 
-import { DISCORD_WEBHOOK_URL, YOUTUBE_API_KEY } from '$env/static/private'
-import { dev } from '$app/environment'
-
-import { fetchImageAsBase64 } from '$lib'
+import { dev } from '$app/env'
+import { DISCORD_WEBHOOK_URL, YOUTUBE_API_KEY } from '$app/env/private'
 
 import type { PageServerLoad } from './$types'
 
 const log = new Log('jyc.dev')
 
 export const load = (async ({ fetch, params }) => {
-  const initData = await getVideoViews(params.videoId)
+	const initData = await getVideoViews(params.videoId)
 
-  return {
-    ...initData,
-    blob: await fetchImageAsBase64(
-      initData.snippet.thumbnails.maxres?.url ?? initData.snippet.thumbnails.standard?.url,
-    ),
-  }
+	return {
+		...initData,
+		blob: await fetchImageAsBase64(
+			initData.snippet.thumbnails.maxres?.url ?? initData.snippet.thumbnails.standard?.url,
+		),
+	}
 }) satisfies PageServerLoad
 
 const youtube = google.youtube({ version: 'v3', auth: YOUTUBE_API_KEY })
 
 async function getVideoViews(videoId: string) {
-  try {
-    const response = await youtube.videos.list({
-      // @ts-ignore
-      id: videoId,
-      part: 'snippet,statistics,contentDetails',
-    })
+	try {
+		const response = await youtube.videos.list({
+			// @ts-ignore
+			id: videoId,
+			part: 'snippet,statistics,contentDetails',
+		})
 
-    // @ts-ignore
-    if (response.data.items && response.data.items.length > 0) {
-      // @ts-ignore
-      const views = response.data.items[0].statistics?.viewCount
+		// @ts-ignore
+		if (response.data.items && response.data.items.length > 0) {
+			// @ts-ignore
+			const views = response.data.items[0].statistics?.viewCount
 
-      const ytUrl = `https://www.youtube.com/watch?v=${videoId}`
-      log.success(`${cyan(ytUrl)} has ${green(views)} views`)
+			const ytUrl = `https://www.youtube.com/watch?v=${videoId}`
 
-      if (!dev) {
-        fetch(DISCORD_WEBHOOK_URL, {
-          method: `POST`,
-          headers: {
-            'Content-Type': `application/json`,
-          },
-          body: JSON.stringify({
-            content: `New search: \`${ytUrl}\` has ${views} views`,
-          }),
-        })
-      }
+			log.success(`${cyan(ytUrl)} has ${green(views)} views`)
 
-      // @ts-ignore
-      return response.data.items[0]
-    } else {
-      redirect(303, '/thumb-meta')
-    }
-  } catch (error) {
-    log.error(error)
-    redirect(303, '/thumb-meta')
-  }
+			if (!dev) {
+				fetch(DISCORD_WEBHOOK_URL, {
+					method: `POST`,
+					headers: {
+						'Content-Type': `application/json`,
+					},
+					body: JSON.stringify({
+						content: `New search: \`${ytUrl}\` has ${views} views`,
+					}),
+				})
+			}
+
+			// @ts-ignore
+			return response.data.items[0]
+		} else {
+			redirect(303, '/thumb-meta')
+		}
+	} catch (error) {
+		log.error(error)
+		redirect(303, '/thumb-meta')
+	}
 }
