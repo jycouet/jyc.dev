@@ -79,6 +79,9 @@
     "vitest": "^5.1.2"
   },
   "packageManager": "pnpm@11.28.6",
+  "engines": {
+    "node": ">=22.17"
+  },
   "imports": {
     "#lib": "./src/lib/index.js",
     "#lib/*": "./src/lib/*"

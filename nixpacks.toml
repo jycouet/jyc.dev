@@ -1,0 +1,21 @@
+# Explicit pins win over the node provider (and Coolify's NIXPACKS_NODE_VERSION).
+[phases.setup]
+nixPkgs = ['nodejs_24']
+# nixos-25.11, nodejs_24 = 24.18.0
+nixpkgsArchive = 'b6018f87da91d19d0ab4cf979885689b469cdd41'
+
+[phases.install]
+# pnpm from npm, not corepack (too old for pnpm 11 signing keys) nor the nix store.
+paths = ['/root/.pnpm-cli/bin', '...']
+cmds = [
+	'npm i -g --prefix /root/.pnpm-cli pnpm@11.28.6',
+	# vite/kit are devDependencies and pnpm 11 ignores NPM_CONFIG_PRODUCTION
+	'pnpm i --frozen-lockfile --prod=false',
+]
+cacheDirectories = ['/root/.local/share/pnpm/store']
+
+[phases.build]
+cmds = ['pnpm run build']
+
+[start]
+cmd = 'pnpm run start'
