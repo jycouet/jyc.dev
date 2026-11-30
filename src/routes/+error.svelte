@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { route } from '#lib/ROUTES.ts'
-
 	import { page } from '$app/state'
+
+	import { route } from '#lib/ROUTES.ts'
 </script>
 
 <div class="flex min-h-screen flex-col items-center justify-center bg-base-100">

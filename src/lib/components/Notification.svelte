@@ -1,7 +1,8 @@
 <script lang="ts">
+	import { fade } from 'svelte/transition'
+
 	import { route } from '#lib/ROUTES.ts'
 	import { notifications } from '#lib/stores/notifications.ts'
-	import { fade } from 'svelte/transition'
 
 	import Avatar from './Avatar.svelte'
 </script>

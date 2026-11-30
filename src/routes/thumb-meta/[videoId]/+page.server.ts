@@ -1,11 +1,12 @@
 import { redirect } from '@sveltejs/kit'
-import { fetchImageAsBase64 } from '#lib'
 import { google } from 'googleapis'
 
 import { cyan, green, Log } from '@kitql/helpers'
 
 import { dev } from '$app/env'
 import { DISCORD_WEBHOOK_URL, YOUTUBE_API_KEY } from '$app/env/private'
+
+import { fetchImageAsBase64 } from '#lib'
 
 import type { PageServerLoad } from './$types'
 

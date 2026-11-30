@@ -1,6 +1,5 @@
 <script lang="ts">
 	import '../app.css'
-
 	import posthog from 'posthog-js'
 
 	import { PUBLIC_POSTHOG_KEY } from '$app/env/public'

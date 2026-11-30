@@ -90,7 +90,9 @@ export const listRecords = async (
 				}
 				return res.json()
 			} catch (error) {
-				throw new Error(`${repo} | ${collection} | Failed to list records(decode): ${error}`)
+				throw new Error(`${repo} | ${collection} | Failed to list records(decode): ${error}`, {
+					cause: error,
+				})
 			}
 		},
 		{

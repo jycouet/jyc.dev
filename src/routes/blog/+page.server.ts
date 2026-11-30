@@ -1,7 +1,7 @@
 import { AtUri } from '@atproto/syntax'
-import { getMdInfo, getMdsInfo } from '#lib/mdInfos.ts'
 
 import { didToPds, listRecords } from '$modules/at/helper'
+import { getMdInfo, getMdsInfo } from '#lib/mdInfos.ts'
 
 export const load = async (event) => {
 	const mds = getMdsInfo().map((file) => {

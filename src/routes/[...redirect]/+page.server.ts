@@ -1,4 +1,5 @@
 import { redirect } from '@sveltejs/kit'
+
 import { route } from '#lib/ROUTES.ts'
 
 import type { PageServerLoad } from './$types'

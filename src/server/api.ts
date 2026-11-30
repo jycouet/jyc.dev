@@ -143,14 +143,15 @@ export const api = remultSveltekit({
 	},
 })
 
-const execute = async (sql: string) => {
+// Ad-hoc migration helpers, called from the commented snippets above.
+export const execute = async (sql: string) => {
 	try {
 		// @ts-ignore
 		await dataProvider.execute(sql)
 	} catch (error) {}
 }
 
-const upsertIndex = async <T>(ent: ClassType<T>, field: keyof T) => {
+export const upsertIndex = async <T>(ent: ClassType<T>, field: keyof T) => {
 	const db = await dbNamesOf(ent)
 	const r = repo(ent)
 	const f = r.fields[field] as FieldMetadata<T, keyof T>

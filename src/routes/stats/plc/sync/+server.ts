@@ -59,10 +59,8 @@ export const GET: RequestHandler = async ({ fetch }) => {
 	let totalProcessed = 0
 	let hasMore = true
 	const batchSize = 1000
-	let i = 0
 
 	while (hasMore) {
-		i++
 		loopStartTime = Date.now()
 
 		let emptyResponseCount = 0
@@ -110,7 +108,6 @@ export const GET: RequestHandler = async ({ fetch }) => {
 
 		if (emptyResponseCount === maxEmptyResponses) {
 			console.info(`No records found after ${maxEmptyResponses} attempts`)
-			hasMore = false
 			break
 		}
 
@@ -126,7 +123,7 @@ export const GET: RequestHandler = async ({ fetch }) => {
 			})
 
 			const toInsert = createdRecords
-				.filter((c) => !exiting.find((e) => e.did === c.did))
+				.filter((c) => !exiting.some((e) => e.did === c.did))
 				.map((record) => {
 					const service =
 						record.operation.service ||
@@ -187,11 +184,10 @@ export const GET: RequestHandler = async ({ fetch }) => {
 			])
 		}
 
-		cursor = records[records.length - 1]?.createdAt
+		cursor = records.at(-1)?.createdAt ?? cursor
 
 		// Let's go out
 		if (records.length < 100) {
-			hasMore = false
 			break
 		}
 	}

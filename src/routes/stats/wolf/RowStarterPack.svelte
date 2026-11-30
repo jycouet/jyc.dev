@@ -1,9 +1,8 @@
 <script lang="ts">
-	import Avatar from '#lib/components/Avatar.svelte'
-	import { route } from '#lib/ROUTES.ts'
-
 	import { parseUri } from '$modules/at/helper'
 	import type { StarterPack } from '$modules/at/StarterPack'
+	import Avatar from '#lib/components/Avatar.svelte'
+	import { route } from '#lib/ROUTES.ts'
 
 	interface Props {
 		pack: StarterPack

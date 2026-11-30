@@ -1,5 +1,3 @@
-import { fetchImageAsBase64 } from '#lib'
-
 import { BackendMethod, repo } from 'remult'
 
 import {
@@ -16,6 +14,7 @@ import { RecordPlc, RecordPlcStats } from '$modules/at/RecordPlc'
 import { GlobalKey, KeyValue } from '$modules/global/Entities'
 import { LogHandleFollow } from '$modules/logs/LogHandleFollow'
 import { LogHandleStats } from '$modules/logs/LogHandleStats'
+import { fetchImageAsBase64 } from '#lib'
 
 interface ActivityCounts {
 	yesterday: number

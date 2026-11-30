@@ -1,11 +1,11 @@
 import { Agent, CredentialSession } from '@atproto/api'
 import { fail, redirect, type Actions } from '@sveltejs/kit'
-import { route } from '#lib/ROUTES.ts'
 
 import { repo } from 'remult'
 
 import { AppUser } from '$modules/auth/Entities'
 import { createSession, generateSessionToken, setSessionTokenCookie } from '$modules/auth/lucia'
+import { route } from '#lib/ROUTES.ts'
 
 import type { PageServerLoad } from './$types'
 

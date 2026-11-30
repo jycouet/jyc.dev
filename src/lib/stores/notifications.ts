@@ -13,7 +13,6 @@ export type Notification = {
 
 function createNotificationStore() {
 	const { subscribe, update } = writable<Notification[]>([])
-	const nextId = 0
 
 	return {
 		subscribe,

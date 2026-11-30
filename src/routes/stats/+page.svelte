@@ -1,10 +1,5 @@
 <script lang="ts">
 	import type { ProfileViewBasic } from '@atproto/api/dist/client/types/app/bsky/actor/defs'
-	import avatarDefault from '#lib/assets/avatar-default.jpg'
-	import og from '#lib/assets/og-insights.png'
-	import Og from '#lib/components/Og.svelte'
-	import Shortcut from '#lib/components/Shortcut.svelte'
-	import { route } from '#lib/ROUTES.ts'
 	import { BarChart } from 'layerchart'
 	import { queryParameters } from 'sveltekit-search-params'
 
@@ -14,6 +9,11 @@
 
 	import { AgentController } from '$modules/at/AgentController'
 	import { LogHandleStats } from '$modules/logs/LogHandleStats'
+	import avatarDefault from '#lib/assets/avatar-default.jpg'
+	import og from '#lib/assets/og-insights.png'
+	import Og from '#lib/components/Og.svelte'
+	import Shortcut from '#lib/components/Shortcut.svelte'
+	import { route } from '#lib/ROUTES.ts'
 
 	const description = `Assigns you a Bluesky animal based on your recent activity, 
   find out when you joined the platform (in what what position, even if you didn't make the 10 million event), 

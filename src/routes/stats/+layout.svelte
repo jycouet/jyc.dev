@@ -1,4 +1,11 @@
 <script lang="ts">
+	import { onDestroy } from 'svelte'
+
+	import { remult } from 'remult'
+
+	import { page } from '$app/state'
+
+	import { LogHandleStats } from '$modules/logs/LogHandleStats'
 	import Avatar from '#lib/components/Avatar.svelte'
 	import Notification from '#lib/components/Notification.svelte'
 	import ArrowLeft from '#lib/icons/ArrowLeft.svelte'
@@ -7,13 +14,6 @@
 	import { route } from '#lib/ROUTES.ts'
 	import { sponsors } from '#lib/sponsors.ts'
 	import { notifications } from '#lib/stores/notifications.ts'
-	import { onDestroy } from 'svelte'
-
-	import { remult } from 'remult'
-
-	import { page } from '$app/state'
-
-	import { LogHandleStats } from '$modules/logs/LogHandleStats'
 
 	import type { LayoutData } from './$types'
 

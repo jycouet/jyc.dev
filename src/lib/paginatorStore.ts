@@ -13,7 +13,7 @@ export function paginatorStore<T>(
 	const query = (o: QueryOptions<T>) => r.query(o)
 	let paginator: PaginatorOf<typeof query>
 
-	const { subscribe, set, update } = writable<{
+	const { subscribe, update } = writable<{
 		items: T[]
 		// TODO
 		aggregates?: {

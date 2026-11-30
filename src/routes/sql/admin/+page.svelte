@@ -1,10 +1,6 @@
 <script lang="ts">
 	import { SqlController } from '$modules/sql/SqlController'
 
-	import type { PageData } from './$types'
-
-	let { data }: { data: PageData } = $props()
-
 	let sqlInput = $state(`SELECT * 
 FROM "bskyties" 
 ORDER BY "firstTimeHere" DESC
@@ -144,8 +140,7 @@ LIMIT 50
 				bind:value={sqlInput}
 				class="textarea textarea-bordered h-32 font-mono"
 				placeholder="Enter SQL command..."
-				disabled={isLoading}
-			></textarea>
+				disabled={isLoading}></textarea>
 		</div>
 
 		<button type="submit" class="btn btn-primary" disabled={isLoading}>
