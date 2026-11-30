@@ -12,10 +12,5 @@ minimumReleaseAgeExclude:
   - remult
   - vite-plugin-kit-routes
 
-# kitql-lint expects eslint / prettier plugins at the root, as pnpm 9 hoisted them.
-publicHoistPattern:
-  - '*eslint*'
-  - '*prettier*'
-
 # Run package.json scripts with pnpm's portable shell, so `TZ=UTC vite dev` works in cmd.exe too.
 shellEmulator: true
