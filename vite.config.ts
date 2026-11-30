@@ -1,6 +1,7 @@
 import { asyncTransform } from '@sheepdog/svelte/vite'
 import adapter from '@sveltejs/adapter-node'
 import { sveltekit } from '@sveltejs/kit/vite'
+import { svelteDevtools } from '@sveltejs/vite-devtools-svelte'
 import { vitePreprocess } from '@sveltejs/vite-plugin-svelte'
 import type { KIT_ROUTES } from '#lib/ROUTES.ts'
 import { defineConfig } from 'vite'
@@ -12,6 +13,7 @@ import { getProfile } from './src/modules/at/agentHelper'
 
 export default defineConfig({
 	plugins: [
+		svelteDevtools(),
 		sveltekit({
 			// Consult https://kit.svelte.dev/docs/integrations#preprocessors
 			// for more information about preprocessors
@@ -109,4 +111,5 @@ export default defineConfig({
 			},
 		},
 	],
+	devtools: { apply: 'serve', clientAuth: true },
 })
