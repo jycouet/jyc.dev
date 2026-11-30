@@ -88,10 +88,12 @@ export const load = (async (event) => {
 
 		// Extract mushroom name from PDS endpoint (always, as PDS can change)
 		const pdsEndpoint = didDocument?.service?.find((s) => s.id === '#atproto_pds')?.serviceEndpoint
-		if (pdsEndpoint && typeof pdsEndpoint === 'string' && pdsEndpoint.includes('.bsky.')) {
+		if (typeof pdsEndpoint !== 'string') {
+			mushroom = undefined
+		} else if (pdsEndpoint.includes('.bsky.')) {
 			mushroom = new URL(pdsEndpoint).hostname.split('.')[0]
 		} else {
-			mushroom = typeof pdsEndpoint === 'string' ? pdsEndpoint : undefined
+			mushroom = pdsEndpoint
 		}
 
 		const toUpdate = {

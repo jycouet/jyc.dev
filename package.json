@@ -63,7 +63,7 @@
     "posthog-node": "4.2.1",
     "prettier": "^3.8.1",
     "qrcode": "^1.5.4",
-    "remult": "3.4.2",
+    "remult": "3.5.0-next.3",
     "remult-kit": "0.0.3",
     "svelte": "5.59.2",
     "svelte-check": "^4.7.5",

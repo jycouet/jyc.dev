@@ -1,4 +1,4 @@
-import { remult, repo } from 'remult'
+import { RestDataProvider, withRemult } from 'remult'
 
 import type { LatestGlobalStats } from '$modules/at/AtController'
 import { GlobalKey, KeyValue } from '$modules/global/Entities'
@@ -6,8 +6,10 @@ import { GlobalKey, KeyValue } from '$modules/global/Entities'
 import type { PageLoad } from './$types'
 
 export const load = (async (event) => {
-	remult.useFetch(event.fetch)
-	const kv = await repo(KeyValue).findFirst({ key: GlobalKey.LATEST_GLOBAL_STATS })
+	const kv = await withRemult(
+		(remult) => remult.repo(KeyValue).findFirst({ key: GlobalKey.LATEST_GLOBAL_STATS }),
+		{ dataProvider: new RestDataProvider(() => ({ httpClient: event.fetch })) },
+	)
 	if (!kv) {
 		return
 	}
