@@ -1,7 +1,7 @@
 <script lang="ts">
-	import fav from '#lib/assets/favicon.svg'
-
 	import { page } from '$app/state'
+
+	import fav from '#lib/assets/favicon.svg'
 
 	// import og from '#lib/assets/og.png'
 

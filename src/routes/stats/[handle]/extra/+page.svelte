@@ -1,7 +1,5 @@
 <script lang="ts">
 	import { PeriodType } from '@layerstack/utils'
-	import og from '#lib/assets/og-punches.png'
-	import Og from '#lib/components/Og.svelte'
 	import { Area, AreaChart, LinearGradient, Tooltip } from 'layerchart'
 
 	import { remult, type UserInfo } from 'remult'
@@ -9,6 +7,8 @@
 	import { page } from '$app/state'
 
 	import { AgentController } from '$modules/at/AgentController'
+	import og from '#lib/assets/og-punches.png'
+	import Og from '#lib/components/Og.svelte'
 
 	type ResolvedType<T> = T extends Promise<infer R> ? R : T
 

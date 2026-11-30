@@ -1,6 +1,7 @@
 <script lang="ts">
-	import Download from '#lib/icons/Download.svelte'
 	import { toPng } from 'html-to-image'
+
+	import Download from '#lib/icons/Download.svelte'
 
 	interface Props {
 		disabled: boolean

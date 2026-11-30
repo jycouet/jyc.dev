@@ -1,9 +1,10 @@
 import { Agent } from '@atproto/api'
 import type { ProfileView } from '@atproto/api/dist/client/types/app/bsky/actor/defs'
-import { sponsors } from '#lib/sponsors.ts'
 
 import { BackendMethod, repo } from 'remult'
 import { green, Log } from '@kitql/helpers'
+
+import { sponsors } from '#lib/sponsors.ts'
 
 import { getProfile } from './agentHelper'
 import { didToPds, listRecordsAll } from './helper'
@@ -171,7 +172,7 @@ const getFollows = async (did: string, didFollow: string, withCheck = false) => 
 
 			globalcount += follows.nbRequest
 			console.info(`nbRequest`, { did, req: follows.nbRequest, tot: globalcount })
-			const follow = follows.records[follows.records.length - 1]
+			const follow = follows.records.at(-1)
 			if (withCheck) {
 				const ins = await repo(RecordFollower).upsert({
 					where: {

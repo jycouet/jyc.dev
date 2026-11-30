@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { AtController } from '$modules/at/AtController'
 	import { createBSkyIntent } from '#lib'
 	import og from '#lib/assets/og-squirrel.png'
 	import Avatar from '#lib/components/Avatar.svelte'
@@ -6,8 +7,6 @@
 	import ScreenshotDownload from '#lib/components/ScreenshotDownload.svelte'
 	import { route } from '#lib/ROUTES.ts'
 	import { LSContext } from '#lib/stores/LSContext.ts'
-
-	import { AtController } from '$modules/at/AtController'
 
 	import JsonStyle from '../JsonStyle.svelte'
 	import type { PageData } from './$types'

@@ -1,13 +1,13 @@
 <script lang="ts">
 	// import { format, PeriodType } from '@layerstack/utils'
 	import { PeriodType } from '@layerstack/utils'
-	import og from '#lib/assets/og-whale.png'
-	import Avatar from '#lib/components/Avatar.svelte'
-	import Og from '#lib/components/Og.svelte'
 	import { Area, AreaChart, Brush, LinearGradient, Tooltip } from 'layerchart'
 	import { fade } from 'svelte/transition'
 
 	import { type LatestGlobalStats } from '$modules/at/AtController'
+	import og from '#lib/assets/og-whale.png'
+	import Avatar from '#lib/components/Avatar.svelte'
+	import Og from '#lib/components/Og.svelte'
 
 	const description = 'Global statistics on Bluesky usage'
 

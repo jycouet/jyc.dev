@@ -1,14 +1,14 @@
 <script lang="ts">
 	import { task } from '@sheepdog/svelte'
-	import og from '#lib/assets/og-wolf.png'
-	import Og from '#lib/components/Og.svelte'
-	import { paginatorStore } from '#lib/paginatorStore.ts'
-	import { containsWords } from '#lib/remultHelper.ts'
 	import { queryParameters } from 'sveltekit-search-params'
 
 	import { sleep } from '@kitql/helpers'
 
 	import { StarterPack } from '$modules/at/StarterPack'
+	import og from '#lib/assets/og-wolf.png'
+	import Og from '#lib/components/Og.svelte'
+	import { paginatorStore } from '#lib/paginatorStore.ts'
+	import { containsWords } from '#lib/remultHelper.ts'
 
 	import RowStarterPack from './RowStarterPack.svelte'
 

@@ -126,7 +126,7 @@ export const GET: RequestHandler = async ({ fetch }) => {
 			})
 
 			const toInsert = createdRecords
-				.filter((c) => !exiting.find((e) => e.did === c.did))
+				.filter((c) => !exiting.some((e) => e.did === c.did))
 				.map((record) => {
 					const service =
 						record.operation.service ||
@@ -187,7 +187,7 @@ export const GET: RequestHandler = async ({ fetch }) => {
 			])
 		}
 
-		cursor = records[records.length - 1]?.createdAt
+		cursor = records.at(-1)?.createdAt
 
 		// Let's go out
 		if (records.length < 100) {

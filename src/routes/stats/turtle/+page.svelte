@@ -1,13 +1,12 @@
 <script lang="ts">
-	import og from '#lib/assets/og-turtle.png'
-	import Avatar from '#lib/components/Avatar.svelte'
-	import Og from '#lib/components/Og.svelte'
-	import { route } from '#lib/ROUTES.ts'
-
 	import { goto } from '$app/navigation'
 	import { page } from '$app/state'
 
 	import { AgentController } from '$modules/at/AgentController'
+	import og from '#lib/assets/og-turtle.png'
+	import Avatar from '#lib/components/Avatar.svelte'
+	import Og from '#lib/components/Og.svelte'
+	import { route } from '#lib/ROUTES.ts'
 
 	const description = 'Get permanent links for Bluesky posts'
 	let postUrl = $state('')
