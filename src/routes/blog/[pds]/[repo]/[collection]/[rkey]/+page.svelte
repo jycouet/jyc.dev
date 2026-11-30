@@ -1,16 +1,16 @@
 <script lang="ts">
-  import SvelteMarkdown from 'svelte-markdown'
+	import SvelteMarkdown from 'svelte-markdown'
 
-  let { data } = $props()
+	let { data } = $props()
 </script>
 
 <div class="flex items-center justify-between">
-  <h2 class="text-2xl text-primary">{data.title}</h2>
-  <a class="link link-secondary" href="https://whtwnd.com/jyc.dev" target="_blank"
-    >Check it on WhiteWind</a
-  >
+	<h2 class="text-2xl text-primary">{data.title}</h2>
+	<a class="link link-secondary" href="https://whtwnd.com/jyc.dev" target="_blank"
+		>Check it on WhiteWind</a
+	>
 </div>
 
 <article class="prose min-w-[800px]">
-  <SvelteMarkdown source={data.source} />
+	<SvelteMarkdown source={data.source} />
 </article>
