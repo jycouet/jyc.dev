@@ -3,30 +3,30 @@ import { Entity, Fields } from 'remult'
 import { Roles } from '$modules/auth/Roles'
 
 @Entity<LogHandleFollow>('log-handles-follows', {
-  allowApiCrud: Roles.admin,
-  defaultOrderBy: {
-    updatedAt: 'desc',
-  },
+	allowApiCrud: Roles.admin,
+	defaultOrderBy: {
+		updatedAt: 'desc',
+	},
 })
 export class LogHandleFollow {
-  @Fields.id()
-  id!: string
+	@Fields.id()
+	id!: string
 
-  @Fields.updatedAt()
-  updatedAt = new Date()
+	@Fields.updatedAt()
+	updatedAt = new Date()
 
-  @Fields.string({ required: true })
-  did!: string
+	@Fields.string({ required: true })
+	did!: string
 
-  @Fields.number()
-  tzOffset = -1
+	@Fields.number()
+	tzOffset = -1
 
-  @Fields.number()
-  execTime = -1
+	@Fields.number()
+	execTime = -1
 
-  @Fields.number()
-  nbRequests = -1
+	@Fields.number()
+	nbRequests = -1
 
-  @Fields.number()
-  nbFollow = -1
+	@Fields.number()
+	nbFollow = -1
 }
