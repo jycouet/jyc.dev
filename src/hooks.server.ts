@@ -6,6 +6,13 @@ import { handleProxies } from '@kitql/handles'
 
 import { api as handleRemult } from './server/api'
 
+// fetch already decoded the body: forwarding these headers would make the browser decode it again
+const tweakResponseHeaders = (headers: Headers) => {
+	headers.delete('content-encoding')
+	headers.delete('content-length')
+	return headers
+}
+
 export const handleRedirects: Handle = async ({ event, resolve }) => {
 	// Check the current path
 	const { pathname } = event.url
@@ -56,8 +63,8 @@ export const handle = sequence(
 	handleRedirects,
 	handleLang,
 	handleProxies([
-		['/posthog/static', { to: 'https://eu-assets.i.posthog.com/static' }],
-		['/posthog', { to: 'https://eu.i.posthog.com' }],
+		['/posthog/static', { to: 'https://eu-assets.i.posthog.com/static', tweakResponseHeaders }],
+		['/posthog', { to: 'https://eu.i.posthog.com', tweakResponseHeaders }],
 	]),
 	handleCors,
 	handleRemult,
