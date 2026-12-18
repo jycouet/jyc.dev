@@ -44,8 +44,8 @@
 	<h2>Status of This Memo</h2>
 	<p class="quiet">
 		This document is a <a href="https://pdsls.dev/{post.uri}">standard.site record</a> on the
-		atmosphere{#if post.bsky}, announced <a href={post.bsky}>on Bluesky</a>{/if}. Distribution of this
-		memo is unlimited.
+		atmosphere{#if post.bsky}, announced <a href={post.bsky}>there</a>{/if}. Distribution of this memo
+		is unlimited.
 	</p>
 </section>
 
@@ -73,9 +73,9 @@
 	<pre class="address">Jean-Yves Couet
 jyc.dev
 
-Bluesky: <a href="https://bsky.app/profile/jyc.dev">@jyc.dev</a>
-Source:  <a href={source}>{post.slug}.md</a>
-Words:  {post.words}{post.tags.length ? `\nTags:    ${post.tags.join(', ')}` : ''}</pre>
+Atmosphere: <a href="https://bsky.app/profile/jyc.dev">@jyc.dev</a>
+Source:     <a href={source}>{post.slug}.md</a>
+Words:      {post.words}{post.tags.length ? `\nTags:       ${post.tags.join(', ')}` : ''}</pre>
 </article>
 
 <nav class="pager" aria-label="Other memos">
