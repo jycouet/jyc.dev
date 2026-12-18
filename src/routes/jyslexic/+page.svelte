@@ -40,7 +40,7 @@
 
 <div class="jy">
 	<h1>jyslexic</h1>
-	<p class="sub">a reading font for jyc.dev, forked from OpenDyslexic Mono · v0.2</p>
+	<p class="sub">a reading font for jyc.dev, forked from OpenDyslexic Mono · v0.3</p>
 
 	<div class="memo">
 		<h2>Introduction</h2>
@@ -53,6 +53,9 @@
 
 		<h2>Changes</h2>
 		<ul>
+			<li>
+				v0.3: every foot ends at the same height, so tall ones (0, O, D, E) are as light as the rest.
+			</li>
 			<li>
 				v0.2: less space. Every character takes 0.62em, like the mono font, so switching keeps each line
 				in place. m, w, M, W and a few symbols got narrower to fit.

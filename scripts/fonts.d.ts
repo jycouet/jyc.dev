@@ -1,7 +1,7 @@
 // both libraries ship without types; only what scripts/jyslexic.ts touches
 declare module 'opentype.js' {
 	type Names = Record<string, { en: string }>
-	type Command = {
+	export type Command = {
 		type: string
 		x?: number
 		y?: number
