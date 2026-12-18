@@ -9,7 +9,6 @@ engineStrict: true
 # Packages we own: take their releases the day they ship.
 minimumReleaseAgeExclude:
  - '@kitql/*'
- - remult
  - vite-plugin-kit-routes
 
 # Run package.json scripts with pnpm's portable shell, so `TZ=UTC vite dev` works in cmd.exe too.

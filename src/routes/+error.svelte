@@ -4,19 +4,24 @@
 	import { route } from '#lib/ROUTES.ts'
 </script>
 
-<div class="flex min-h-screen flex-col items-center justify-center bg-base-100">
-	<div class="text-center">
-		<h1 class="mb-4 text-4xl font-black leading-none text-primary">{page.status}</h1>
+<svelte:head>
+	<title>{page.status === 404 ? 'Perdu ?' : page.status}</title>
+</svelte:head>
 
-		<p class="mb-12 text-4xl font-medium text-primary/80">
-			{page.error?.message || 'Something went wrong'}
-		</p>
+{#if page.status === 404}
+	<h1>Perdu sur l'Internet ?</h1>
+	<h2>Pas de panique, on va vous aider</h2>
+	<pre><strong>    * &lt;----- vous êtes ici</strong></pre>
+	<p><a href={route('/')}>back home</a> · <a href={route('/blog')}>blog</a></p>
+{:else}
+	<h1>{page.status}</h1>
+	<p>{page.error?.message}</p>
+	<p><a href={route('/')}>back home</a></p>
+{/if}
 
-		<a
-			href={route(`/stats`)}
-			class="hover:bg-primary-focus link link-secondary transform rounded-xl bg-primary px-8 py-4 text-lg text-primary-content shadow-lg transition-all duration-200 ease-in-out hover:-translate-y-0.5 hover:shadow-xl"
-		>
-			Go Home
-		</a>
-	</div>
-</div>
+<style>
+	pre {
+		background: none;
+		padding: 0;
+	}
+</style>

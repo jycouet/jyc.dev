@@ -1,4 +1,219 @@
-/* Write your global styles here, in PostCSS syntax */
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+:root {
+	--bg: #fff;
+	--fg: #111;
+	--muted: #666;
+	--line: #ddd;
+	--code: #f4f4f4;
+	--link: #0000ee;
+	--visited: #551a8b;
+	--tok-keyword: #a626a4;
+	--tok-string: #50a14f;
+	--tok-number: #b76b01;
+	color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme='light']) {
+		--bg: #111;
+		--fg: #e4e4e4;
+		--muted: #999;
+		--line: #333;
+		--code: #1c1c1c;
+		--link: #8ab4f8;
+		--visited: #c58af9;
+		--tok-keyword: #c678dd;
+		--tok-string: #98c379;
+		--tok-number: #d19a66;
+		color-scheme: dark;
+	}
+}
+
+:root[data-theme='dark'] {
+	--bg: #111;
+	--fg: #e4e4e4;
+	--muted: #999;
+	--line: #333;
+	--code: #1c1c1c;
+	--link: #8ab4f8;
+	--visited: #c58af9;
+	--tok-keyword: #c678dd;
+	--tok-string: #98c379;
+	--tok-number: #d19a66;
+	color-scheme: dark;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0 auto;
+	padding: 1rem 1.25rem 4rem;
+	max-width: 68ch;
+	background: var(--bg);
+	color: var(--fg);
+	font:
+		1.0625rem/1.6 system-ui,
+		-apple-system,
+		'Segoe UI',
+		sans-serif;
+	-webkit-font-smoothing: antialiased;
+}
+
+a {
+	color: var(--link);
+	text-underline-offset: 0.15em;
+}
+a:visited {
+	color: var(--visited);
+}
+
+h1,
+h2,
+h3 {
+	line-height: 1.25;
+	text-wrap: balance;
+}
+h1 {
+	font-size: 2rem;
+	margin: 2rem 0 0.25rem;
+}
+h2 {
+	font-size: 1.35rem;
+	margin-top: 2.25rem;
+}
+
+p,
+li {
+	text-wrap: pretty;
+}
+
+small,
+.muted {
+	color: var(--muted);
+}
+
+hr {
+	border: 0;
+	border-top: 1px solid var(--line);
+	margin: 2.5rem 0;
+}
+
+img,
+video {
+	max-width: 100%;
+	height: auto;
+}
+
+blockquote {
+	margin: 1.25rem 0;
+	padding-left: 1rem;
+	border-left: 3px solid var(--line);
+	color: var(--muted);
+}
+
+code,
+pre,
+kbd {
+	font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+	font-size: 0.9em;
+}
+:not(pre) > code {
+	background: var(--code);
+	padding: 0.1em 0.3em;
+	border-radius: 3px;
+}
+pre {
+	background: var(--code);
+	padding: 0.9rem 1rem;
+	overflow-x: auto;
+	line-height: 1.45;
+	border-radius: 4px;
+}
+.tok.keyword {
+	color: var(--tok-keyword);
+}
+.tok.string {
+	color: var(--tok-string);
+}
+.tok.number,
+.tok.boolean {
+	color: var(--tok-number);
+}
+.tok.comment {
+	color: var(--muted);
+	font-style: italic;
+}
+
+kbd {
+	border: 1px solid var(--line);
+	border-bottom-width: 2px;
+	border-radius: 3px;
+	padding: 0 0.35em;
+}
+
+table {
+	border-collapse: collapse;
+}
+th,
+td {
+	border: 1px solid var(--line);
+	padding: 0.3rem 0.6rem;
+	text-align: left;
+}
+
+details > summary {
+	cursor: pointer;
+	color: var(--muted);
+}
+
+button.link {
+	background: none;
+	border: 0;
+	padding: 0;
+	font: inherit;
+	color: var(--link);
+	text-decoration: underline;
+	text-underline-offset: 0.15em;
+	cursor: pointer;
+}
+
+ul.plain {
+	list-style: none;
+	padding: 0;
+}
+
+.tabular {
+	font-variant-numeric: tabular-nums;
+}
+
+/* konami */
+.y1999 body {
+	--bg: #c0c0c0;
+	--fg: #000;
+	--line: #808080;
+	background: var(--bg);
+	color: var(--fg);
+	font-family: 'Times New Roman', Times, serif;
+	--link: #0000ee;
+	--visited: #551a8b;
+	--muted: #333;
+	--code: #fff;
+}
+.y1999 body::before {
+	content: 'Best viewed in Netscape Navigator 4 at 800x600';
+	display: block;
+	text-align: center;
+	font-size: 0.8rem;
+	border: 2px outset #fff;
+	padding: 0.2rem;
+	margin-bottom: 1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	::view-transition-group(*),
+	::view-transition-old(*),
+	::view-transition-new(*) {
+		animation: none !important;
+	}
+}

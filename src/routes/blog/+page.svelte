@@ -1,7 +1,17 @@
 <script lang="ts">
-	import Timeline from '#lib/components/Timeline.svelte'
+	import PostList from '#lib/PostList.svelte'
 
 	let { data } = $props()
 </script>
 
-<Timeline items={data.mds}></Timeline>
+<svelte:head>
+	<title>blog · jyc.dev</title>
+	<meta name="description" content="Posts by Jean-Yves Couet, also on the atmosphere." />
+</svelte:head>
+
+<h1>Blog</h1>
+<p class="muted">
+	Each post is also a <a href="https://standard.site">standard.site</a> record on my PDS. Reactions come
+	from Bluesky.
+</p>
+<PostList posts={data.posts} />

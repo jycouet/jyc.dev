@@ -1,31 +1,16 @@
-import { redirect } from '@sveltejs/kit'
+import { error, redirect } from '@sveltejs/kit'
 
-import { route } from '#lib/ROUTES.ts'
+export const prerender = false
 
-import type { PageServerLoad } from './$types'
-
-export const load = (async ({ params, url }) => {
-	if (params.redirect.includes('youtube')) {
-		const videoId = url.searchParams.get('v')
-		redirect(302, route(`/thumb-meta/[videoId]`, { videoId: videoId ?? '' }))
-	} else if (params.redirect.includes('bsky.app')) {
-		console.info(`params.redirect`, params.redirect)
-		if (params.redirect.includes('/post/')) {
-			redirect(302, route(`/stats/turtle`, { postUrl: params.redirect }))
-		} else {
-			const handle = params.redirect.split('/').pop()
-			redirect(302, route(`/stats/[handle]`, { handle: handle ?? '' }))
-		}
-	} else {
-		if (url.host === 'localhost:5173') {
-			// Just for dev purposes
-			redirect(302, route(`/stats`))
-		} else if (url.host === 'jyc.dev') {
-			redirect(302, route(`/blog`))
-		} else {
-			redirect(302, route(`/stats`))
-		}
+// jyc.dev/<a bsky.app url> used to open its stats, they live on skyzoo.blue now
+export const load = ({ params, url }) => {
+	if (params.redirect.includes('bsky.app')) {
+		redirect(301, `https://skyzoo.blue/${params.redirect}${url.search}`, {
+			external: ['https://skyzoo.blue'],
+		})
 	}
-
-	return {}
-}) satisfies PageServerLoad
+	if (params.redirect.includes('youtube')) {
+		redirect(301, '/')
+	}
+	error(404, 'Not found')
+}
