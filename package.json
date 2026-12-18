@@ -15,7 +15,7 @@
     "preview": "vite preview",
     "start": "node build",
     "atproto:publish": "node scripts/atproto-publish.ts",
-    "font:jyslexic": "node scripts/jyslexic.ts"
+    "font:jyslexic": "node scripts/jyslexic.ts && oxfmt src/lib/fonts/jyslexic.chars.json"
   },
   "devDependencies": {
     "@atproto/api": "0.34.2",
