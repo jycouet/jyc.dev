@@ -7,6 +7,8 @@
 
 	let { data } = $props()
 
+	const NL = '\n'
+
 	let post = $derived(data.post)
 	let bskyUri = $derived(post.bsky && bskyUrlToUri(post.bsky))
 	let source = $derived(
@@ -73,7 +75,9 @@
 	<h2>Author's Address</h2>
 	<pre class="address">Atmosphere: <a href={profileUrl('jyc.dev')}>@jyc.dev</a>
 Source:     <a href={source}>{post.slug}.md</a>
-Words:      {post.words}{post.tags.length ? `\nTags:       ${post.tags.join(', ')}` : ''}</pre>
+Words:      {post.words}{#if post.tags.length}{NL}Tags:       {#each post.tags as tag, i (tag)}{i
+					? ', '
+					: ''}<a href={route('/blog/tag/[tag]', { tag })}>{tag}</a>{/each}{/if}</pre>
 </article>
 
 <nav class="pager" aria-label="Other memos">

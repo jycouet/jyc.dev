@@ -14,6 +14,9 @@ const PAGES = {
   "/blog/[slug]": (params: { slug: (string | number) }) => {
     return `/blog/${params['slug']}`
   },
+  "/blog/tag/[tag]": (params: { tag: (string | number) }) => {
+    return `/blog/tag/${params['tag']}`
+  },
   "/jyslexic": `/jyslexic`,
   "/projects": `/projects`
 }
@@ -149,9 +152,9 @@ export function route<T extends keyof AllTypes>(key: T, ...params: any[]): strin
 * ```
 */
 export type KIT_ROUTES = {
-  PAGES: { '/': never, '/blog': never, '/blog/[slug]': 'slug', '/jyslexic': never, '/projects': never }
+  PAGES: { '/': never, '/blog': never, '/blog/[slug]': 'slug', '/blog/tag/[tag]': 'tag', '/jyslexic': never, '/projects': never }
   SERVERS: { 'prerender /.well-known/site.standard.publication': never, 'GET /.well-known/site.standard.publication': never, 'prerender /api/healthz': never, 'GET /api/healthz': never, 'prerender /rss.xml': never, 'GET /rss.xml': never }
   ACTIONS: Record<string, never>
   LINKS: Record<string, never>
-  Params: { 'slug': never }
+  Params: { 'slug': never, 'tag': never }
 }

@@ -68,4 +68,10 @@ export const posts: Post[] = Object.entries(metas)
 	.sort((a, b) => b.rkey.localeCompare(a.rkey))
 	.map((p, i, all) => ({ ...p, number: all.length - i }))
 
+/** Every tag with its post count, most used first. */
+export const tags = Array.from(new Set(posts.flatMap((p) => p.tags)), (tag) => ({
+	tag,
+	count: posts.filter((p) => p.tags.includes(tag)).length,
+})).sort((a, b) => b.count - a.count || a.tag.localeCompare(b.tag))
+
 export const postText = (slug: string) => texts[`/src/content/blog/${slug}.md`]?.text ?? ''

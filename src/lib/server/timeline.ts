@@ -10,6 +10,7 @@ export type Entry =
 			slug: string
 			number: number
 			minutes: number
+			tags: string[]
 			note?: string
 			bskyUri?: string
 	  }
@@ -23,6 +24,7 @@ export const timeline: Entry[] = [
 		slug: p.slug,
 		number: p.number,
 		minutes: p.minutes,
+		tags: p.tags,
 		note: p.note,
 		bskyUri: p.bsky && bskyUrlToUri(p.bsky),
 	})),
