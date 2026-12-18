@@ -91,7 +91,8 @@
 
 html {
 	background: var(--ground);
-	scrollbar-color: var(--rule) var(--ground);
+	/* the rule colour vanishes on the ground: the thumb needs the quiet ink */
+	scrollbar-color: var(--quiet) var(--code);
 	/* always on, so short and long pages keep the same column */
 	overflow-y: scroll;
 }
