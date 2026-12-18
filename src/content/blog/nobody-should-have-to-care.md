@@ -27,7 +27,7 @@ Lou says it better: telling people that their data is hosted with them is an imp
 
 ## The perfect panel
 
-Lou tested on their mom. I test on my brothers, and they are THE perfect panel. PERFECT!
+Lou tested on mom. I test on my brothers, and they are THE perfect panel. PERFECT!
 
 ![4 brothers smiling, each holding a glass of champagne](https://npmx.social/xrpc/com.atproto.sync.getBlob?did=did%3Aplc%3Adacfxuonkf2qtqft22sc23tu&cid=bafkreiadixybu3f7rrqrbrvtn76yzycg3k63w7jwqxfvzadvpi57t3naoy)
 
