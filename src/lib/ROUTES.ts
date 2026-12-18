@@ -9,82 +9,42 @@
  * PAGES
  */
 const PAGES = {
+  "/": `/`,
   "/blog": `/blog`,
-  "/blog/[link_under_blog]": (params: { link_under_blog: (string | number) }) => {
-    return `/blog/${params['link_under_blog']}`
+  "/blog/[slug]": (params: { slug: (string | number) }) => {
+    return `/blog/${params['slug']}`
   },
-  "/blog/[pds]/[repo]/[collection]/[rkey]": (params: { pds: (string | number), repo: (string | number), collection: (string | number), rkey: (string | number) }) => {
-    return `/blog/${params['pds']}/${params['repo']}/${params['collection']}/${params['rkey']}`
+  "/blog/tag/[tag]": (params: { tag: (string | number) }) => {
+    return `/blog/tag/${params['tag']}`
   },
-  "/card": `/card`,
-  "/card/[name]": (params: { name: (string | number) }) => {
-    return `/card/${params['name']}`
-  },
-  "/sql/admin": `/sql/admin`,
-  "/stats": `/stats`,
-  "/stats/login": `/stats/login`,
-  "/stats/[handle]": (params: { handle: (string | number), skip_follow?: ("true" | "false") }) => {
-    return `/stats/${params['handle']}${appendSp({ 'skip_follow': params['skip_follow'] })}`
-  },
-  "/stats/[handle]/extra": (params: { handle: (string | number) }) => {
-    return `/stats/${params['handle']}/extra`
-  },
-  "/stats/[handle]/squirrels": (params: { handle: (string | number) }) => {
-    return `/stats/${params['handle']}/squirrels`
-  },
-  "/stats/lion": `/stats/lion`,
-  "/stats/turtle": (params?: { postUrl?: (string) }) => {
-    return `/stats/turtle${appendSp({ 'postUrl': params?.['postUrl'] })}`
-  },
-  "/stats/whale": `/stats/whale`,
-  "/stats/wolf": `/stats/wolf`,
-  "/thumb-meta": `/thumb-meta`,
-  "/thumb-meta/[videoId]": (params: { videoId: (string | number) }) => {
-    return `/thumb-meta/${params['videoId']}`
-  }
+  "/jyslexic": `/jyslexic`,
+  "/projects": `/projects`
 }
 
 /**
  * SERVERS
  */
 const SERVERS = {
+  "prerender /.well-known/site.standard.publication": `/.well-known/site.standard.publication`,
+  "GET /.well-known/site.standard.publication": `/.well-known/site.standard.publication`,
+  "prerender /api/healthz": `/api/healthz`,
   "GET /api/healthz": `/api/healthz`,
-  "GET /stats/plc/[did]": (params: { did: (string | number) }) => {
-    return `/stats/plc/${params['did']}`
-  },
-  "GET /stats/plc/[pos=int]": (params: { pos: (import('@sveltejs/kit/params').MatcherParam<(typeof import('../params.ts').params)['int']>) }) => {
-    return `/stats/plc/${params['pos']}`
-  },
-  "GET /stats/plc/at/last": `/stats/plc/at/last`,
-  "_checkAndUpdatePlcRecord /stats/plc/check": `/stats/plc/check`,
-  "GET /stats/plc/check": `/stats/plc/check`,
-  "GET /stats/plc/check/top": `/stats/plc/check/top`,
-  "GET /stats/plc/last": `/stats/plc/last`
+  "prerender /rss.xml": `/rss.xml`,
+  "GET /rss.xml": `/rss.xml`
 }
 
 /**
  * ACTIONS
  */
 const ACTIONS = {
-  "login /stats/login": `/stats/login?/login`
+  
 }
 
 /**
  * LINKS
  */
 const LINKS = {
-  "bsky_profile": (params: { did: (string | number) }) => {
-    return `https://bsky.app/profile/${params['did']}`
-  },
-  "bsky_hashtag": (params: { hashtag: (string | number) }) => {
-    return `https://bsky.app/hashtag/${params['hashtag']}`
-  },
-  "bsky_post": (params: { did: (string | number), rkey: (string | number) }) => {
-    return `https://bsky.app/profile/${params['did']}/post/${params['rkey']}`
-  },
-  "bsky_starter_pack": (params: { creator_handle: (string | number), rkey: (string | number) }) => {
-    return `https://bsky.app/starter-pack/${params['creator_handle']}/${params['rkey']}`
-  }
+  
 }
 
 type ParamValue = string | number | boolean | null | undefined
@@ -192,9 +152,9 @@ export function route<T extends keyof AllTypes>(key: T, ...params: any[]): strin
 * ```
 */
 export type KIT_ROUTES = {
-  PAGES: { '/blog': never, '/blog/[link_under_blog]': 'link_under_blog', '/blog/[pds]/[repo]/[collection]/[rkey]': 'pds' | 'repo' | 'collection' | 'rkey', '/card': never, '/card/[name]': 'name', '/sql/admin': never, '/stats': never, '/stats/login': never, '/stats/[handle]': 'handle', '/stats/[handle]/extra': 'handle', '/stats/[handle]/squirrels': 'handle', '/stats/lion': never, '/stats/turtle': never, '/stats/whale': never, '/stats/wolf': never, '/thumb-meta': never, '/thumb-meta/[videoId]': 'videoId' }
-  SERVERS: { 'GET /api/healthz': never, 'GET /stats/plc/[did]': 'did', 'GET /stats/plc/[pos=int]': 'pos', 'GET /stats/plc/at/last': never, '_checkAndUpdatePlcRecord /stats/plc/check': never, 'GET /stats/plc/check': never, 'GET /stats/plc/check/top': never, 'GET /stats/plc/last': never }
-  ACTIONS: { 'login /stats/login': never }
-  LINKS: { 'bsky_profile': 'did', 'bsky_hashtag': 'hashtag', 'bsky_post': 'did' | 'rkey', 'bsky_starter_pack': 'creator_handle' | 'rkey' }
-  Params: { 'link_under_blog': never, 'pds': never, 'repo': never, 'collection': never, 'rkey': never, 'name': never, 'handle': never, 'skip_follow': never, 'postUrl': never, 'videoId': never, 'did': never, 'pos': never, 'hashtag': never, 'creator_handle': never }
+  PAGES: { '/': never, '/blog': never, '/blog/[slug]': 'slug', '/blog/tag/[tag]': 'tag', '/jyslexic': never, '/projects': never }
+  SERVERS: { 'prerender /.well-known/site.standard.publication': never, 'GET /.well-known/site.standard.publication': never, 'prerender /api/healthz': never, 'GET /api/healthz': never, 'prerender /rss.xml': never, 'GET /rss.xml': never }
+  ACTIONS: Record<string, never>
+  LINKS: Record<string, never>
+  Params: { 'slug': never, 'tag': never }
 }

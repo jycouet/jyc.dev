@@ -1,10 +1,21 @@
 import { redirect } from '@sveltejs/kit'
 import { sequence, type Handle } from '@sveltejs/kit/hooks'
-import { parseAcceptLanguage } from 'intl-parse-accept-language'
 
 import { handleProxies } from '@kitql/handles'
 
-import { api as handleRemult } from './server/api'
+const REGEX_STATS = /^\/(stats|at)(\/|$)/
+const REGEX_OLD_BLOG = /^\/blog\/\d{4}-\d{2}-\d{2}-(.+)$/
+const REGEX_WHTWND = /^\/blog\/[^/]+\/[^/]+\/com\.whtwnd\.blog\.entry\/([^/]+)/
+
+// WhiteWind rkey to the slug of its rewrite
+const WHTWND: Record<string, string> = {
+	'3l7vragd34a26': 'bsky-it-just-clicked',
+	'3l7xtu3zdl525': 'atproto-cheat-sheet',
+	'3l7xwx4gzcf25': 'a-story-about-testing',
+	'3lacpu7klsv2a': 'jyc-saved-posts',
+	'3lb5tzn76uh22': 'exploring-bluesky-numbers',
+	'3m3jz5gh6ve2m': 'cool-tools',
+}
 
 // fetch already decoded the body: forwarding these headers would make the browser decode it again
 const tweakResponseHeaders = (headers: Headers) => {
@@ -14,58 +25,34 @@ const tweakResponseHeaders = (headers: Headers) => {
 }
 
 export const handleRedirects: Handle = async ({ event, resolve }) => {
-	// Check the current path
 	const { pathname } = event.url
 
-	// Define a permanent redirect condition
-	if (pathname.startsWith('/at')) {
-		throw redirect(308, pathname.replace('/at', '/stats')) // Permanent redirect
+	if (REGEX_STATS.test(pathname)) {
+		// `search` only here: reading it on a prerendered page throws
+		redirect(
+			301,
+			`https://skyzoo.blue${pathname.replace(REGEX_STATS, '/stats$2')}${event.url.search}`,
+			{ external: ['https://skyzoo.blue'] },
+		)
 	}
+	if (pathname === '/card' || pathname.startsWith('/card/')) {
+		redirect(301, 'https://blento.app/jyc.dev', { external: ['https://blento.app'] })
+	}
+	if (pathname === '/thumb-meta' || pathname.startsWith('/thumb-meta/')) {
+		redirect(301, '/')
+	}
+	const old = pathname.match(REGEX_OLD_BLOG)
+	if (old) redirect(301, `/blog/${old[1]}`)
+	const whtwnd = pathname.match(REGEX_WHTWND)
+	if (whtwnd) redirect(301, WHTWND[whtwnd[1]] ? `/blog/${WHTWND[whtwnd[1]]}` : '/blog')
 
-	// Default behavior
 	return resolve(event)
-}
-
-export const handleLang: Handle = ({ event, resolve }) => {
-	const locales = parseAcceptLanguage(event.request.headers.get('accept-language') || '')
-
-	event.locals.locale = locales.length ? locales[0] : 'en-US'
-
-	return resolve(event, {
-		transformPageChunk: ({ html }) => html.replace('%lang%', 'en'),
-	})
-}
-
-export const handleCors: Handle = async ({ event, resolve }) => {
-	const response = await resolve(event)
-
-	if (event.url.pathname.startsWith('/stats/plc')) {
-		if (event.request.method === 'OPTIONS') {
-			return new Response('ok, no issue with OPTIONS')
-		}
-		// let allowedOrigins = ['http://localhost:5173', 'https://bsky-client.imlunahey.com']
-		// const origin = event.request.headers.get('origin') ?? ''
-
-		// if (allowedOrigins.includes(origin)) {
-		//   response.headers.append('Access-Control-Allow-Origin', origin)
-		//   response.headers.append('Access-Control-Allow-Methods', 'GET, OPTIONS')
-		//   response.headers.append('Access-Control-Allow-Headers', 'Content-Type, Authorization')
-		// }
-		response.headers.append('Access-Control-Allow-Origin', '*')
-		response.headers.append('Access-Control-Allow-Methods', 'GET, POST, OPTIONS')
-		response.headers.append('Access-Control-Allow-Headers', 'Content-Type, Authorization')
-	}
-
-	return response
 }
 
 export const handle = sequence(
 	handleRedirects,
-	handleLang,
 	handleProxies([
 		['/posthog/static', { to: 'https://eu-assets.i.posthog.com/static', tweakResponseHeaders }],
 		['/posthog', { to: 'https://eu.i.posthog.com', tweakResponseHeaders }],
 	]),
-	handleCors,
-	handleRemult,
 )

@@ -1,22 +1,49 @@
 <script lang="ts">
 	import { page } from '$app/state'
 
+	import RfcHeader from '#lib/RfcHeader.svelte'
 	import { route } from '#lib/ROUTES.ts'
 </script>
 
-<div class="flex min-h-screen flex-col items-center justify-center bg-base-100">
-	<div class="text-center">
-		<h1 class="mb-4 text-4xl font-black leading-none text-primary">{page.status}</h1>
+<svelte:head>
+	<title>{page.status === 404 ? 'Perdu ?' : page.status}</title>
+</svelte:head>
 
-		<p class="mb-12 text-4xl font-medium text-primary/80">
-			{page.error?.message || 'Something went wrong'}
-		</p>
+<RfcHeader series="Erratum" number={String(page.status)} category="Lost" date="Not Found" />
 
-		<a
-			href={route(`/stats`)}
-			class="hover:bg-primary-focus link link-secondary transform rounded-xl bg-primary px-8 py-4 text-lg text-primary-content shadow-lg transition-all duration-200 ease-in-out hover:-translate-y-0.5 hover:shadow-xl"
-		>
-			Go Home
-		</a>
-	</div>
-</div>
+{#if page.status === 404}
+	<h1>Perdu sur l'Internet ?</h1>
+	<p class="sub">Pas de panique, on va vous aider</p>
+	<pre class="here" aria-hidden="true">
+    jyc.dev ──┬── <span class="quiet">blog</span>
+              ├── <span class="quiet">projects</span>
+              └── <strong class="hand">* &lt;───── vous êtes ici</strong></pre>
+	<p class="links"><a href={route('/')}>back home</a> · <a href={route('/blog')}>timeline</a></p>
+{:else}
+	<h1>{page.status}</h1>
+	<p class="sub">{page.error?.message}</p>
+	<p class="links"><a href={route('/')}>back home</a></p>
+{/if}
+
+<style>
+	h1 {
+		text-align: center;
+		margin: 3rem 0 0;
+	}
+	.sub,
+	.links {
+		text-align: center;
+		color: var(--quiet);
+	}
+	.here {
+		font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+		margin: 2.5rem auto;
+		width: fit-content;
+		max-width: 100%;
+		overflow-x: auto;
+		overflow-y: hidden;
+	}
+	.here strong {
+		font-weight: 400;
+	}
+</style>

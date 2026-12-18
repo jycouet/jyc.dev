@@ -1,7 +1,3 @@
-import { json } from '@sveltejs/kit'
+export const prerender = false
 
-import type { RequestHandler } from './$types'
-
-export const GET: RequestHandler = async () => {
-	return json({ ok: 'boss' })
-}
+export const GET = () => new Response('ok')

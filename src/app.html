@@ -1,8 +1,19 @@
 <!doctype html>
-<html lang="%lang%" data-theme="jyc">
+<html lang="en">
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="color-scheme" content="light dark" />
+		<script>
+			// before first paint, so a stored phase never flashes the other one
+			try {
+				const p = new URLSearchParams(location.search).get('phase') || localStorage.getItem('phase')
+				if (['nuit', 'aube', 'jour'].includes(p)) document.documentElement.dataset.phase = p
+				const f = new URLSearchParams(location.search).get('font') || localStorage.getItem('font')
+				if (f === 'jyslexic') document.documentElement.dataset.font = f
+				if (localStorage.getItem('1999')) document.documentElement.classList.add('y1999')
+			} catch {}
+		</script>
 		%sveltekit.head%
 	</head>
 	<body data-sveltekit-preload-data="hover">

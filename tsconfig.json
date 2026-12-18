@@ -3,7 +3,7 @@
 	"compilerOptions": {
 		"sourceMap": true,
 		"strict": true,
-		"experimentalDecorators": true
+		"types": ["$app/types", "mdsvex/globals", "node"]
 	},
-	"include": ["src", "vite.config.ts"]
+	"include": ["src", "scripts", "vite.config.ts"]
 }
