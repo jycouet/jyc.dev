@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { onMount } from 'svelte'
 
-	import { client, inClient, postUrl, profileUrl } from './client.svelte'
+	import { inClient, postUrl, profileUrl } from './client.svelte'
 	import Clients from './Clients.svelte'
 
 	type Author = { did: string; handle: string; displayName?: string; avatar?: string }
@@ -90,8 +90,7 @@
 			</p>
 		{/if}
 		{@render replies(thread.replies)}
-		<p><a href={open}>Reply on {client.id}</a></p>
-		<Clients />
+		<Clients {url} />
 	{:else}
 		<p class="quiet">Loading from Bluesky…</p>
 	{/if}

@@ -31,11 +31,11 @@ export const setClient = (id: ClientId) => {
 	localStorage.setItem(KEY, id)
 }
 
-const host = () => CLIENTS.find((c) => c.id === client.id)!.host
+const host = (id: ClientId = client.id) => CLIENTS.find((c) => c.id === id)!.host
 
 export const profileUrl = (actor: string) => `${host()}/profile/${actor}`
 export const postUrl = (actor: string, rkey: string) => `${host()}/profile/${actor}/post/${rkey}`
 
-/** A bsky.app link opened in the chosen app; any other link stays as is. */
-export const inClient = (url: string) =>
-	url.startsWith(BSKY) ? host() + url.slice(BSKY.length) : url
+/** A bsky.app link opened in the given app (the chosen one by default); any other link stays as is. */
+export const inClient = (url: string, id: ClientId = client.id) =>
+	url.startsWith(BSKY) ? host(id) + url.slice(BSKY.length) : url
