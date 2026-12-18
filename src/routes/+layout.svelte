@@ -9,9 +9,8 @@
 
 	import fav from '#lib/assets/favicon.svg'
 	import { loadClient, profileUrl } from '#lib/client.svelte.ts'
-	import Fonts from '#lib/Fonts.svelte'
 	import Keys from '#lib/Keys.svelte'
-	import Phases from '#lib/Phases.svelte'
+	import Prefs from '#lib/Prefs.svelte'
 	import { route } from '#lib/ROUTES.ts'
 
 	let { children } = $props()
@@ -66,10 +65,7 @@
 			<a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a>
 		{/each}
 	</nav>
-	<div class="prefs">
-		<Fonts />
-		<Phases />
-	</div>
+	<Prefs />
 </header>
 
 <main>
@@ -101,11 +97,6 @@
 	nav {
 		display: flex;
 		gap: 2ch;
-	}
-	.prefs {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.25rem 3ch;
 	}
 	nav a,
 	nav a:visited {
