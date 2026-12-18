@@ -8,10 +8,9 @@
 </script>
 
 <div class="rfc">
-	<span>Independent Submission</span><span>J-Y. Couet</span>
-	<span>{series}: {number}</span><span>jyc.dev</span>
-	<span>Category: {category}</span><span>{date}</span>
-	<span></span><a href="https://pdsls.dev/at://jyc.dev">at://jyc.dev</a>
+	<span>Independent Submission</span><span>jyc.dev</span>
+	<span>{series}: {number}</span><span>{date}</span>
+	<span>Category: {category}</span><a href="https://pdsls.dev/at://jyc.dev">at://jyc.dev</a>
 </div>
 
 <style>

@@ -71,7 +71,7 @@
 </main>
 
 <footer>
-	<pre class="pagefoot"><span>Couet</span><span>Personal</span><span>[Page 1]</span></pre>
+	<pre class="pagefoot"><span>jyc.dev</span><span>Personal</span><span>[Page 1]</span></pre>
 	<p>
 		<a href="https://bsky.app/profile/jyc.dev">atmosphere</a> · code:
 		<a href="https://github.com/jycouet">github</a>

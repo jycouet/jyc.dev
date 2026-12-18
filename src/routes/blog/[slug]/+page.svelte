@@ -70,10 +70,7 @@
 	{/key}
 
 	<h2>Author's Address</h2>
-	<pre class="address">Jean-Yves Couet
-jyc.dev
-
-Atmosphere: <a href="https://bsky.app/profile/jyc.dev">@jyc.dev</a>
+	<pre class="address">Atmosphere: <a href="https://bsky.app/profile/jyc.dev">@jyc.dev</a>
 Source:     <a href={source}>{post.slug}.md</a>
 Words:      {post.words}{post.tags.length ? `\nTags:       ${post.tags.join(', ')}` : ''}</pre>
 </article>

@@ -27,7 +27,7 @@
 <div class="memo">
 	<h2>Introduction</h2>
 	<p>
-		Salut, I'm JYC. I'm one of the Svelte maintainers, focused on
+		Salut, I'm Jean-Yves (JYC). I'm one of the Svelte maintainers, focused on
 		<a href="https://github.com/sveltejs/cli">sv</a>, the Svelte CLI. I'm also deep in
 		<a href="https://remult.dev">Remult</a>, and I build small things on the
 		<a href="https://atproto.com">atmosphere</a>. This page is the whole site, more or less. Press
@@ -46,10 +46,7 @@
 	<Projects />
 
 	<h2>Author's Address</h2>
-	<pre class="address">Jean-Yves Couet
-jyc.dev
-
-Atmosphere: <a href="https://bsky.app/profile/jyc.dev">@jyc.dev</a>
+	<pre class="address">Atmosphere: <a href="https://bsky.app/profile/jyc.dev">@jyc.dev</a>
 Code:       <a href="https://github.com/jycouet">github</a> / <a href="https://tangled.org/jyc.dev"
 			>tangled</a
 		>
