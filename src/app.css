@@ -28,8 +28,9 @@
 	--l6: #6d3fd1;
 	--l7: #16171a;
 	--select: #ffe27a;
-	--mono: 'Monaspace Neon', ui-monospace, 'SF Mono', Menlo, monospace;
-	--hand: 'Monaspace Radon', 'Monaspace Neon', ui-monospace, monospace;
+	/* jyslexic by default, Monaspace is the pick (data-font='mono') */
+	--mono: 'jyslexic', ui-monospace, monospace;
+	--hand: 'jyslexic', ui-monospace, monospace;
 	color-scheme: light;
 }
 
@@ -339,10 +340,10 @@ button.link {
 	color: var(--quiet);
 }
 
-/* the reading font, picked in the header; the hand notes follow so the page reads as one voice */
-:root[data-font='jyslexic'] {
-	--mono: 'jyslexic', ui-monospace, monospace;
-	--hand: 'jyslexic', ui-monospace, monospace;
+/* the other reading font, picked in the header: Neon for text, Radon for the hand notes */
+:root[data-font='mono'] {
+	--mono: 'Monaspace Neon', ui-monospace, 'SF Mono', Menlo, monospace;
+	--hand: 'Monaspace Radon', 'Monaspace Neon', ui-monospace, monospace;
 }
 
 /* konami */

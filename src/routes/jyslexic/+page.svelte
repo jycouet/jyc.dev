@@ -48,9 +48,9 @@
 		<h2>Introduction</h2>
 		<p>
 			OpenDyslexic gives each letter a heavy bottom, so it stays put and does not flip. I like the idea
-			more than the look, so this is my fork: same start, and it will drift from there.
-			<button class="link" onclick={() => setFont('jyslexic')}>Read the whole site with it</button>, or
-			press <kbd>f</kbd> anywhere.
+			more than the look, so this is my fork: same start, and it will drift from there. The whole site
+			reads in it by default. Prefer the classic mono?
+			<button class="link" onclick={() => setFont('mono')}>Switch</button>, or press <kbd>f</kbd> anywhere.
 		</p>
 
 		<h2>Changes</h2>
