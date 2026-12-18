@@ -1,12 +1,21 @@
 <script lang="ts">
 	import { client, CLIENTS, inClient, setClient } from './client.svelte'
 
-	/** With a post: each icon replies there in that app. Without: a plain app picker. */
-	let { url }: { url?: string } = $props()
+	/**
+	 * With a post: each icon replies there in that app. Without: a plain app picker.
+	 * compact: inline, small, no label, for a line of text like the footer.
+	 */
+	let { url, compact = false }: { url?: string; compact?: boolean } = $props()
 </script>
 
-<p class="clients" role="group" aria-label={url ? 'Reply on' : 'Open atmosphere links with'}>
-	<span class="quiet">{url ? 'reply on' : 'open with'}</span>
+<svelte:element
+	this={compact ? 'span' : 'p'}
+	class={['clients', compact && 'compact']}
+	role="group"
+	aria-label={url ? 'Reply on' : 'Pick your atmosphere app'}
+	title={compact ? 'pick your fav' : undefined}
+>
+	{#if !compact}<span class="quiet">{url ? 'reply on' : 'open with'}</span>{/if}
 	{#each CLIENTS as c (c.id)}
 		{#if url}
 			<a
@@ -30,7 +39,7 @@
 			</button>
 		{/if}
 	{/each}
-</p>
+</svelte:element>
 
 <style>
 	.clients {
@@ -38,6 +47,16 @@
 		flex-wrap: wrap;
 		align-items: center;
 		gap: 0.25rem 1.2ch;
+	}
+	.compact {
+		display: inline-flex;
+		vertical-align: middle;
+		gap: 0 0.6ch;
+		margin-left: 0.5ch;
+	}
+	.compact .icon {
+		width: 1.15em;
+		height: 1.15em;
 	}
 	a,
 	button {

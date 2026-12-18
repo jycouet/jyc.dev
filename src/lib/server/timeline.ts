@@ -14,7 +14,7 @@ export type Entry =
 			note?: string
 			bskyUri?: string
 	  }
-	| { kind: 'event'; date: string; title: string; href?: string }
+	| { kind: 'event'; date: string; title: string; href?: string; bskyUri?: string }
 
 export const timeline: Entry[] = [
 	...posts.map((p) => ({
@@ -28,5 +28,6 @@ export const timeline: Entry[] = [
 		note: p.note,
 		bskyUri: p.bsky && bskyUrlToUri(p.bsky),
 	})),
-	...events.map((e) => ({ kind: 'event' as const, ...e })),
+	// an event that is a Bluesky post gets its likes too
+	...events.map((e) => ({ kind: 'event' as const, ...e, bskyUri: e.href && bskyUrlToUri(e.href) })),
 ].sort((a, b) => b.date.localeCompare(a.date))

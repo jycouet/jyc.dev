@@ -9,6 +9,7 @@
 
 	import fav from '#lib/assets/favicon.svg'
 	import { loadClient, profileUrl } from '#lib/client.svelte.ts'
+	import Clients from '#lib/Clients.svelte'
 	import Keys from '#lib/Keys.svelte'
 	import Prefs from '#lib/Prefs.svelte'
 	import { route } from '#lib/ROUTES.ts'
@@ -83,7 +84,7 @@
 <footer>
 	<pre class="pagefoot"><span>jyc.dev</span><span>Personal</span><span>[Page 1]</span></pre>
 	<p>
-		<a href={profileUrl('jyc.dev')}>atmosphere</a> · code:
+		<a href={profileUrl('jyc.dev')}>atmosphere</a><Clients compact /> · code:
 		<a href="https://github.com/jycouet">github</a>
 		/ <a href="https://tangled.org/jyc.dev">tangled</a> ·
 		<a href="https://blento.app/jyc.dev">blento</a> ·

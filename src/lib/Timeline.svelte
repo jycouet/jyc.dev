@@ -24,7 +24,7 @@
 
 	onMount(async () => {
 		today = day()
-		const uris = entries.flatMap((e) => (e.kind === 'post' && e.bskyUri ? [e.bskyUri] : []))
+		const uris = entries.flatMap((e) => (e.bskyUri ? [e.bskyUri] : []))
 		if (!uris.length) return
 		try {
 			const q = uris.map((u) => `uris=${encodeURIComponent(u)}`).join('&')
@@ -61,9 +61,10 @@
 				{/if}
 			</span>
 			<span class="meta">
-				{#if entry.kind === 'post'}
-					{#if entry.bskyUri && likes[entry.bskyUri]}<span class="likes">♥{likes[entry.bskyUri]}</span> ·
-					{/if}<abbr title="RFC {rfc(entry.number)}, {entry.minutes} min read">{entry.minutes} min</abbr>
+				{#if entry.bskyUri && likes[entry.bskyUri]}<span class="likes">♥{likes[entry.bskyUri]}</span> ·
+				{/if}{#if entry.kind === 'post'}<abbr title="RFC {rfc(entry.number)}, {entry.minutes} min read"
+						>{entry.minutes} min</abbr
+					>
 				{:else}
 					<abbr title="{age(entry.date)} days ago"
 						>{age(entry.date) === 0 ? 'today' : `${age(entry.date)}d`}</abbr

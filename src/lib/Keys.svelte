@@ -4,7 +4,6 @@
 
 	import { route } from '#lib/ROUTES.ts'
 
-	import Clients from './Clients.svelte'
 	import { nextFont, nextPhase, toggle1999 } from './theme'
 
 	const KONAMI = [
@@ -85,7 +84,6 @@
 |                                      |
 |    <span class="hand">one more, from a famous game</span>      |
 +--------------------------------------+</pre>
-	<Clients />
 	<form method="dialog"><button class="link">[close]</button></form>
 </dialog>
 
