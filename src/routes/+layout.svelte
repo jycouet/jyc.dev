@@ -10,13 +10,14 @@
 	import fav from '#lib/assets/favicon.svg'
 	import { loadClient, profileUrl } from '#lib/client.svelte.ts'
 	import Keys from '#lib/Keys.svelte'
+	import Logo from '#lib/Logo.svelte'
 	import Prefs from '#lib/Prefs.svelte'
 	import { route } from '#lib/ROUTES.ts'
+	import { SITE_URL } from '#lib/site.ts'
 
 	let { children } = $props()
 
 	const nav = [
-		{ href: route('/'), label: 'jyc.dev' },
 		{ href: route('/blog'), label: 'blog' },
 		{ href: route('/projects'), label: 'projects' },
 	]
@@ -56,11 +57,20 @@
 
 <svelte:head>
 	<link rel="icon" href={fav} type="image/svg+xml" />
+	<!-- written by `pnpm logo` -->
+	<meta property="og:image" content="{SITE_URL}/og.png" />
+	<meta property="og:image:width" content="1200" />
+	<meta property="og:image:height" content="630" />
+	<meta property="og:image:alt" content="JYC.DEV, The JYC Protocol" />
+	<meta name="twitter:card" content="summary_large_image" />
 	<link rel="alternate" type="application/rss+xml" title="jyc.dev" href={route('GET /rss.xml')} />
 </svelte:head>
 
 <header>
 	<nav>
+		<a class="home" href={route('/')} aria-current={isCurrent('/') ? 'page' : undefined}
+			><Logo label="jyc.dev, home" /></a
+		>
 		{#each nav as item (item.href)}
 			<a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a>
 		{/each}
@@ -90,13 +100,25 @@
 	header {
 		display: flex;
 		justify-content: space-between;
-		align-items: baseline;
+		align-items: center;
 		gap: 2ch;
 		flex-wrap: wrap;
 	}
 	nav {
 		display: flex;
+		align-items: center;
 		gap: 2ch;
+	}
+	/* the mark is the way home: no '>' marker, a nudge on hover instead */
+	.home {
+		height: 1.6em;
+		margin-right: 1ch;
+	}
+	.home:hover {
+		opacity: 0.8;
+	}
+	nav a.home[aria-current='page']::before {
+		content: none;
 	}
 	nav a,
 	nav a:visited {
@@ -109,9 +131,6 @@
 	nav a[aria-current='page']::before {
 		content: '>';
 		color: var(--l1);
-	}
-	nav a:first-child {
-		font-weight: 700;
 	}
 	footer {
 		margin-top: 4rem;

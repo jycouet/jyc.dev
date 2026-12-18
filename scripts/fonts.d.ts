@@ -1,4 +1,4 @@
-// both libraries ship without types; only what scripts/jyslexic.ts touches
+// both libraries ship without types; only what scripts/jyslexic.ts and scripts/logo.ts touch
 declare module 'opentype.js' {
 	type Names = Record<string, { en: string }>
 	export type Command = {
@@ -24,6 +24,13 @@ declare module 'opentype.js' {
 		names: { windows?: Names; macintosh?: Names }
 		glyphs: { get(index: number): Glyph }
 		toArrayBuffer(): ArrayBuffer
+		getAdvanceWidth(text: string, size: number): number
+		getPath(
+			text: string,
+			x: number,
+			y: number,
+			size: number,
+		): { toPathData(decimals?: number): string }
 	}
 	const opentype: { parse(buffer: ArrayBuffer): Font }
 	export default opentype

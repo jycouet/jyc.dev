@@ -15,7 +15,8 @@
     "preview": "vite preview",
     "start": "node build",
     "atproto:publish": "node scripts/atproto-publish.ts",
-    "font:jyslexic": "node scripts/jyslexic.ts && oxfmt src/lib/fonts/jyslexic.chars.json"
+    "font:jyslexic": "node scripts/jyslexic.ts && oxfmt src/lib/fonts/jyslexic.chars.json",
+    "logo": "node scripts/logo.ts"
   },
   "devDependencies": {
     "@atproto/api": "0.34.2",
@@ -23,6 +24,7 @@
     "@fontsource/monaspace-radon": "^5.3.1",
     "@kitql/eslint-config": "0.10.3",
     "@kitql/handles": "0.4.3",
+    "@resvg/resvg-js": "^2.6.2",
     "@sveltejs/adapter-node": "^6.0.0",
     "@sveltejs/kit": "^3.4.1",
     "@sveltejs/vite-devtools-svelte": "^0.11.1",
