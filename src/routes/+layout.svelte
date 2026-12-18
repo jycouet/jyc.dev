@@ -10,6 +10,7 @@
 	import fav from '#lib/assets/favicon.svg'
 	import { loadClient, profileUrl } from '#lib/client.svelte.ts'
 	import Clients from '#lib/Clients.svelte'
+	import jyslexic from '#lib/fonts/jyslexic.woff2?url'
 	import Keys from '#lib/Keys.svelte'
 	import Prefs from '#lib/Prefs.svelte'
 	import { route } from '#lib/ROUTES.ts'
@@ -58,6 +59,8 @@
 
 <svelte:head>
 	<link rel="icon" href={fav} type="image/svg+xml" />
+	<!-- the default reading font: fetched with the html, not after the css -->
+	<link rel="preload" href={jyslexic} as="font" type="font/woff2" crossorigin="anonymous" />
 	<!-- written by `pnpm logo` -->
 	<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 	<meta property="og:image" content="{SITE_URL}/og.png" />

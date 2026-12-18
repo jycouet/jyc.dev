@@ -19,11 +19,12 @@ export const nextPhase = () => {
 export const FONTS = ['mono', 'jyslexic'] as const
 export type Font = (typeof FONTS)[number]
 
+// jyslexic is the default: only mono is written on <html>
 export const currentFont = (): Font =>
-	document.documentElement.dataset.font === 'jyslexic' ? 'jyslexic' : 'mono'
+	document.documentElement.dataset.font === 'mono' ? 'mono' : 'jyslexic'
 
 export const setFont = (font: Font) => {
-	if (font === 'mono') delete document.documentElement.dataset.font
+	if (font === 'jyslexic') delete document.documentElement.dataset.font
 	else document.documentElement.dataset.font = font
 	localStorage.setItem('font', font)
 }
