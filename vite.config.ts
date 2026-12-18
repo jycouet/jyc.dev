@@ -27,5 +27,5 @@ export default defineConfig({
 			},
 		}),
 	],
-	devtools: { apply: 'serve', clientAuth: true },
+	devtools: { apply: 'serve', clientAuth: false },
 })
