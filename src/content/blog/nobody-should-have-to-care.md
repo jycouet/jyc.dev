@@ -45,7 +45,7 @@ The funny part? With that handle, he already has an Atmosphere account. He doesn
 
 ## Stop being a dev
 
-Yes, the Atmosphere as a concept is a complicated thing. So, dev (me): stop being a dev! Build experiences, and that's it. Sell the experience.
+Yes, the Atmosphere as a concept is a complicated thing. So, dev (me): stop being a dev! `Build experiences`, and that's it. Sell the experience.
 
 And when someone asks, Lou has the sentence: _"an open network of apps that all work with the same account"_. No protocol, no decentralization, no PDS.
 
