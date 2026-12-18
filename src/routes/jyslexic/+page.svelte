@@ -3,6 +3,8 @@
 	import RfcHeader from '#lib/RfcHeader.svelte'
 	import { setFont } from '#lib/theme.ts'
 
+	// keep in step with the version in scripts/jyslexic.ts
+	const VERSION = 'v0.5'
 	const UPPER = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'
 	const LOWER = 'abcdefghijklmnopqrstuvwxyz'
 	const DIGITS = '0123456789'
@@ -40,7 +42,7 @@
 
 <div class="jy">
 	<h1>jyslexic</h1>
-	<p class="sub">a reading font for jyc.dev, forked from OpenDyslexic Mono · v0.4</p>
+	<p class="sub">a reading font for jyc.dev, forked from OpenDyslexic Mono · {VERSION}</p>
 
 	<div class="memo">
 		<h2>Introduction</h2>
@@ -53,6 +55,7 @@
 
 		<h2>Changes</h2>
 		<ul>
+			<li>v0.5: j centered in its cell, longer top serifs on i and j.</li>
 			<li>v0.4: halfway back on both (0.676em, feet a bit heavier), serifs on I, J, i, j.</li>
 			<li>v0.3: tall feet (0, O, D, E) as light as the rest.</li>
 			<li>v0.2: less space (0.62em, like mono), lighter feet.</li>
@@ -61,7 +64,7 @@
 
 		<h2>Alphabet</h2>
 		<div class="versus">
-			{#each [{ name: 'OpenDyslexic Mono', note: 'the original', cls: 'original' }, { name: 'jyslexic', note: 'v0.4', cls: '' }] as font (font.name)}
+			{#each [{ name: 'OpenDyslexic Mono', note: 'the original', cls: 'original' }, { name: 'jyslexic', note: VERSION, cls: '' }] as font (font.name)}
 				<figure class={font.cls}>
 					<figcaption>{font.name} <span class="quiet">· {font.note}</span></figcaption>
 					<p class="big">{UPPER}</p>

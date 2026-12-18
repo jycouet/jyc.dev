@@ -75,16 +75,18 @@ const SERIFS: Record<string, [number, number, number, number][]> = {
 	],
 	J: [[-140, 159, 646, 729]],
 	i: [
-		[-140, -10, 477, 547],
+		[-170, 0, 477, 547],
 		[-160, 160, 0, 105],
 	],
 	ı: [
-		[-140, -10, 477, 547],
+		[-170, 0, 477, 547],
 		[-160, 160, 0, 105],
 	],
-	j: [[-110, 60, 477, 547]],
-	ȷ: [[-110, 60, 477, 547]],
+	j: [[-190, 0, 477, 547]],
+	ȷ: [[-190, 0, 477, 547]],
 }
+/** Moves the whole glyph left: j's stem sat right of center, its hook still fits the cell. */
+const SHIFT: Record<string, number> = { j: -100, ȷ: -100 }
 /** Corner radius of a serif, soft like the rest of the font. */
 const SERIF_R = 22
 
@@ -168,13 +170,14 @@ for (let i = 0; i < font.numGlyphs; i++) {
 		const { x1, x2 } = glyph.path.getBoundingBox()
 		const ink = x2 - x1
 		const scale = Math.min(1, (MAX_INK * cells) / ink)
-		const left = (CELL * cells - ink * scale) / 2
+		const base = glyph.unicode ? String.fromCodePoint(glyph.unicode).normalize('NFD')[0] : ''
+		const left = (CELL * cells - ink * scale) / 2 + (SHIFT[base] ?? 0)
 		if (commands.length)
 			for (const c of commands)
 				for (const k of ['x', 'x1', 'x2'] as const) if (k in c) c[k] = left + (c[k]! - x1) * scale
 		glyph.advanceWidth = CELL * cells
 
-		const bars = glyph.unicode && SERIFS[String.fromCodePoint(glyph.unicode).normalize('NFD')[0]]
+		const bars = SERIFS[base]
 		if (cells === 1 && bars) {
 			const ccw = area(commands) > 0
 			for (const [x1, x2, y1, y2] of bars)
@@ -192,7 +195,7 @@ const names = {
 	fullName: 'jyslexic',
 	postScriptName: 'jyslexic-Regular',
 	uniqueID: 'jyslexic-Regular',
-	version: 'Version 0.4',
+	version: 'Version 0.5',
 	description: 'jyslexic, a fork of OpenDyslexic Mono by Abelardo Gonzalez, for jyc.dev',
 }
 for (const platform of ['windows', 'macintosh'] as const) {
