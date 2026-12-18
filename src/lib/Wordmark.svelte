@@ -25,7 +25,9 @@
 		font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
 		font-size: min(15px, calc((100vw - 2.5rem) / 34));
 		line-height: 1;
-		margin: 2.5rem 0 1.5rem;
+		width: fit-content;
+		max-width: 100%;
+		margin: 2.5rem auto 1.5rem;
 		overflow: hidden;
 	}
 	span {

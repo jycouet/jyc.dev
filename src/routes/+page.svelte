@@ -33,6 +33,10 @@
 		<a href="https://atproto.com">atmosphere</a>. This page is the whole site, more or less. Press
 		<kbd>?</kbd> to see what else it does.
 	</p>
+	<p>
+		Off the keyboard, I run, ride and swim, and log it all in
+		<a href="https://kimbia.app">kimbia</a>, the training journal I build for it.
+	</p>
 
 	<h2>Timeline</h2>
 	<Timeline entries={data.entries} />
