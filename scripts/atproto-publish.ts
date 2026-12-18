@@ -27,6 +27,9 @@ const { posts, postText } = (await vite.ssrLoadModule('/src/lib/server/posts.ts'
 	postText: (slug: string) => string
 }
 const site = await vite.ssrLoadModule('/src/lib/site.ts')
+const { postOg } = (await vite.ssrLoadModule('/src/lib/server/og.ts')) as {
+	postOg: (post: Post) => Uint8Array
+}
 await vite.close()
 
 const didDoc = await (await fetch(`https://plc.directory/${site.DID}`)).json()
@@ -91,12 +94,21 @@ if (announce) {
 	if (post.bsky) throw new Error(`${announce} is already announced: ${post.bsky}`)
 	const url = `${site.SITE_URL}/blog/${post.slug}`
 	console.info(`announce ${url}`)
+	// the card image, same as the page's og:image
+	const og = postOg(post)
+	console.info(`   thumb ${Math.round(og.byteLength / 1024)} KB`)
 	if (!dry) {
+		const { data: thumb } = await agent.uploadBlob(og, { encoding: 'image/png' })
 		const res = await agent.post({
 			text: post.title,
 			embed: {
 				$type: 'app.bsky.embed.external',
-				external: { uri: url, title: post.title, description: post.description },
+				external: {
+					uri: url,
+					title: post.title,
+					description: post.description,
+					thumb: thumb.blob,
+				},
 			},
 		})
 		post.bsky = `https://bsky.app/profile/${site.HANDLE}/post/${res.uri.split('/').pop()}`

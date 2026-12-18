@@ -63,10 +63,10 @@
 	<link rel="preload" href={jyslexic} as="font" type="font/woff2" crossorigin="anonymous" />
 	<!-- written by `pnpm logo` -->
 	<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-	<meta property="og:image" content="{SITE_URL}/og.png" />
+	<meta property="og:image" content="{SITE_URL}{page.data.og?.src ?? '/og.png'}" />
 	<meta property="og:image:width" content="1200" />
 	<meta property="og:image:height" content="630" />
-	<meta property="og:image:alt" content="JYC.DEV, The JYC Protocol" />
+	<meta property="og:image:alt" content={page.data.og?.alt ?? 'JYC.DEV, The JYC Protocol'} />
 	<meta name="twitter:card" content="summary_large_image" />
 	<link rel="alternate" type="application/rss+xml" title="jyc.dev" href={route('GET /rss.xml')} />
 </svelte:head>
