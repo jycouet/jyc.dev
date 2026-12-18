@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { inClient, profileUrl } from '#lib/client.svelte.ts'
+	import { inClient, linksInClient, profileUrl } from '#lib/client.svelte.ts'
 	import Reactions from '#lib/Reactions.svelte'
 	import RfcHeader from '#lib/RfcHeader.svelte'
 	import { route } from '#lib/ROUTES.ts'
@@ -73,23 +73,22 @@
 	</nav>
 {/if}
 
-<article class="memo">
-	<data.Content />
+<!-- keyed: the links of each post's markdown get rewritten once it is in the DOM -->
+{#key post.slug}<article class="memo" {@attach linksInClient}>
+		<data.Content />
 
-	{#key post.slug}
 		{#if post.bsky && bskyUri}
 			<Reactions uri={bskyUri} url={post.bsky} />
 		{/if}
-	{/key}
 
-	<h2>Author's Address</h2>
-	<pre class="address">Atmosphere: <a href={profileUrl('jyc.dev')}>@jyc.dev</a>
+		<h2>Author's Address</h2>
+		<pre class="address">Atmosphere: <a href={profileUrl('jyc.dev')}>@jyc.dev</a>
 Source:     <a href={source}>{post.slug}.md</a>
 Words:      {post.words}{#if post.tags.length}{NL}Tags:       {#each post.tags as tag, i (tag)}{i
-					? ', '
-					: ''}{#if post.draft}{tag}{:else}<a href={route('/blog/tag/[tag]', { tag })}>{tag}</a
-					>{/if}{/each}{/if}</pre>
-</article>
+						? ', '
+						: ''}{#if post.draft}{tag}{:else}<a href={route('/blog/tag/[tag]', { tag })}>{tag}</a
+						>{/if}{/each}{/if}</pre>
+	</article>{/key}
 
 <nav class="pager" aria-label="Other memos">
 	{#if data.older}
