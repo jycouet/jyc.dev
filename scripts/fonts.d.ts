@@ -12,6 +12,7 @@ declare module 'opentype.js' {
 	}
 	type Box = { x1: number; y1: number; x2: number; y2: number }
 	type Glyph = {
+		unicode?: number
 		unicodes: number[]
 		advanceWidth: number
 		leftSideBearing: number

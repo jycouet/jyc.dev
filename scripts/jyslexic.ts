@@ -12,16 +12,16 @@ const OUT = 'src/lib/fonts/jyslexic.woff2'
 
 /** Source cell width, font units. */
 const SOURCE_CELL = 732
-/** Monaspace Neon's cell (0.62em), so switching fonts keeps every column in place. */
-const CELL = 620
+/** Halfway between the source (0.732em) and Monaspace Neon (0.62em): tighter, still airy. */
+const CELL = 676
 /** Widest ink allowed in a cell, wider glyphs (m, w, M, W, @) get narrowed. */
-const MAX_INK = 580
+const MAX_INK = CELL - 40
 /** Height of the weighted foot when it cannot be measured, and under descenders. */
 const FOOT = 150
 /** The foot keeps this share of its height: still weighted, less heavy. */
 const FOOT_KEEP = 0.72
-/** Highest a foot may end once squeezed, so tall ones (0, O, D) match the rest. */
-const FOOT_MAX = 105
+/** Highest a foot may end once squeezed, so tall ones (0, O, D) stay close to the rest. */
+const FOOT_MAX = 116
 /** Above this, outlines are untouched. */
 const FOOT_TOP = 550
 
@@ -66,6 +66,83 @@ const footAt = (commands: Command[], x: number) => {
 	return ys.length >= 2 && ys[0] <= 20 && ys[1] >= 90 && ys[1] <= 220 ? ys[1] : FOOT
 }
 
+/** Slab serifs, [x1, x2, y1, y2] with x from the cell center: a bare stem leaves the cell half empty. */
+const SERIFS: Record<string, [number, number, number, number][]> = {
+	I: [
+		[-160, 160, 646, 729],
+		[-160, 160, 0, 105],
+	],
+	J: [[-140, 159, 646, 729]],
+	i: [
+		[-140, -10, 477, 547],
+		[-160, 160, 0, 105],
+	],
+	ı: [
+		[-140, -10, 477, 547],
+		[-160, 160, 0, 105],
+	],
+	j: [[-110, 60, 477, 547]],
+	ȷ: [[-110, 60, 477, 547]],
+}
+/** Corner radius of a serif, soft like the rest of the font. */
+const SERIF_R = 22
+
+// signed area of the on-curve polygon: positive when the outline runs counter-clockwise
+const area = (commands: Command[]) => {
+	let sum = 0
+	let start: Command | undefined
+	let prev: Command | undefined
+	for (const c of commands) {
+		if (c.type === 'M') start = prev = c
+		else if (c.type === 'Z' && start && prev) sum += prev.x! * start.y! - start.x! * prev.y!
+		else if (prev) {
+			sum += prev.x! * c.y! - c.x! * prev.y!
+			prev = c
+		}
+	}
+	return sum
+}
+
+// rounded rectangle running the same way as the glyph, so the fill adds up instead of cutting a hole
+const bar = ([x1, x2, y1, y2]: [number, number, number, number], ccw: boolean): Command[] => {
+	const r = SERIF_R
+	const k = r * 0.45
+	const corners: Point[][] = [
+		[
+			{ x: x2 - r, y: y1 },
+			{ x: x2 - r + k, y: y1 },
+			{ x: x2, y: y1 + r - k },
+			{ x: x2, y: y1 + r },
+		],
+		[
+			{ x: x2, y: y2 - r },
+			{ x: x2, y: y2 - r + k },
+			{ x: x2 - r + k, y: y2 },
+			{ x: x2 - r, y: y2 },
+		],
+		[
+			{ x: x1 + r, y: y2 },
+			{ x: x1 + r - k, y: y2 },
+			{ x: x1, y: y2 - r + k },
+			{ x: x1, y: y2 - r },
+		],
+		[
+			{ x: x1, y: y1 + r },
+			{ x: x1, y: y1 + r - k },
+			{ x: x1 + r - k, y: y1 },
+			{ x: x1 + r, y: y1 },
+		],
+	]
+	const ordered = ccw ? corners : corners.toReversed().map((c) => c.toReversed())
+	const out: Command[] = [{ type: 'M', ...ordered[0][0] }]
+	ordered.forEach(([, c1, c2, end], i) => {
+		out.push({ type: 'C', x1: c1.x, y1: c1.y, x2: c2.x, y2: c2.y, x: end.x, y: end.y })
+		out.push({ type: 'L', ...ordered[(i + 1) % ordered.length][0] })
+	})
+	out.push({ type: 'Z' })
+	return out
+}
+
 for (let i = 0; i < font.numGlyphs; i++) {
 	const glyph = font.glyphs.get(i)
 	const cells = Math.round(glyph.advanceWidth / SOURCE_CELL)
@@ -95,6 +172,13 @@ for (let i = 0; i < font.numGlyphs; i++) {
 			for (const c of commands)
 				for (const k of ['x', 'x1', 'x2'] as const) if (k in c) c[k] = left + (c[k]! - x1) * scale
 		glyph.advanceWidth = CELL * cells
+
+		const bars = glyph.unicode && SERIFS[String.fromCodePoint(glyph.unicode).normalize('NFD')[0]]
+		if (cells === 1 && bars) {
+			const ccw = area(commands) > 0
+			for (const [x1, x2, y1, y2] of bars)
+				commands.push(...bar([x1 + CELL / 2, x2 + CELL / 2, y1, y2], ccw))
+		}
 	}
 	for (const c of commands)
 		for (const k of ['x', 'y', 'x1', 'y1', 'x2', 'y2'] as const) if (k in c) c[k] = Math.round(c[k]!)
@@ -107,7 +191,7 @@ const names = {
 	fullName: 'jyslexic',
 	postScriptName: 'jyslexic-Regular',
 	uniqueID: 'jyslexic-Regular',
-	version: 'Version 0.3',
+	version: 'Version 0.4',
 	description: 'jyslexic, a fork of OpenDyslexic Mono by Abelardo Gonzalez, for jyc.dev',
 }
 for (const platform of ['windows', 'macintosh'] as const) {
