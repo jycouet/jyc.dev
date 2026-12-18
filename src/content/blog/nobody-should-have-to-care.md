@@ -33,7 +33,7 @@ Lou tested on mom. I test on my brothers, and they are THE perfect panel. PERFEC
 
 We are 4, and all VERY different. Each time I think about something, I can test it against my bros!
 
-**Geoffrey** ([@geoffreycouet.fr](https://bsky.app/profile/geoffreycouet.fr)) is a comedian. He was on Linktree, because sharing what he is doing and when is a de facto thing in his job. Once I showed him [Blento](https://blento.app), he was hooked! Very easy: in 2 clicks he can change things. He even switched his husband to it! A user recommending an Atmosphere app to another user, without knowing ANYTHING about the Atmosphere.
+**Geoffrey** ([@geoffreycouet.fr](https://bsky.app/profile/geoffreycouet.fr)) is a comedian. He was on Linktree, because sharing what he is doing and when is a de facto thing in his job. Once I showed him [Blento](https://blento.app), he was hooked! Very easy: in 2 clicks he can change things. He even switched his husband to it! A user recommending an Atmosphere app to another user, without knowing ANYTHING about the Atmosphere. _(Shit, I'm still saying "Atmosphere" too many times!!!)_
 
 Then I told them: "oh, and you can also speak on Bluesky!". "Oh no, I don't want to be on social media, and I don't want to create an account there."
 
