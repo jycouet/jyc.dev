@@ -30,6 +30,12 @@ I was all wrong.
 
 Users don't care a lot about their data. Hummm, they care... but they don't really care... "Jean-Yves, you are too technical."
 
+I discovered atproto while building [skyzoo.blue](https://skyzoo.blue). You enter your Bluesky handle and you get an animal based on your activity. [My pitch in 2024?](https://bsky.app/profile/jyc.dev/post/3ldyhjjkgt22h)
+
+> Are you 🐝🦚🕷️🦥🐱🦉 or 🦋 ?
+
+So I already knew how to get people interested in their own data! What happened between the sloth and the half marathon?! 😅
+
 Let's say you want to run a half marathon. You already ran one 2 years ago and you would like to check how you trained for it. How many times a week did you go running? How long was your longest run? And how many days before the race did you do your last long run?
 
 Now imagine you switched apps in between and your journal starts on the day you switched. Ah merde! What do you do? You install the previous one again? You keep both? And the day you change again you keep all 3?
@@ -90,6 +96,16 @@ He already has an Atmosphere account! He doesn't know it. And it's perfectly fin
 
 Btw, I want Mathieu to decide what he does with HIS data. He tells me. And me, I ask again 🤦‍♂️
 
+## 4 bros, 4 setups
+
+Little quiz! Looking at our handles, can you spot the 2 accounts hosted by Bluesky?
+
+Alexis, easy! The `bsky.social` gave it away. And... Geoffrey! Yes, the one who doesn't want to be on social media! He uses his own domain, `geoffreycouet.fr`, on Blento.
+
+Mathieu has a `kimbia.social` handle and Kimbia hosts his account. And me, I use my own domain, `jyc.dev`, and my account lives on `npmx.social`. I'm a .dev after all!!!
+
+2 personal domains, 3 hosts, 4 bros. Diversity at its [PIC](https://bsky.app/profile/jyc.dev/post/3mgascjdjr22w)!!!
+
 ## And my mum?!
 
 I speak sooo much about owning your data (I annoy so many people with this!) that my mum is now pitching to her town that they need a Bluesky account to communicate!
@@ -114,7 +130,7 @@ And if I have a friend preparing a half marathon, guess which link I'm going to 
 
 Our best promoters are the users of our apps. They will share what this or that app managed to solve for them.
 
-I got Geoffrey to switch to Blento. Geoffrey got his husband to switch to Blento. One of us needed to write 1,200 words to understand what the other one did naturally 😅
+I got Geoffrey to switch to Blento. Geoffrey got his husband to switch to Blento. One of us needed to write 1,400 words to understand what the other one did naturally 😅
 
 And our users don't need to solve data ownership.
 
