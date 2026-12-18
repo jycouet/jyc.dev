@@ -1,4 +1,4 @@
-import { tid } from './tid'
+import { tid } from './tid.ts'
 
 export const SITE_URL = 'https://jyc.dev'
 export const HANDLE = 'jyc.dev'

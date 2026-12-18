@@ -24,7 +24,6 @@
     "@fontsource/monaspace-radon": "^5.3.1",
     "@kitql/eslint-config": "0.10.3",
     "@kitql/handles": "0.4.3",
-    "@resvg/resvg-js": "^2.6.2",
     "@sveltejs/adapter-node": "^6.0.0",
     "@sveltejs/kit": "^3.4.1",
     "@sveltejs/vite-devtools-svelte": "^0.11.1",
@@ -37,7 +36,6 @@
     "@vitest/ui": "5.1.2",
     "eslint": "10.15.0",
     "mdsvex": "1.2.0",
-    "opentype.js": "^2.0.2",
     "oxfmt": "0.80.0",
     "posthog-js": "1.186.1",
     "svelte": "5.59.2",
@@ -54,5 +52,9 @@
   },
   "imports": {
     "#lib/*": "./src/lib/*"
+  },
+  "dependencies": {
+    "@resvg/resvg-js": "^2.6.2",
+    "opentype.js": "^2.0.2"
   }
 }
