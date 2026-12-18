@@ -1,13 +1,16 @@
+import blacksky from './assets/clients/blacksky.svg'
+import bluesky from './assets/clients/bluesky.svg'
+import mu from './assets/clients/mu.svg'
+import parfait from './assets/clients/parfait.svg'
+import witchsky from './assets/clients/witchsky.svg'
+
 /** Atmosphere apps that open any Bluesky post or profile at the same path. */
 export const CLIENTS = [
-	{ id: 'bluesky', host: 'https://bsky.app' },
-	{ id: 'blacksky', host: 'https://blacksky.community' },
-	{ id: 'deer', host: 'https://deer.social' },
-	{ id: 'witchsky', host: 'https://witchsky.app' },
-	{ id: 'mu', host: 'https://mu.social' },
-	{ id: 'reddwarf', host: 'https://reddwarf.app' },
-	{ id: 'anisota', host: 'https://anisota.net' },
-	{ id: 'parfait', host: 'https://parfait.social' },
+	{ id: 'bluesky', host: 'https://bsky.app', icon: bluesky },
+	{ id: 'blacksky', host: 'https://blacksky.community', icon: blacksky },
+	{ id: 'mu', host: 'https://mu.social', icon: mu },
+	{ id: 'witchsky', host: 'https://witchsky.app', icon: witchsky },
+	{ id: 'parfait', host: 'https://parfait.social', icon: parfait },
 ] as const
 
 export type ClientId = (typeof CLIENTS)[number]['id']

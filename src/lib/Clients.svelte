@@ -8,9 +8,12 @@
 		<button
 			type="button"
 			aria-pressed={client.id === c.id}
-			title={c.host.replace('https://', '')}
-			onclick={() => setClient(c.id)}>[{c.id}]</button
+			aria-label={c.id}
+			title={c.id}
+			onclick={() => setClient(c.id)}
 		>
+			<span class="icon" style="--icon: url(&quot;{c.icon}&quot;)"></span>
+		</button>
 	{/each}
 </p>
 
@@ -18,21 +21,36 @@
 	.clients {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 0 1ch;
+		align-items: center;
+		gap: 0.25rem 1.2ch;
 	}
 	button {
-		background: none;
+		display: grid;
+		padding: 0.15rem;
 		border: 0;
-		padding: 0;
-		font: inherit;
-		color: var(--quiet);
+		border-bottom: 2px solid transparent;
+		background: none;
 		cursor: pointer;
 	}
-	button:hover {
-		color: var(--ink);
+	/* one colour per phase: the logo is a mask filled with the ink */
+	.icon {
+		width: 1.7em;
+		height: 1.7em;
+		background: var(--quiet);
+		mask: var(--icon) center / contain no-repeat;
+		opacity: 0.75;
+		transition:
+			opacity 0.15s ease-out,
+			background-color 0.15s ease-out;
+	}
+	button:hover .icon {
+		opacity: 1;
 	}
 	button[aria-pressed='true'] {
+		border-bottom-color: var(--l1);
+	}
+	button[aria-pressed='true'] .icon {
 		background: var(--ink);
-		color: var(--ground);
+		opacity: 1;
 	}
 </style>
