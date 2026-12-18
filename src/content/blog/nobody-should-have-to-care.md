@@ -39,7 +39,7 @@ Then I told them: "oh, and you can also speak on Bluesky!". "Oh no, I don't want
 
 **Alexis** ([@alexiscoute.bsky.social](https://bsky.app/profile/alexiscoute.bsky.social)) is a chef, with a nice restaurant in Marseille: [Nabu et Jéro](https://www.nabuetjero.com/). He was curious about social media and created an account... but I'm not sure how many times he logged in since. Being able to tweak his website every week to update the menu could be a thing. Today he needs to ask the person managing his online stuff!
 
-**My youngest bro** ([@gueco13.kimbia.social](https://bsky.app/profile/gueco13.kimbia.social)) barely knows what a website is! He is full on phone. What a generation! I enrolled him on [Kimbia](https://kimbia.app) (of course ^^), and each time I tell him that he can post a run in public, he says: "no, I don't want a Bluesky account, don't make it complicated, jyc!".
+**My youngest bro** ([@gueco13.kimbia.social](https://bsky.app/profile/gueco13.kimbia.social)) barely knows what a website is! He is full on phone. What a generation! I enrolled him on [Kimbia](https://kimbia.app) (of course), and each time I tell him that he can post a run in public, he says: "no, I don't want a Bluesky account, don't make it complicated, jyc!".
 
 The funny part? With that handle, he already has an Atmosphere account. He doesn't know. And that's fine.
 
