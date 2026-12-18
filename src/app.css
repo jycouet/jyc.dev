@@ -3,6 +3,13 @@
 @import '@fontsource/monaspace-neon/400-italic.css';
 @import '@fontsource/monaspace-radon/400.css';
 
+/* our fork of OpenDyslexic Mono, built by `pnpm font:jyslexic` */
+@font-face {
+	font-family: 'jyslexic';
+	src: url('./lib/fonts/jyslexic.woff2') format('woff2');
+	font-display: swap;
+}
+
 /* jour: paper and ink */
 :root {
 	--ground: #fbfbf9;
@@ -327,6 +334,12 @@ button.link {
 	position: absolute;
 	left: -3ch;
 	color: var(--quiet);
+}
+
+/* the reading font, picked in the header; the hand notes follow so the page reads as one voice */
+:root[data-font='jyslexic'] {
+	--mono: 'jyslexic', ui-monospace, monospace;
+	--hand: 'jyslexic', ui-monospace, monospace;
 }
 
 /* konami */

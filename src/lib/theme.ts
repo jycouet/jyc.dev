@@ -16,6 +16,20 @@ export const nextPhase = () => {
 	setPhase(PHASES[(i + 1) % PHASES.length])
 }
 
+export const FONTS = ['mono', 'jyslexic'] as const
+export type Font = (typeof FONTS)[number]
+
+export const currentFont = (): Font =>
+	document.documentElement.dataset.font === 'jyslexic' ? 'jyslexic' : 'mono'
+
+export const setFont = (font: Font) => {
+	if (font === 'mono') delete document.documentElement.dataset.font
+	else document.documentElement.dataset.font = font
+	localStorage.setItem('font', font)
+}
+
+export const nextFont = () => setFont(currentFont() === 'mono' ? 'jyslexic' : 'mono')
+
 export const toggle1999 = () => {
 	const on = document.documentElement.classList.toggle('y1999')
 	if (on) localStorage.setItem('1999', '1')

@@ -5,7 +5,7 @@
 	import { route } from '#lib/ROUTES.ts'
 
 	import Clients from './Clients.svelte'
-	import { nextPhase, toggle1999 } from './theme'
+	import { nextFont, nextPhase, toggle1999 } from './theme'
 
 	const KONAMI = [
 		'ArrowUp',
@@ -47,6 +47,9 @@
 			case 't':
 				nextPhase()
 				break
+			case 'f':
+				nextFont()
+				break
 			case 'h':
 				goto(route('/'))
 				break
@@ -77,6 +80,7 @@
 |    p      projects                   |
 |    j / k  older / newer RFC          |
 |    t      next phase (nuit/aube/jour)|
+|    f      font (mono/jyslexic)       |
 |    ?      this appendix              |
 |                                      |
 |    <span class="hand">one more, from a famous game</span>      |

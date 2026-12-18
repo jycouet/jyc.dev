@@ -9,6 +9,7 @@
 
 	import fav from '#lib/assets/favicon.svg'
 	import { loadClient, profileUrl } from '#lib/client.svelte.ts'
+	import Fonts from '#lib/Fonts.svelte'
 	import Keys from '#lib/Keys.svelte'
 	import Phases from '#lib/Phases.svelte'
 	import { route } from '#lib/ROUTES.ts'
@@ -65,7 +66,10 @@
 			<a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a>
 		{/each}
 	</nav>
-	<Phases />
+	<div class="prefs">
+		<Fonts />
+		<Phases />
+	</div>
 </header>
 
 <main>
@@ -79,7 +83,8 @@
 		<a href="https://github.com/jycouet">github</a>
 		/ <a href="https://tangled.org/jyc.dev">tangled</a> ·
 		<a href="https://blento.app/jyc.dev">blento</a> ·
-		<a href={route('GET /rss.xml')}>rss</a> · press <kbd>?</kbd>
+		<a href={route('GET /rss.xml')}>rss</a> ·
+		<a href={route('/jyslexic')}>jyslexic</a> · press <kbd>?</kbd>
 	</p>
 </footer>
 
@@ -96,6 +101,11 @@
 	nav {
 		display: flex;
 		gap: 2ch;
+	}
+	.prefs {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.25rem 3ch;
 	}
 	nav a,
 	nav a:visited {
