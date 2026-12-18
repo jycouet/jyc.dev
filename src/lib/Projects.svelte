@@ -70,6 +70,7 @@
 	.map {
 		font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
 		overflow-x: auto;
+		overflow-y: hidden;
 		line-height: 1.35;
 		color: var(--quiet);
 		margin: 1rem 0 1.25rem;

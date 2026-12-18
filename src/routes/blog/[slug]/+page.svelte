@@ -123,9 +123,11 @@ Words:      {post.words}{#if post.tags.length}{NL}Tags:       {#each post.tags a
 		padding-bottom: 1.5rem;
 		margin-bottom: 1rem;
 	}
+	/* short lines, nothing to scroll: visible keeps link underlines from being clipped */
 	.address {
 		border: 0;
 		padding: 0;
+		overflow: visible;
 	}
 	.pager {
 		display: grid;

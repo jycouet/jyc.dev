@@ -301,6 +301,8 @@ button.link {
 	padding: 1rem 2ch;
 	margin: 0 0 1.5rem;
 	overflow-x: auto;
+	/* overflow-x alone turns y to auto too: a 1px underline would get a Windows scrollbar */
+	overflow-y: hidden;
 	white-space: pre;
 	tab-size: 2;
 }

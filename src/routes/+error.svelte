@@ -41,6 +41,7 @@
 		width: fit-content;
 		max-width: 100%;
 		overflow-x: auto;
+		overflow-y: hidden;
 	}
 	.here strong {
 		font-weight: 400;
