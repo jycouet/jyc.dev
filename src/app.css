@@ -92,6 +92,8 @@
 html {
 	background: var(--ground);
 	scrollbar-color: var(--rule) var(--ground);
+	/* always on, so short and long pages keep the same column */
+	overflow-y: scroll;
 }
 
 body {
