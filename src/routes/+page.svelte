@@ -1,5 +1,4 @@
 <script lang="ts">
-	import { profileUrl } from '#lib/client.svelte.ts'
 	import Projects from '#lib/Projects.svelte'
 	import RfcHeader from '#lib/RfcHeader.svelte'
 	import { route } from '#lib/ROUTES.ts'
@@ -45,13 +44,6 @@
 
 	<h2>Projects</h2>
 	<Projects />
-
-	<h2>Author's Address</h2>
-	<pre class="address">Atmosphere: <a href={profileUrl('jyc.dev')}>@jyc.dev</a>
-Code:       <a href="https://github.com/jycouet">github</a> / <a href="https://tangled.org/jyc.dev"
-			>tangled</a
-		>
-Blento:     <a href="https://blento.app/jyc.dev">blento.app/jyc.dev</a></pre>
 </div>
 
 <style>
@@ -66,10 +58,6 @@ Blento:     <a href="https://blento.app/jyc.dev">blento.app/jyc.dev</a></pre>
 	.more {
 		margin-top: 0.75rem;
 		padding-left: 16ch;
-	}
-	.address {
-		border: 0;
-		padding: 0;
 	}
 	@media (max-width: 600px) {
 		.more {
