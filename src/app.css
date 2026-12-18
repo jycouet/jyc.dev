@@ -258,27 +258,59 @@ button.link {
 .memo {
 	counter-reset: section;
 }
+/* prose only (components carry a class): mono needs more leading, and a
+   shorter measure; code and art keep the full column */
+.memo > :is(p, ul, ol, blockquote):not([class]) {
+	line-height: 1.75;
+	max-width: 68ch;
+}
+.memo p {
+	margin-bottom: 1.25rem;
+}
+.memo li + li {
+	margin-top: 0.35rem;
+}
 .memo h2 {
 	counter-increment: section;
 	counter-reset: sub;
+	margin-top: 3.5rem;
 }
 .memo h2::before {
 	content: counter(section) '.  ';
 	white-space: pre;
+	color: var(--l1);
 }
 .memo h3 {
 	counter-increment: sub;
+	margin-top: 2.25rem;
 }
 .memo h3::before {
 	content: counter(section) '.' counter(sub) '.  ';
 	white-space: pre;
+	color: var(--quiet);
 }
 .memo pre {
 	border: 1px dashed var(--rule);
 	padding: 1rem 2ch;
-	margin: 0 0 1rem;
+	margin: 0 0 1.5rem;
 	overflow-x: auto;
 	white-space: pre;
+	tab-size: 2;
+}
+/* code blocks, not the ASCII art: a tinted page so they read apart from prose */
+.memo pre:has(> code) {
+	position: relative;
+	background: var(--code);
+	font-size: 0.9em;
+	line-height: 1.6;
+}
+.memo pre[data-language]::before {
+	content: attr(data-language);
+	position: absolute;
+	top: 0.2rem;
+	right: 1ch;
+	font-size: 0.8em;
+	color: var(--quiet);
 }
 .memo ul,
 .memo ol {
