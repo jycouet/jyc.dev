@@ -7,6 +7,7 @@ import { logo, type Shadow } from '../src/lib/logo.ts'
 
 const FAVICON = 'src/lib/assets/favicon.svg'
 const SHARE = 'static/og.png'
+const TOUCH = 'static/apple-touch-icon.png'
 
 // nuit, the phase the logo pops most on; keep in step with app.css
 const NUIT = {
@@ -16,7 +17,7 @@ const NUIT = {
 	rule: '#2c2d30',
 	l: ['#ff7a5c', '#93b1ff', '#7fd49a', '#ff8fcf', '#ffc45c', '#b99bff', '#e8e5dd'],
 }
-const JOUR_L1 = '#d93f22'
+const JOUR_L1 = '#c1381e'
 
 const paths = (word: string, shadow: Shadow, color: (i: number) => string) => {
 	const mark = logo(word, shadow)
@@ -39,6 +40,15 @@ writeFileSync(
 	FAVICON,
 	`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${square}"><style>svg{--c:${JOUR_L1}}@media (prefers-color-scheme: dark){svg{--c:${NUIT.l[0]}}}</style>${j.body}</svg>\n`,
 )
+
+// home screen icon: iOS fills transparency with black and rounds the corners itself, so a full square
+const big = paths('J', 'double', () => NUIT.l[0])
+const inner = 112
+const touch = `<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180" viewBox="0 0 180 180">
+<rect width="180" height="180" fill="${NUIT.ground}"/>
+<g transform="translate(${(180 - (inner * big.w) / big.h) / 2} ${(180 - inner) / 2}) scale(${inner / big.h})">${big.body}</g>
+</svg>`
+writeFileSync(TOUCH, new Resvg(touch).render().asPng())
 
 const load = (file: string) => {
 	const bytes = readFileSync(`node_modules/@fontsource/monaspace-neon/files/${file}`)
@@ -67,4 +77,4 @@ ${text(regular, 'Svelte maintainer, Remult nerd, citizen of the atmosphere', 24,
 </svg>`
 writeFileSync(SHARE, new Resvg(share).render().asPng())
 
-console.info(`${FAVICON}, ${SHARE}`)
+console.info(`${FAVICON}, ${TOUCH}, ${SHARE}`)

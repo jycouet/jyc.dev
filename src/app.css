@@ -19,11 +19,12 @@
 	--code: #f1f0ec;
 	--link: #1a3fd6;
 	--visited: #6a35c2;
-	--l1: #d93f22;
+	/* every accent reads as text: at least 4.5:1 on --ground and --code */
+	--l1: #c1381e;
 	--l2: #1a3fd6;
-	--l3: #23854a;
+	--l3: #207943;
 	--l4: #c2338a;
-	--l5: #b86f00;
+	--l5: #995c00;
 	--l6: #6d3fd1;
 	--l7: #16171a;
 	--select: #ffe27a;

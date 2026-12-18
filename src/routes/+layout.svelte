@@ -58,6 +58,7 @@
 <svelte:head>
 	<link rel="icon" href={fav} type="image/svg+xml" />
 	<!-- written by `pnpm logo` -->
+	<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 	<meta property="og:image" content="{SITE_URL}/og.png" />
 	<meta property="og:image:width" content="1200" />
 	<meta property="og:image:height" content="630" />
