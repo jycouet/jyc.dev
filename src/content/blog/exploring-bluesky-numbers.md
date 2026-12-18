@@ -4,7 +4,6 @@ date: 2024-11-17
 description: Digging into Bluesky and AT Protocol registration numbers, different ways to count users, and a mystery delta.
 tags: [bluesky, atproto]
 bsky: https://bsky.app/profile/jyc.dev/post/3lb5z3y6ab223
-note: start here
 ---
 
 Ever wondered about your place in the Bluesky universe? 🌌 🤔 Like, "When did I actually join?" or "What's my user number?" Well, sit back and read - it's a bit more interesting (and complex) than you might think!
