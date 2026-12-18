@@ -1,6 +1,10 @@
 <script lang="ts">
 	import { onMount } from 'svelte'
 
+	import like from './assets/reactions/like.svg'
+	import quote from './assets/reactions/quote.svg'
+	import reply from './assets/reactions/reply.svg'
+	import repost from './assets/reactions/repost.svg'
 	import { inClient, postUrl, profileUrl } from './client.svelte'
 	import Clients from './Clients.svelte'
 
@@ -73,9 +77,13 @@
 		<p class="quiet">Bluesky did not answer. <a href={open}>See the post there</a>.</p>
 	{:else if thread?.post}
 		{@const p = thread.post}
-		<pre class="counts"><a href={open}
-				>♥ {p.likeCount ?? 0}  ⟲ {p.repostCount ?? 0}  ❝ {p.quoteCount ?? 0}  ↳ {p.replyCount ?? 0}</a
-			></pre>
+		<a class="counts" href={open}>
+			{#each [{ kind: 'like', icon: like, n: p.likeCount }, { kind: 'repost', icon: repost, n: p.repostCount }, { kind: 'quote', icon: quote, n: p.quoteCount }, { kind: 'reply', icon: reply, n: p.replyCount }] as r (r.kind)}
+				<span class="count {r.kind}" title="{r.n ?? 0} {r.kind}{r.n === 1 ? '' : 's'}">
+					<span class="icon" style="--icon: url(&quot;{r.icon}&quot;)"></span>{r.n ?? 0}
+				</span>
+			{/each}
+		</a>
 		{#if likers.length}
 			<p class="likers">
 				{#each likers as a (a.did)}
@@ -112,12 +120,45 @@
 		background: var(--rule);
 		vertical-align: middle;
 	}
-	.counts {
-		border: 0;
-		padding: 0;
-	}
-	.counts a {
+	.counts,
+	.counts:visited {
+		display: inline-flex;
+		flex-wrap: wrap;
+		gap: 0.5rem 3ch;
+		margin-bottom: 1rem;
+		color: var(--ink);
 		text-decoration: none;
+	}
+	.count {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.6ch;
+	}
+	/* hand-drawn marks, a mask filled with the phase colour */
+	.icon {
+		width: 1.3em;
+		height: 1.3em;
+		mask: var(--icon) center / contain no-repeat;
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		.icon {
+			transition: transform 0.15s ease-out;
+		}
+		.counts:hover .icon {
+			transform: scale(1.12);
+		}
+	}
+	.like .icon {
+		background: var(--l1);
+	}
+	.repost .icon {
+		background: var(--l3);
+	}
+	.quote .icon {
+		background: var(--l6);
+	}
+	.reply .icon {
+		background: var(--l2);
 	}
 	.likers {
 		display: flex;
