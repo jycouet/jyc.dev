@@ -6,7 +6,7 @@ tags: [atproto, kimbia, ux]
 draft: true
 ---
 
-[Lou](https://bsky.app/profile/lou.gg) wrote [On Atmosphere Experiences](https://lou.gg/blog/on-atmosphere-experiences), and it is exactly the post I wanted to write. It starts with a slide from Rich Harris at Svelte Summit, two words: _"We care"_. Then Lou reads the pitch of Colibri on the phone to their mom, and gets back: _"Eh. Cool. That sure is a lot of information."_
+[Lou](https://bsky.app/profile/lou.gg) wrote [On Atmosphere Experiences](https://lou.gg/blog/on-atmosphere-experiences), and it is exactly the post I wanted to write. It starts with a slide from Rich Harris at Svelte Summit, two words: _"We care"_. Then Lou reads the pitch of Colibri to mom on the phone, and gets back: _"Eh. Cool. That sure is a lot of information."_
 
 So go read it first! Here is my side of the story.
 
