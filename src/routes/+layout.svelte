@@ -85,14 +85,15 @@
 </main>
 
 <footer>
-	<pre class="pagefoot"><span>jyc.dev</span><span>Personal</span><span>[Page 1]</span></pre>
+	<pre class="pagefoot"><a href={route('/')}>jyc.dev</a><span>Personal</span><span
+			>press <kbd>?</kbd></span
+		></pre>
 	<p>
-		<a href={profileUrl('jyc.dev')}>atmosphere</a><Clients compact /> · code:
+		<a href={profileUrl('jyc.dev')}>atmosphere</a><Clients compact /> ·
 		<a href="https://github.com/jycouet">github</a>
 		/ <a href="https://tangled.org/jyc.dev">tangled</a> ·
 		<a href="https://blento.app/jyc.dev">blento</a> ·
-		<a href={route('GET /rss.xml')}>rss</a> ·
-		<a href={route('/jyslexic')}>jyslexic</a> · press <kbd>?</kbd>
+		<a href={route('/jyslexic')}>jyslexic</a>
 	</p>
 </footer>
 

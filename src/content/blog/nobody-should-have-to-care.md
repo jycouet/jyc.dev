@@ -1,0 +1,54 @@
+---
+title: Nobody should have to care about the Atmosphere
+date: 2026-12-18
+description: I wanted every runner to care about their data. I was all wrong, and my three brothers proved it.
+tags: [atproto, kimbia, ux]
+draft: true
+---
+
+[Lou](https://bsky.app/profile/lou.gg) wrote [On Atmosphere Experiences](https://lou.gg/blog/on-atmosphere-experiences), and it is exactly the post I wanted to write. It starts with a slide from Rich Harris at Svelte Summit, two words: _"We care"_. Then Lou reads the pitch of Colibri on the phone to their mom, and gets back: _"Eh. Cool. That sure is a lot of information."_
+
+So go read it first! Here is my side of the story.
+
+## I was all wrong
+
+When I started [Kimbia](https://kimbia.app), I wanted to tell every runner two things:
+
+- you should care about your data,
+- Bluesky is an amazing place, you can tweet your runs there!
+
+I was all wrong.
+
+**1/ Users don't care much about their data.** They care... but they don't _really_ care. And Jean-Yves, you are too technical.
+
+**2/ So now it's feature, feature, feature!** Nothing else. The underlying tech is 0 important. In a traditional app, no one tells you that it runs on PostgreSQL. But here, a dev speaking about atproto gets there after 2 sentences. It's like saying "SQLite is amazing!". Yes, it is. Don't say it to your family, they don't care!
+
+Lou says it better: telling people that their data is hosted with them is an implementation detail. If they are curious, finding it out themselves is an _aha_ moment, worth much more than us info-bombing them.
+
+## The perfect panel
+
+Lou tested on their mom. I test on my brothers, and they are THE perfect panel. PERFECT!
+
+![4 brothers smiling, each holding a glass of champagne](https://npmx.social/xrpc/com.atproto.sync.getBlob?did=did%3Aplc%3Adacfxuonkf2qtqft22sc23tu&cid=bafkreiadixybu3f7rrqrbrvtn76yzycg3k63w7jwqxfvzadvpi57t3naoy)
+
+We are 4, and all VERY different. Each time I think about something, I can test it against my bros!
+
+**[Geoffrey](https://geoffreycouet.fr)** is a comedian. He was on Linktree, because sharing what he is doing and when is a de facto thing in his job. Once I showed him [Blento](https://blento.app), he was hooked! Very easy: in 2 clicks he can change things. He even switched his husband to it! A user recommending an Atmosphere app to another user, without knowing ANYTHING about the Atmosphere.
+
+Then I told them: "oh, and you can also speak on Bluesky!". "Oh no, I don't want to be on social media, and I don't want to create an account there."
+
+**[Alexis](https://bsky.app/profile/alexiscoute.bsky.social)** is a chef, with a nice restaurant in Marseille: [Nabu et Jéro](https://www.nabuetjero.com/). He was curious about social media and created an account... but I'm not sure how many times he logged in since. Being able to tweak his website every week to update the menu could be a thing. Today he needs to ask the person managing his social media.
+
+**My youngest bro** barely knows what a website is! He is full on phone. What a generation! I enrolled him on [Kimbia](https://kimbia.app) (of course ^^), and each time I tell him that he can post a run in public, he says: "no, I don't want a Bluesky account, don't make it complicated, jyc!".
+
+The funny part? As `@gueco13.kimbia.social`, he already has an Atmosphere account. He doesn't know. And that's fine.
+
+## Stop being a dev
+
+Yes, the Atmosphere as a concept is a complicated thing. So, dev (me): stop being a dev! Build experiences, and that's it. Sell the experience.
+
+And when someone asks, Lou has the sentence: _"an open network of apps that all work with the same account"_. No protocol, no decentralization, no PDS.
+
+Then, when users start using their account in different places, it will start to shine by itself.
+
+There was never a better time than now!

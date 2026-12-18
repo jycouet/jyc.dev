@@ -20,7 +20,11 @@
 	<title>{post.title} · jyc.dev</title>
 	<meta name="description" content={post.description} />
 	<link rel="canonical" href="{SITE_URL}/blog/{post.slug}" />
-	<link rel="site.standard.document" href={post.uri} />
+	{#if post.draft}
+		<meta name="robots" content="noindex" />
+	{:else}
+		<link rel="site.standard.document" href={post.uri} />
+	{/if}
 	<meta property="og:type" content="article" />
 	<meta property="og:title" content={post.title} />
 	<meta property="og:description" content={post.description} />
@@ -28,6 +32,7 @@
 </svelte:head>
 
 <RfcHeader
+	series={post.draft ? 'Internet-Draft' : undefined}
 	number={rfc(post.number)}
 	category={post.tags[0] ?? 'Personal'}
 	date={monthYear(post.date)}
@@ -45,11 +50,16 @@
 
 <section class="front">
 	<h2>Status of This Memo</h2>
-	<p class="quiet">
-		This document is a <a href="https://pdsls.dev/{post.uri}">standard.site record</a> on the
-		atmosphere{#if post.bsky}, announced <a href={inClient(post.bsky)}>there</a>{/if}. Distribution of
-		this memo is unlimited.
-	</p>
+	{#if post.draft}
+		<p class="quiet">
+			This document is an Internet-Draft, shared by link for review. It is not listed anywhere yet,
+			please do not distribute it.
+		</p>
+	{:else}<p class="quiet">
+			This document is a <a href="https://pdsls.dev/{post.uri}">standard.site record</a> on the
+			atmosphere{#if post.bsky}, announced <a href={inClient(post.bsky)}>there</a>{/if}. Distribution
+			of this memo is unlimited.
+		</p>{/if}
 </section>
 
 {#if post.toc.length > 1}
@@ -77,7 +87,8 @@
 Source:     <a href={source}>{post.slug}.md</a>
 Words:      {post.words}{#if post.tags.length}{NL}Tags:       {#each post.tags as tag, i (tag)}{i
 					? ', '
-					: ''}<a href={route('/blog/tag/[tag]', { tag })}>{tag}</a>{/each}{/if}</pre>
+					: ''}{#if post.draft}{tag}{:else}<a href={route('/blog/tag/[tag]', { tag })}>{tag}</a
+					>{/if}{/each}{/if}</pre>
 </article>
 
 <nav class="pager" aria-label="Other memos">
