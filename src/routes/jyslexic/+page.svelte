@@ -60,9 +60,16 @@
 		</ul>
 
 		<h2>Alphabet</h2>
-		<p class="big">{UPPER}</p>
-		<p class="big">{LOWER}</p>
-		<p class="big">{DIGITS}</p>
+		<div class="versus">
+			{#each [{ name: 'OpenDyslexic Mono', note: 'the original', cls: 'original' }, { name: 'jyslexic', note: 'v0.4', cls: '' }] as font (font.name)}
+				<figure class={font.cls}>
+					<figcaption>{font.name} <span class="quiet">· {font.note}</span></figcaption>
+					<p class="big">{UPPER}</p>
+					<p class="big">{LOWER}</p>
+					<p class="big">{DIGITS}</p>
+				</figure>
+			{/each}
+		</div>
 
 		<h2>Look-alikes</h2>
 		<p>The letters that swap places. Each one has to look like itself and nothing else.</p>
@@ -102,6 +109,11 @@
 </div>
 
 <style>
+	@font-face {
+		font-family: 'OpenDyslexic Mono';
+		src: url('../../lib/fonts/opendyslexic-mono.woff2') format('woff2');
+		font-display: swap;
+	}
 	/* this page always shows the font, whatever the reader picked */
 	.jy {
 		--mono: 'jyslexic', ui-monospace, monospace;
@@ -117,12 +129,39 @@
 		text-align: center;
 		color: var(--quiet);
 	}
+	/* the one section that leaves the column: two alphabets need the room */
+	.versus {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 2rem 4ch;
+		width: min(100vw - 3rem, 1500px);
+		margin-left: 50%;
+		transform: translateX(-50%);
+	}
+	figure {
+		margin: 0;
+	}
+	figcaption {
+		color: var(--quiet);
+		margin-bottom: 0.5rem;
+		border-bottom: 1px dashed var(--rule);
+	}
+	.original .big {
+		font-family: 'OpenDyslexic Mono', ui-monospace, monospace;
+	}
 	.big {
-		font-size: 1.9em;
+		font-size: clamp(1.3em, 1.9vw, 2em);
 		line-height: 1.4;
-		letter-spacing: 0.05em;
 		overflow-wrap: anywhere;
 		margin-bottom: 0.5rem;
+	}
+	@media (max-width: 700px) {
+		.versus {
+			grid-template-columns: 1fr;
+			width: auto;
+			margin-left: 0;
+			transform: none;
+		}
 	}
 	.pairs {
 		display: grid;

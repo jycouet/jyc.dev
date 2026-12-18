@@ -9,6 +9,7 @@ const { compress } = wawoff2
 
 const SOURCE = 'fonts/jyslexic/source.otf'
 const OUT = 'src/lib/fonts/jyslexic.woff2'
+const ORIGINAL = 'src/lib/fonts/opendyslexic-mono.woff2'
 
 /** Source cell width, font units. */
 const SOURCE_CELL = 732
@@ -203,6 +204,8 @@ for (const platform of ['windows', 'macintosh'] as const) {
 const otf = new Uint8Array(font.toArrayBuffer())
 mkdirSync(dirname(OUT), { recursive: true })
 writeFileSync(OUT, await compress(otf))
+// the specimen page shows the untouched original next to the fork
+writeFileSync(ORIGINAL, await compress(new Uint8Array(bytes)))
 
 // the specimen page lists every mapped character
 const chars = new Set<number>()
