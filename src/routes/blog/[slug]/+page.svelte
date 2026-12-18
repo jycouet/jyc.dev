@@ -133,10 +133,11 @@ Words:      {post.words}{#if post.tags.length}{NL}Tags:       {#each post.tags a
 		padding-bottom: 1.5rem;
 		margin-bottom: 1rem;
 	}
-	/* short lines, nothing to scroll: visible keeps link underlines from being clipped */
+	/* Wrap long source links on phones and leave room for their underlines. */
 	.address {
 		border: 0;
 		padding: 0;
+		white-space: pre-wrap;
 		overflow: visible;
 	}
 	.pager {

@@ -248,6 +248,12 @@ button.link {
 	color: var(--l4);
 }
 
+.didascalie {
+	margin: 0 0 1.25rem 3ch;
+	max-width: 62ch;
+	text-wrap: pretty;
+}
+
 .tok.keyword {
 	color: var(--l6);
 }

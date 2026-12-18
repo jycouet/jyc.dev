@@ -1,59 +1,130 @@
 ---
 title: Nobody should have to care about the Atmosphere
 date: 2026-12-18
-description: I wanted every runner to care about their data. I was all wrong, and my bros proved it.
+description: My brother managed to get his husband on Blento. I managed to get both of them to tell me they didn't want a Bluesky account.
 tags: [atproto, kimbia, ux]
 draft: true
 ---
 
-Lou ([@lou.gg](https://bsky.app/profile/lou.gg)) wrote [On Atmosphere Experiences](https://lou.gg/blog/on-atmosphere-experiences), and it is exactly the post I wanted to write. Lou reads the pitch of an app to mom on the phone, and gets back: _"Eh. Cool. That sure is a lot of information."_
+<script>
+	import Didascalie from '#lib/Didascalie.svelte'
+</script>
 
-So go read it first! Here is my side of the story.
+> "No, I don't want a Bluesky account, don't make it complicated, jyc!"
 
-## I was all wrong
+This is what my youngest brother answers each time I tell him he can post his run in public.
 
-When I started [Kimbia](https://kimbia.app), I wanted to tell every runner two things:
+Please note the **"each time"**.
 
-- you should care about your data,
-- Bluesky is an amazing place, you can tweet your runs there!
+If you are thinking "Poor guy, how many times will he have to repeat the same thing?!"... thx a lot for your support. I'll forward it to my brother 😅
+
+I just read [On Atmosphere Experiences](https://lou.gg/blog/on-atmosphere-experiences) by Lou ([@lou.gg](https://bsky.app/profile/lou.gg)). Go read it! It made me want to share what happens on my side when I speak about all this with my family.
+
+## You should care about your data!
+
+When I started [Kimbia](https://kimbia.app), a training journal for runners, I wanted to tell every runner that they should care about their data. And btw, Bluesky is an amazing place, you can tweet your runs there!
+
+Et voilà! In 2 sentences I managed to speak about data, Bluesky, Twitter... How is Kimbia going to help you prepare your next race? Ah yes, I forgot to speak about that!
 
 I was all wrong.
 
-**1/ Users don't care much about their data.** They care... but they don't _really_ care. And Jean-Yves, you are too technical.
+Users don't care a lot about their data. Hummm, they care... but they don't really care... "Jean-Yves, you are too technical."
 
-**2/ So now it's feature, feature, feature!** Nothing else. The underlying tech is 0 important. In a traditional app, no one tells you that it runs on PostgreSQL. But here, a dev speaking about atproto gets there after 2 sentences. It's like saying "SQLite is amazing!". Yes, it is. Don't say it to your family, they don't care!
+Let's say you want to run a half marathon. You already ran one 2 years ago and you would like to check how you trained for it. How many times a week did you go running? How long was your longest run? And how many days before the race did you do your last long run?
 
-## The perfect panel
+Now imagine you switched apps in between and your journal starts on the day you switched. Ah merde! What do you do? You install the previous one again? You keep both? And the day you change again you keep all 3?
 
-Lou tested on mom. I test on my bros, and they are THE perfect panel. PERFECT!
+I find it a bit funny that to know how much I ran 2 years ago, I first have to remember which app I was using 2 years ago.
+
+And yes, you can give me a big zip file with all my activities. Merci beaucoup, I own the zip! So... how long was my longest run?
+
+So now, on my side, it's **feature, feature, feature!** The underlying tech is 0 important when I present Kimbia.
+
+In a traditional app nobody tells you they are using PostgreSQL. Here, give a dev 2 sentences to present an app and hop, we are already speaking about atproto. It's like going to see your family and telling them "SQLite is amazing!"
+
+Yes it is! Don't tell your family, they don't care!
+
+<Didascalie cue="jyc, à voix basse">(Rhooo, but SQLite is REALLY amazing!)</Didascalie>
+
+## It works on my brother
+
+Lou tested on mom! On my side I have THE perfect test panel.
 
 ![4 brothers smiling, each holding a glass of champagne](https://npmx.social/xrpc/com.atproto.sync.getBlob?did=did%3Aplc%3Adacfxuonkf2qtqft22sc23tu&cid=bafkreiadixybu3f7rrqrbrvtn76yzycg3k63w7jwqxfvzadvpi57t3naoy)
 
-We are 4 bros, and all VERY different. Each time I think about something, I can test it against them!
+[4 bros, 1 fam 🖤](https://bsky.app/profile/jyc.dev/post/3mgascjdjr22w)
 
-**Geoffrey** ([@geoffreycouet.fr](https://bsky.app/profile/geoffreycouet.fr)) is a comedian. He was on Linktree, because sharing what he is doing and when is a de facto thing in his job. Once I showed him [Blento](https://blento.app), he was hooked! Very easy: in 2 clicks he can change things. He even switched his husband to it! A user recommending an Atmosphere app to another user, without knowing ANYTHING about the Atmosphere. _(Shit, I'm still saying "Atmosphere" too many times!!!)_
+We are 4 bros, all VERY different. To be fair, there is one who would be VERY interested to know which database you are using.
 
-Then I told them: "oh, and you can also speak on Bluesky!". "Oh no, I don't want to be on social media, and I don't want to create an account there."
+Jean-Yves ([@jyc.dev](https://bsky.app/profile/jyc.dev)), dev. Go check [what made Bluesky click for me](/blog/bsky-it-just-clicked). First item? I could have my domain as a handle! So of course I'm putting everybody's full handle here \^\^
 
-**Alexis** ([@alexiscoute.bsky.social](https://bsky.app/profile/alexiscoute.bsky.social)) is a chef, with a nice restaurant in Marseille: [Nabu et Jéro](https://www.nabuetjero.com/). He was curious about social media and created an account... but I'm not sure how many times he logged in since. Being able to tweak his website every week to update the menu could be a thing. Today he needs to ask the person managing his online stuff!
+Geoffrey ([@geoffreycouet.fr](https://bsky.app/profile/geoffreycouet.fr)) is a comedian. Sharing what he does and when is de facto part of his job. He was on Linktree. I showed him [Blento](https://blento.app) and he got hooked! In 2 clicks he can change things on his page. He even switched his husband to Blento!
 
-**Mathieu** ([@gueco13.kimbia.social](https://bsky.app/profile/gueco13.kimbia.social)), the youngest, barely knows what a website is! He is full on phone. What a generation! I enrolled him on [Kimbia](https://kimbia.app) (of course), and each time I tell him that he can post a run in public, he says: "no, I don't want a Bluesky account, don't make it complicated, jyc!".
+Do you realize what just happened here? A user recommending an Atmosphere app to another user, without knowing ANYTHING about the Atmosphere.
 
-The funny part? With that handle, he already has an Atmosphere account. He doesn't know. And that's fine.
+<Didascalie cue="jyc, counting on his fingers">(Shit, I'm still saying "Atmosphere" too many times!!!)</Didascalie>
 
-And it goes beyond the bros. I speak sooo much about owning your data (I annoy so many people with it) that my mum now pitches to her town that they need a Bluesky account to communicate! Let's see when this happens.
+At this point I could have shut up.
+
+"Oh, and you can also speak on Bluesky!"
+
+> "Oh no, I don't want to be on social media, and I don't want to create an account there."
+
+I love it! Geoffrey is using Blento, his husband is using Blento, everybody is happy. I open my mouth and all of a sudden we have an account creation issue. Haha!
+
+Alexis ([@alexiscoute.bsky.social](https://bsky.app/profile/alexiscoute.bsky.social)) is a chef. He has a very nice restaurant in Marseille, [Nabu et Jéro](https://www.nabuetjero.com/). He was curious about social media, so he created an account. I'm not sure how many times he's logged in since...
+
+For him, being able to tweak his website every week to update the menu could be a thing. Today he needs to ask the person managing his online stuff.
+
+Let's say he writes the new menu in a message to this person. By the time he clicks on "Send", he's already typed the full menu, no? What if, at this exact moment, the new menu was on his website?
+
+Hoooo, now that I'm writing this... Maybe I should ask Geoffrey to show Blento to Alexis and see if it could do the job? In any case I know who should shut up during the demo ;)
+
+Mathieu ([@gueco13.kimbia.social](https://bsky.app/profile/gueco13.kimbia.social)) is the youngest. He barely knows what a website is, he is full on phone. What a generation! I enrolled him on Kimbia (of course).
+
+You already know what he answers when I tell him he can post a run in public. Now go back one paragraph and look at the end of his handle.
+
+`kimbia.social`
+
+He already has an Atmosphere account! He doesn't know it. And it's perfectly fine.
+
+Btw, I want Mathieu to decide what he does with HIS data. He tells me. And me, I ask again 🤦‍♂️
+
+## And my mum?!
+
+I speak sooo much about owning your data (I annoy so many people with this!) that my mum is now pitching to her town that they need a Bluesky account to communicate!
+
+I'm trying to convince 1 guy. My mum goes directly for the whole town 🤣
+
+Let's see when this happens!
 
 ## Stop being a dev
 
-Yes, the Atmosphere as a concept is a complicated thing. So, dev (me): stop being a dev! `Build experiences`, and that's it. Sell the experience.
+Yes, the Atmosphere as a concept is complicated. So, dear dev (me), stop being a dev!
 
-Our best promoters are the users of apps. They share what this or that app solved for them, and they don't need to solve data ownership. _(Actually they do, they just don't know it yet!)_
+`Build experiences`. Sell the experience.
 
-Then, when users start using their account in different places, it will start to shine by itself.
+Coming back to my half marathon, imagine you develop an app to compare how you trained for 2 races. I would LOVE to try it! If I need to start logging my runs in your app today, run a first half marathon, prepare a second one and run it... I'll give you feedback in 2 years ;)
 
-I like to call it the Web 5.0. Too technical for my bros, but you, tech reader, can keep that one.
+Now imagine I can use my Kimbia account in your app and give you access to my runs. I pick 2 half marathons I already ran and hop, I can compare! You send me the link, 5 min later we are discussing why the hell I ran more to finish slower!
+
+That's where it will shine by itself, when people start using their account in different places.
+
+And if I have a friend preparing a half marathon, guess which link I'm going to send?
+
+Our best promoters are the users of our apps. They will share what this or that app managed to solve for them.
+
+I got Geoffrey to switch to Blento. Geoffrey got his husband to switch to Blento. One of us needed to write 1,200 words to understand what the other one did naturally 😅
+
+And our users don't need to solve data ownership.
+
+<Didascalie cue="jyc, turning to the audience">(Actually they do, they just don't know it yet!)</Didascalie>
+
+I like to call it the Web 5.0. Hummm, maybe already too technical... But you, tech readers, what do you think?
 
 There was never a better time than now!
+
+<Didascalie cue="jyc, on his way out">(Mathieu, did you know you can... OK OK, j'arrête!)</Didascalie>
 
 ---
 
