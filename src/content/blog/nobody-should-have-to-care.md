@@ -6,7 +6,7 @@ tags: [atproto, kimbia, ux]
 draft: true
 ---
 
-[Lou](https://bsky.app/profile/lou.gg) wrote [On Atmosphere Experiences](https://lou.gg/blog/on-atmosphere-experiences), and it is exactly the post I wanted to write. It starts with a slide from Rich Harris at Svelte Summit, two words: _"We care"_. Then Lou reads the pitch of Colibri to mom on the phone, and gets back: _"Eh. Cool. That sure is a lot of information."_
+Lou ([@lou.gg](https://bsky.app/profile/lou.gg)) wrote [On Atmosphere Experiences](https://lou.gg/blog/on-atmosphere-experiences), and it is exactly the post I wanted to write. It starts with a slide from Rich Harris at Svelte Summit, two words: _"We care"_. Then Lou reads the pitch of Colibri to mom on the phone, and gets back: _"Eh. Cool. That sure is a lot of information."_
 
 So go read it first! Here is my side of the story.
 
@@ -33,15 +33,15 @@ Lou tested on mom. I test on my brothers, and they are THE perfect panel. PERFEC
 
 We are 4, and all VERY different. Each time I think about something, I can test it against my bros!
 
-**[Geoffrey](https://geoffreycouet.fr)** is a comedian. He was on Linktree, because sharing what he is doing and when is a de facto thing in his job. Once I showed him [Blento](https://blento.app), he was hooked! Very easy: in 2 clicks he can change things. He even switched his husband to it! A user recommending an Atmosphere app to another user, without knowing ANYTHING about the Atmosphere.
+**Geoffrey** ([@geoffreycouet.fr](https://bsky.app/profile/geoffreycouet.fr)) is a comedian. He was on Linktree, because sharing what he is doing and when is a de facto thing in his job. Once I showed him [Blento](https://blento.app), he was hooked! Very easy: in 2 clicks he can change things. He even switched his husband to it! A user recommending an Atmosphere app to another user, without knowing ANYTHING about the Atmosphere.
 
 Then I told them: "oh, and you can also speak on Bluesky!". "Oh no, I don't want to be on social media, and I don't want to create an account there."
 
-**[Alexis](https://bsky.app/profile/alexiscoute.bsky.social)** is a chef, with a nice restaurant in Marseille: [Nabu et Jéro](https://www.nabuetjero.com/). He was curious about social media and created an account... but I'm not sure how many times he logged in since. Being able to tweak his website every week to update the menu could be a thing. Today he needs to ask the person managing his social media.
+**Alexis** ([@alexiscoute.bsky.social](https://bsky.app/profile/alexiscoute.bsky.social)) is a chef, with a nice restaurant in Marseille: [Nabu et Jéro](https://www.nabuetjero.com/). He was curious about social media and created an account... but I'm not sure how many times he logged in since. Being able to tweak his website every week to update the menu could be a thing. Today he needs to ask the person managing his social media.
 
-**My youngest bro** barely knows what a website is! He is full on phone. What a generation! I enrolled him on [Kimbia](https://kimbia.app) (of course ^^), and each time I tell him that he can post a run in public, he says: "no, I don't want a Bluesky account, don't make it complicated, jyc!".
+**My youngest bro** ([@gueco13.kimbia.social](https://bsky.app/profile/gueco13.kimbia.social)) barely knows what a website is! He is full on phone. What a generation! I enrolled him on [Kimbia](https://kimbia.app) (of course ^^), and each time I tell him that he can post a run in public, he says: "no, I don't want a Bluesky account, don't make it complicated, jyc!".
 
-The funny part? As `@gueco13.kimbia.social`, he already has an Atmosphere account. He doesn't know. And that's fine.
+The funny part? With that handle, he already has an Atmosphere account. He doesn't know. And that's fine.
 
 ## Stop being a dev
 
