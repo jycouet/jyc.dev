@@ -1,10 +1,19 @@
-export const toggleTheme = () => {
-	const root = document.documentElement
-	const current =
-		root.dataset.theme ?? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
-	const next = current === 'dark' ? 'light' : 'dark'
-	root.dataset.theme = next
-	localStorage.setItem('theme', next)
+export const PHASES = ['nuit', 'aube', 'jour'] as const
+export type Phase = (typeof PHASES)[number]
+
+/** The phase showing now, the system one when none was picked. */
+export const currentPhase = (): Phase =>
+	(document.documentElement.dataset.phase as Phase | undefined) ??
+	(matchMedia('(prefers-color-scheme: dark)').matches ? 'nuit' : 'jour')
+
+export const setPhase = (phase: Phase) => {
+	document.documentElement.dataset.phase = phase
+	localStorage.setItem('phase', phase)
+}
+
+export const nextPhase = () => {
+	const i = PHASES.indexOf(currentPhase())
+	setPhase(PHASES[(i + 1) % PHASES.length])
 }
 
 export const toggle1999 = () => {

@@ -1,17 +1,38 @@
 <script lang="ts">
-	import PostList from '#lib/PostList.svelte'
+	import RfcHeader from '#lib/RfcHeader.svelte'
+	import { monthYear, rfc } from '#lib/site.ts'
+	import Timeline from '#lib/Timeline.svelte'
 
 	let { data } = $props()
 </script>
 
 <svelte:head>
-	<title>blog · jyc.dev</title>
-	<meta name="description" content="Posts by Jean-Yves Couet, also on the atmosphere." />
+	<title>Timeline · jyc.dev</title>
+	<meta name="description" content="Every post and milestone of JYC, on one rail." />
 </svelte:head>
 
-<h1>Blog</h1>
-<p class="muted">
-	Each post is also a <a href="https://standard.site">standard.site</a> record on my PDS. Reactions come
-	from Bluesky.
+<RfcHeader
+	series="Index"
+	number="RFC 0001-{rfc(data.entries.filter((e) => e.kind === 'post').length)}"
+	category="Timeline"
+	date={monthYear(data.entries[0].date)}
+/>
+
+<h1>Timeline</h1>
+<p class="sub">
+	○ a post, also a <a href="https://standard.site">standard.site</a> record · ● something that happened
 </p>
-<PostList posts={data.posts} />
+
+<Timeline entries={data.entries} />
+
+<style>
+	h1 {
+		text-align: center;
+		margin: 2.5rem 0 0;
+	}
+	.sub {
+		text-align: center;
+		color: var(--quiet);
+		margin-bottom: 2rem;
+	}
+</style>

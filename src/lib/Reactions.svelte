@@ -49,7 +49,7 @@
 
 {#snippet replies(list: Thread[] | undefined)}
 	{#if visible(list).length}
-		<ul class="plain replies">
+		<ul class="replies">
 			{#each visible(list) as r (r.post!.uri)}
 				{@const p = r.post!}
 				<li>
@@ -58,7 +58,7 @@
 						<a href={route('bsky_profile', { handle: p.author.handle })}
 							>{p.author.displayName || p.author.handle}</a
 						>
-						<a class="muted when" href={postUrl(p)}>{p.record.createdAt.slice(0, 10)}</a>
+						<a class="quiet when" href={postUrl(p)}>{p.record.createdAt.slice(0, 10)}</a>
 					</div>
 					<p>{p.record.text}</p>
 					{@render replies(r.replies)}
@@ -71,15 +71,12 @@
 <section>
 	<h2>Reactions</h2>
 	{#if failed}
-		<p class="muted">Bluesky did not answer. <a href={url}>See the post there</a>.</p>
+		<p class="quiet">Bluesky did not answer. <a href={url}>See the post there</a>.</p>
 	{:else if thread?.post}
 		{@const p = thread.post}
-		<p class="tabular">
-			<a href={url}>
-				{p.likeCount ?? 0} likes · {p.repostCount ?? 0} reposts · {p.quoteCount ?? 0} quotes · {p.replyCount ??
-					0} replies
-			</a>
-		</p>
+		<pre class="counts"><a href={url}
+				>♥ {p.likeCount ?? 0}  ⟲ {p.repostCount ?? 0}  ❝ {p.quoteCount ?? 0}  ↳ {p.replyCount ?? 0}</a
+			></pre>
 		{#if likers.length}
 			<p class="likers">
 				{#each likers as a (a.did)}
@@ -96,7 +93,7 @@
 		{@render replies(thread.replies)}
 		<p><a href={url}>Reply on Bluesky</a></p>
 	{:else}
-		<p class="muted">Loading from Bluesky…</p>
+		<p class="quiet">Loading from Bluesky…</p>
 	{/if}
 </section>
 
@@ -105,7 +102,7 @@
 		border-radius: 50%;
 		vertical-align: middle;
 		/* a dead avatar stays a grey dot */
-		background: var(--line);
+		background: var(--rule);
 		overflow: hidden;
 	}
 	.noavatar {
@@ -113,8 +110,15 @@
 		width: 24px;
 		height: 24px;
 		border-radius: 50%;
-		background: var(--line);
+		background: var(--rule);
 		vertical-align: middle;
+	}
+	.counts {
+		border: 0;
+		padding: 0;
+	}
+	.counts a {
+		text-decoration: none;
 	}
 	.likers {
 		display: flex;
@@ -123,13 +127,18 @@
 	}
 	.replies {
 		margin: 0;
+		padding: 0;
 	}
 	.replies .replies {
-		padding-left: 1rem;
-		border-left: 1px solid var(--line);
+		padding-left: 2ch;
+		border-left: 1px dashed var(--rule);
 	}
 	.replies li {
 		margin: 0.9rem 0;
+	}
+	/* replies carry avatars, not memo bullets */
+	.replies li::before {
+		content: none;
 	}
 	.replies p {
 		margin: 0.2rem 0 0;

@@ -4,7 +4,8 @@ import { posts } from '#lib/server/posts.ts'
 
 export const entries = () => posts.map(({ slug }) => ({ slug }))
 
-const brief = (p?: (typeof posts)[number]) => p && { slug: p.slug, title: p.title }
+const brief = (p?: (typeof posts)[number]) =>
+	p && { slug: p.slug, title: p.title, number: p.number }
 
 export const load = ({ params }) => {
 	const i = posts.findIndex((p) => p.slug === params.slug)

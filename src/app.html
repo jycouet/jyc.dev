@@ -5,10 +5,10 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="color-scheme" content="light dark" />
 		<script>
-			// before first paint, so a stored theme never flashes the other one
+			// before first paint, so a stored phase never flashes the other one
 			try {
-				const t = localStorage.getItem('theme')
-				if (t) document.documentElement.dataset.theme = t
+				const p = new URLSearchParams(location.search).get('phase') || localStorage.getItem('phase')
+				if (['nuit', 'aube', 'jour'].includes(p)) document.documentElement.dataset.phase = p
 				if (localStorage.getItem('1999')) document.documentElement.classList.add('y1999')
 			} catch {}
 		</script>

@@ -4,7 +4,7 @@
 
 	import { route } from '#lib/ROUTES.ts'
 
-	import { toggle1999, toggleTheme } from './theme'
+	import { nextPhase, toggle1999 } from './theme'
 
 	const KONAMI = [
 		'ArrowUp',
@@ -44,7 +44,7 @@
 				else dialog.showModal()
 				break
 			case 't':
-				toggleTheme()
+				nextPhase()
 				break
 			case 'h':
 				goto(route('/'))
@@ -67,36 +67,34 @@
 
 <svelte:window {onkeydown} />
 
-<dialog bind:this={dialog} closedby="any">
-	<h2>Shortcuts</h2>
-	<table>
-		<tbody>
-			<tr><td><kbd>h</kbd></td><td>home</td></tr>
-			<tr><td><kbd>b</kbd></td><td>blog</td></tr>
-			<tr><td><kbd>p</kbd></td><td>projects</td></tr>
-			<tr><td><kbd>j</kbd> / <kbd>k</kbd></td><td>older / newer post</td></tr>
-			<tr><td><kbd>t</kbd></td><td>light / dark</td></tr>
-			<tr><td><kbd>?</kbd></td><td>this</td></tr>
-			<tr><td>…</td><td>there is one more, from a famous game</td></tr>
-		</tbody>
-	</table>
-	<form method="dialog"><button class="link">close</button></form>
+<dialog bind:this={dialog} closedby="any" aria-label="Keyboard shortcuts">
+	<pre>+--------------------------------------+
+|  Appendix A.  Keyboard               |
+|                                      |
+|    h      home                       |
+|    b      blog                       |
+|    p      projects                   |
+|    j / k  older / newer RFC          |
+|    t      next phase (nuit/aube/jour)|
+|    ?      this appendix              |
+|                                      |
+|    <span class="hand">one more, from a famous game</span>      |
++--------------------------------------+</pre>
+	<form method="dialog"><button class="link">[close]</button></form>
 </dialog>
 
 <style>
 	dialog {
-		background: var(--bg);
-		color: var(--fg);
-		border: 1px solid var(--line);
-		padding: 0.5rem 1.5rem 1rem;
+		background: var(--ground);
+		color: var(--ink);
+		border: 0;
+		padding: 1rem 2ch;
 	}
 	dialog::backdrop {
-		background: rgb(0 0 0 / 0.4);
+		background: rgb(0 0 0 / 0.5);
 	}
-	h2 {
-		margin-top: 0.75rem;
-	}
-	td {
-		border: 0;
+	form {
+		text-align: right;
+		margin-top: 0.5rem;
 	}
 </style>

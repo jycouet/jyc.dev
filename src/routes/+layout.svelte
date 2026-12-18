@@ -9,10 +9,19 @@
 
 	import fav from '#lib/assets/favicon.svg'
 	import Keys from '#lib/Keys.svelte'
+	import Phases from '#lib/Phases.svelte'
 	import { route } from '#lib/ROUTES.ts'
-	import { toggleTheme } from '#lib/theme.ts'
 
 	let { children } = $props()
+
+	const nav = [
+		{ href: route('/'), label: 'jyc.dev' },
+		{ href: route('/blog'), label: 'blog' },
+		{ href: route('/projects'), label: 'projects' },
+	]
+
+	const isCurrent = (href: string) =>
+		href === '/' ? page.url.pathname === '/' : page.url.pathname.startsWith(href)
 
 	onMount(() => {
 		if (PUBLIC_POSTHOG_KEY) {
@@ -22,9 +31,13 @@
 			})
 		}
 		console.info(
-			'%chello curious dev 👋%c\npress ? on the page, the source is on github.com/jycouet/jyc.dev',
-			'font-size:1.4em;font-weight:bold',
-			'',
+			[
+				'+------------------------------------------+',
+				'|  hello curious dev, welcome to the memo  |',
+				'|  press ? on the page, more is hidden     |',
+				'|  source: github.com/jycouet/jyc.dev      |',
+				'+------------------------------------------+',
+			].join('\n'),
 		)
 	})
 
@@ -40,17 +53,17 @@
 </script>
 
 <svelte:head>
-	<link rel="icon" href={fav} />
+	<link rel="icon" href={fav} type="image/svg+xml" />
 	<link rel="alternate" type="application/rss+xml" title="jyc.dev" href={route('GET /rss.xml')} />
 </svelte:head>
 
 <header>
-	<a href={route('/')} class="home">jyc.dev</a>
 	<nav>
-		<a href={route('/blog')}>blog</a>
-		<a href={route('/projects')}>projects</a>
-		<button class="link" onclick={toggleTheme} title="light / dark (t)">theme</button>
+		{#each nav as item (item.href)}
+			<a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a>
+		{/each}
 	</nav>
+	<Phases />
 </header>
 
 <main>
@@ -58,13 +71,13 @@
 </main>
 
 <footer>
-	<hr />
-	<small>
+	<pre class="pagefoot"><span>Couet</span><span>Personal</span><span>[Page 1]</span></pre>
+	<p>
 		<a href="https://bsky.app/profile/jyc.dev">bluesky</a> ·
 		<a href="https://github.com/jycouet">github</a> ·
 		<a href="https://blento.app/jyc.dev">blento</a> ·
 		<a href={route('GET /rss.xml')}>rss</a> · press <kbd>?</kbd>
-	</small>
+	</p>
 </footer>
 
 <Keys />
@@ -74,18 +87,41 @@
 		display: flex;
 		justify-content: space-between;
 		align-items: baseline;
-		gap: 1rem;
-	}
-	.home {
-		font-weight: bold;
-		color: var(--fg);
-		text-decoration: none;
+		gap: 2ch;
+		flex-wrap: wrap;
 	}
 	nav {
 		display: flex;
-		gap: 1rem;
+		gap: 2ch;
 	}
+	nav a,
 	nav a:visited {
-		color: var(--link);
+		color: var(--ink);
+		text-decoration: none;
+	}
+	nav a:hover {
+		text-decoration: underline;
+	}
+	nav a[aria-current='page']::before {
+		content: '>';
+		color: var(--l1);
+	}
+	nav a:first-child {
+		font-weight: 700;
+	}
+	footer {
+		margin-top: 4rem;
+		color: var(--quiet);
+	}
+	.pagefoot {
+		display: flex;
+		justify-content: space-between;
+		border-top: 1px dashed var(--rule);
+		padding-top: 1rem;
+		margin-bottom: 0.5rem;
+	}
+	footer a,
+	footer a:visited {
+		color: var(--quiet);
 	}
 </style>

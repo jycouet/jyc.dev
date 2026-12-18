@@ -1,12 +1,16 @@
 <script lang="ts">
 	import Reactions from '#lib/Reactions.svelte'
+	import RfcHeader from '#lib/RfcHeader.svelte'
 	import { route } from '#lib/ROUTES.ts'
-	import { bskyUrlToUri, SITE_URL } from '#lib/site.ts'
+	import { bskyUrlToUri, monthYear, rfc, SITE_URL } from '#lib/site.ts'
 
 	let { data } = $props()
 
 	let post = $derived(data.post)
 	let bskyUri = $derived(post.bsky && bskyUrlToUri(post.bsky))
+	let source = $derived(
+		`https://github.com/jycouet/jyc.dev/blob/main/src/content/blog/${post.slug}.md`,
+	)
 </script>
 
 <svelte:head>
@@ -20,55 +24,123 @@
 	<meta property="og:url" content="{SITE_URL}/blog/{post.slug}" />
 </svelte:head>
 
-<article>
-	<h1>{post.title}</h1>
-	<p class="muted">
-		<small class="tabular">{post.date} · {post.minutes} min read</small>
+<RfcHeader
+	number={rfc(post.number)}
+	category={post.tags[0] ?? 'Personal'}
+	date={monthYear(post.date)}
+/>
+
+<h1>{post.title}</h1>
+<p class="sub">{post.date} · {post.minutes} min read</p>
+
+{#if post.description}
+	<section class="front">
+		<h2>Abstract</h2>
+		<p>{post.description}</p>
+	</section>
+{/if}
+
+<section class="front">
+	<h2>Status of This Memo</h2>
+	<p class="quiet">
+		This document is a <a href="https://pdsls.dev/{post.uri}">standard.site record</a> on the
+		atmosphere{#if post.bsky}, announced <a href={post.bsky}>on Bluesky</a>{/if}. Distribution of this
+		memo is unlimited.
 	</p>
+</section>
+
+{#if post.toc.length > 1}
+	<nav class="toc" aria-label="Table of Contents">
+		<h2>Table of Contents</h2>
+		<ol>
+			{#each post.toc as s (s.id)}
+				<li><a href="#{s.id}">{s.heading}</a></li>
+			{/each}
+		</ol>
+	</nav>
+{/if}
+
+<article class="memo">
 	<data.Content />
+
+	{#key post.slug}
+		{#if post.bsky && bskyUri}
+			<Reactions uri={bskyUri} url={post.bsky} />
+		{/if}
+	{/key}
+
+	<h2>Author's Address</h2>
+	<pre class="address">Jean-Yves Couet
+jyc.dev
+
+Bluesky: <a href="https://bsky.app/profile/jyc.dev">@jyc.dev</a>
+Source:  <a href={source}>{post.slug}.md</a>
+Words:  {post.words}{post.tags.length ? `\nTags:    ${post.tags.join(', ')}` : ''}</pre>
 </article>
 
-<details>
-	<summary>nerd info</summary>
-	<ul>
-		<li>
-			record: <a href="https://pdsls.dev/{post.uri}"><code>{post.uri}</code></a>
-		</li>
-		<li>
-			source: <a href="https://github.com/jycouet/jyc.dev/blob/main/src/content/blog/{post.slug}.md"
-				>{post.slug}.md</a
-			>
-		</li>
-		<li>{post.words} words{post.tags.length ? ` · ${post.tags.join(', ')}` : ''}</li>
-	</ul>
-</details>
-
-{#key post.slug}
-	{#if post.bsky && bskyUri}
-		<Reactions uri={bskyUri} url={post.bsky} />
-	{/if}
-{/key}
-
-<nav>
+<nav class="pager" aria-label="Other memos">
 	{#if data.older}
-		<a href={route('/blog/[slug]', { slug: data.older.slug })}>← {data.older.title}</a>
+		<a href={route('/blog/[slug]', { slug: data.older.slug })}>
+			<span class="quiet">&lt;── RFC {rfc(data.older.number)}</span>
+			{data.older.title}
+		</a>
 	{:else}<span></span>{/if}
 	{#if data.newer}
-		<a href={route('/blog/[slug]', { slug: data.newer.slug })}>{data.newer.title} →</a>
+		<a class="next" href={route('/blog/[slug]', { slug: data.newer.slug })}>
+			<span class="quiet">RFC {rfc(data.newer.number)} ──&gt;</span>
+			{data.newer.title}
+		</a>
 	{/if}
 </nav>
 
 <style>
-	h1 + p {
-		margin-top: 0;
+	h1 {
+		text-align: center;
+		margin: 2rem 0 0;
 	}
-	details {
+	.sub {
+		text-align: center;
+		color: var(--quiet);
+	}
+	.front h2,
+	.toc h2 {
+		margin: 1.5rem 0 0.25rem;
+	}
+	.toc ol {
+		margin: 0;
+		padding-left: 4ch;
+	}
+	.toc li::marker {
+		color: var(--quiet);
+	}
+	.toc {
+		border-bottom: 1px dashed var(--rule);
+		padding-bottom: 1.5rem;
+		margin-bottom: 1rem;
+	}
+	.address {
+		border: 0;
+		padding: 0;
+	}
+	.pager {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 2ch;
 		margin-top: 3rem;
+		padding-top: 1rem;
+		border-top: 1px dashed var(--rule);
 	}
-	nav {
+	.pager a {
 		display: flex;
-		justify-content: space-between;
-		gap: 1rem;
-		margin-top: 2.5rem;
+		flex-direction: column;
+		text-decoration: none;
+	}
+	.pager .next {
+		text-align: right;
+	}
+	@media (max-width: 600px) {
+		.pager {
+			grid-template-columns: 1fr;
+		}
 	}
 </style>

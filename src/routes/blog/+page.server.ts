@@ -1,5 +1,3 @@
-import { posts } from '#lib/server/posts.ts'
+import { timeline } from '#lib/server/timeline.ts'
 
-export const load = () => ({
-	posts: posts.map(({ slug, title, date }) => ({ slug, title, date })),
-})
+export const load = () => ({ entries: timeline })

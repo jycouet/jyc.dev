@@ -25,10 +25,15 @@ export type Post = {
 	tags: string[]
 	/** Bluesky post announcing it, reactions come from there. */
 	bsky?: string
+	/** Hand call-out next to it on the timeline. */
+	note?: string
 	words: number
 	minutes: number
 	rkey: string
 	uri: string
+	/** RFC number, 1 for the oldest post. */
+	number: number
+	toc: { id: string; heading: string }[]
 }
 
 // yaml turns `date: 2024-03-10` into a Date
@@ -48,12 +53,19 @@ export const posts: Post[] = Object.entries(metas)
 			description: String(meta.description ?? ''),
 			tags: Array.isArray(meta.tags) ? meta.tags.map(String) : [],
 			bsky: typeof meta.bsky === 'string' ? meta.bsky : undefined,
+			note: typeof meta.note === 'string' ? meta.note : undefined,
 			words,
 			minutes: Math.max(1, Math.round(words / 230)),
 			rkey,
 			uri: documentUri(rkey),
+			number: 0,
+			toc: (texts[path]?.sections ?? [])
+				.filter((s) => s.depth === 2 && s.id)
+				.map((s) => ({ id: s.id!, heading: s.heading })),
 		}
 	})
-	.sort((a, b) => b.date.localeCompare(a.date))
+	// rkeys sort by date then slug, so same-day posts keep a stable order
+	.sort((a, b) => b.rkey.localeCompare(a.rkey))
+	.map((p, i, all) => ({ ...p, number: all.length - i }))
 
 export const postText = (slug: string) => texts[`/src/content/blog/${slug}.md`]?.text ?? ''

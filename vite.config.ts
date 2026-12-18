@@ -10,7 +10,7 @@ import type { KIT_ROUTES } from '#lib/ROUTES.ts'
 export default defineConfig({
 	plugins: [
 		svelteDevtools(),
-		mdsvex({ extensions: ['.md'] }),
+		mdsvex({ extensions: ['.md'], heading_ids: true }),
 		sveltekit({
 			adapter: adapter(),
 			prerender: {

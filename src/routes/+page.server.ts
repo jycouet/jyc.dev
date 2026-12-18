@@ -1,5 +1,8 @@
 import { posts } from '#lib/server/posts.ts'
+import { timeline } from '#lib/server/timeline.ts'
 
 export const load = () => ({
-	posts: posts.slice(0, 5).map(({ slug, title, date }) => ({ slug, title, date })),
+	entries: timeline.slice(0, 7),
+	count: posts.length,
+	updated: timeline[0].date,
 })

@@ -11,7 +11,7 @@ Personal site + blog. Every page prerendered (adapter-node on Coolify, `/api/hea
 
 ## Look
 
-Plain HTML look (perdu.com spirit): one hand-written `src/app.css`, system font, no UI kit. Colors are CSS variables set in its three theme blocks (light, `prefers-color-scheme` dark, `[data-theme='dark']`); a new color goes in all three.
+"The JYC Protocol": every page is an RFC memo (perdu.com spirit, `RfcHeader`, numbered `.memo` sections, ASCII art). One hand-written `src/app.css`, Monaspace Neon body, Radon for `.hand` notes, no UI kit. Colors are CSS variables in its three phase blocks (jour `:root`, nuit, aube); a new color goes in all three. Box-drawing art uses `ui-monospace`: the Monaspace subset lacks those glyphs and columns drift. Post RFC numbers come from date order (oldest = 1). Product brief: `PRODUCT.md`.
 
 ## Gotchas
 
