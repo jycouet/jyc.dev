@@ -46,7 +46,9 @@
 jyc.dev
 
 Bluesky: <a href="https://bsky.app/profile/jyc.dev">@jyc.dev</a>
-GitHub:  <a href="https://github.com/jycouet">jycouet</a>
+Code:    <a href="https://github.com/jycouet">github</a> / <a href="https://tangled.org/jyc.dev"
+			>tangled</a
+		>
 Blento:  <a href="https://blento.app/jyc.dev">blento.app/jyc.dev</a></pre>
 </div>
 
