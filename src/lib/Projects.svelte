@@ -15,7 +15,7 @@
 		{
 			name: 'sv',
 			url: 'https://github.com/sveltejs/cli',
-			line: 'The Svelte CLI. I maintain it, with esrap (its code printer) and bits of svelte.dev.',
+			line: 'The Svelte CLI, my main focus in the Svelte team. Also esrap and bits of svelte.dev.',
 		},
 		{
 			name: 'Remult',

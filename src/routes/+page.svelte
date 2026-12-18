@@ -2,7 +2,7 @@
 	import Projects from '#lib/Projects.svelte'
 	import RfcHeader from '#lib/RfcHeader.svelte'
 	import { route } from '#lib/ROUTES.ts'
-	import { monthYear, PUBLICATION_URI } from '#lib/site.ts'
+	import { monthYear } from '#lib/site.ts'
 	import Timeline from '#lib/Timeline.svelte'
 	import Wordmark from '#lib/Wordmark.svelte'
 
@@ -24,20 +24,12 @@
 <h1>The JYC Protocol</h1>
 <p class="sub">Svelte maintainer, Remult nerd, citizen of the atmosphere</p>
 
-<section class="status">
-	<h2>Status of This Memo</h2>
-	<p>
-		This memo and its {data.count} updates are published on the atmosphere as
-		<a href="https://pdsls.dev/{PUBLICATION_URI}">standard.site records</a>. Distribution of this memo
-		is unlimited. Vous êtes perdu ? Non, vous êtes ici.
-	</p>
-</section>
-
 <div class="memo">
 	<h2>Introduction</h2>
 	<p>
-		Salut, I'm JYC. I maintain <a href="https://github.com/sveltejs/cli">sv</a>, the Svelte CLI, I'm
-		deep in <a href="https://remult.dev">Remult</a>, and I build small things on the
+		Salut, I'm JYC. I'm one of the Svelte maintainers, focused on
+		<a href="https://github.com/sveltejs/cli">sv</a>, the Svelte CLI. I'm also deep in
+		<a href="https://remult.dev">Remult</a>, and I build small things on the
 		<a href="https://atproto.com">atmosphere</a>. This page is the whole site, more or less. Press
 		<kbd>?</kbd> to see what else it does.
 	</p>
@@ -65,18 +57,6 @@ Blento:  <a href="https://blento.app/jyc.dev">blento.app/jyc.dev</a></pre>
 	}
 	.sub {
 		text-align: center;
-		color: var(--quiet);
-	}
-	.status {
-		border-top: 1px dashed var(--rule);
-		border-bottom: 1px dashed var(--rule);
-		margin: 2rem 0;
-		padding-top: 0.25rem;
-	}
-	.status h2 {
-		margin: 0.75rem 0 0.25rem;
-	}
-	.status p {
 		color: var(--quiet);
 	}
 	.more {
