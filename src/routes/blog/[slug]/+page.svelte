@@ -93,7 +93,10 @@ Words:      {post.words}{post.tags.length ? `\nTags:       ${post.tags.join(', '
 <style>
 	h1 {
 		text-align: center;
-		margin: 2rem 0 0;
+		font-size: 1.75em;
+		line-height: 1.3;
+		max-width: 30ch;
+		margin: 2.5rem auto 0.5rem;
 	}
 	.sub {
 		text-align: center;
@@ -136,6 +139,9 @@ Words:      {post.words}{post.tags.length ? `\nTags:       ${post.tags.join(', '
 		text-align: right;
 	}
 	@media (max-width: 600px) {
+		h1 {
+			font-size: 1.4em;
+		}
 		.pager {
 			grid-template-columns: 1fr;
 		}
