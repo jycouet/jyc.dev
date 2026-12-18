@@ -10,7 +10,6 @@
 	import fav from '#lib/assets/favicon.svg'
 	import { loadClient, profileUrl } from '#lib/client.svelte.ts'
 	import Keys from '#lib/Keys.svelte'
-	import Logo from '#lib/Logo.svelte'
 	import Prefs from '#lib/Prefs.svelte'
 	import { route } from '#lib/ROUTES.ts'
 	import { SITE_URL } from '#lib/site.ts'
@@ -18,6 +17,7 @@
 	let { children } = $props()
 
 	const nav = [
+		{ href: route('/'), label: 'jyc' },
 		{ href: route('/blog'), label: 'blog' },
 		{ href: route('/projects'), label: 'projects' },
 	]
@@ -68,9 +68,6 @@
 
 <header>
 	<nav>
-		<a class="home" href={route('/')} aria-current={isCurrent('/') ? 'page' : undefined}
-			><Logo label="jyc.dev, home" /></a
-		>
 		{#each nav as item (item.href)}
 			<a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a>
 		{/each}
@@ -100,25 +97,16 @@
 	header {
 		display: flex;
 		justify-content: space-between;
-		align-items: center;
+		align-items: baseline;
 		gap: 2ch;
 		flex-wrap: wrap;
 	}
 	nav {
 		display: flex;
-		align-items: center;
 		gap: 2ch;
 	}
-	/* the mark is the way home: no '>' marker, a nudge on hover instead */
-	.home {
-		height: 1.6em;
-		margin-right: 1ch;
-	}
-	.home:hover {
-		opacity: 0.8;
-	}
-	nav a.home[aria-current='page']::before {
-		content: none;
+	nav a:first-child {
+		font-weight: 700;
 	}
 	nav a,
 	nav a:visited {
