@@ -40,12 +40,7 @@ const ACTIONS = {
  * LINKS
  */
 const LINKS = {
-  "bsky_profile": (params: { handle: (string | number) }) => {
-    return `https://bsky.app/profile/${params['handle']}`
-  },
-  "bsky_post": (params: { handle: (string | number), rkey: (string | number) }) => {
-    return `https://bsky.app/profile/${params['handle']}/post/${params['rkey']}`
-  }
+  
 }
 
 type ParamValue = string | number | boolean | null | undefined
@@ -156,6 +151,6 @@ export type KIT_ROUTES = {
   PAGES: { '/': never, '/blog': never, '/blog/[slug]': 'slug', '/projects': never }
   SERVERS: { 'prerender /.well-known/site.standard.publication': never, 'GET /.well-known/site.standard.publication': never, 'prerender /api/healthz': never, 'GET /api/healthz': never, 'prerender /rss.xml': never, 'GET /rss.xml': never }
   ACTIONS: Record<string, never>
-  LINKS: { 'bsky_profile': 'handle', 'bsky_post': 'handle' | 'rkey' }
-  Params: { 'slug': never, 'handle': never, 'rkey': never }
+  LINKS: Record<string, never>
+  Params: { 'slug': never }
 }

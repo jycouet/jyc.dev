@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { profileUrl } from '#lib/client.svelte.ts'
 	import Projects from '#lib/Projects.svelte'
 	import RfcHeader from '#lib/RfcHeader.svelte'
 	import { route } from '#lib/ROUTES.ts'
@@ -46,7 +47,7 @@
 	<Projects />
 
 	<h2>Author's Address</h2>
-	<pre class="address">Atmosphere: <a href="https://bsky.app/profile/jyc.dev">@jyc.dev</a>
+	<pre class="address">Atmosphere: <a href={profileUrl('jyc.dev')}>@jyc.dev</a>
 Code:       <a href="https://github.com/jycouet">github</a> / <a href="https://tangled.org/jyc.dev"
 			>tangled</a
 		>

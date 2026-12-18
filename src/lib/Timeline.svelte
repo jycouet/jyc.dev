@@ -3,6 +3,7 @@
 
 	import { route } from '#lib/ROUTES.ts'
 
+	import { inClient } from './client.svelte'
 	import type { Entry } from './server/timeline'
 	import { rfc } from './site'
 
@@ -54,7 +55,7 @@
 					<a href={route('/blog/[slug]', { slug: entry.slug })}>{entry.title}</a>
 					{#if entry.note}<span class="hand">&lt;── {entry.note}</span>{/if}
 				{:else if entry.href}
-					<a href={entry.href}>{entry.title}</a>
+					<a href={inClient(entry.href)}>{entry.title}</a>
 				{:else}
 					{entry.title}
 				{/if}

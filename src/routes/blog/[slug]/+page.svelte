@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { inClient, profileUrl } from '#lib/client.svelte.ts'
 	import Reactions from '#lib/Reactions.svelte'
 	import RfcHeader from '#lib/RfcHeader.svelte'
 	import { route } from '#lib/ROUTES.ts'
@@ -44,8 +45,8 @@
 	<h2>Status of This Memo</h2>
 	<p class="quiet">
 		This document is a <a href="https://pdsls.dev/{post.uri}">standard.site record</a> on the
-		atmosphere{#if post.bsky}, announced <a href={post.bsky}>there</a>{/if}. Distribution of this memo
-		is unlimited.
+		atmosphere{#if post.bsky}, announced <a href={inClient(post.bsky)}>there</a>{/if}. Distribution of
+		this memo is unlimited.
 	</p>
 </section>
 
@@ -70,7 +71,7 @@
 	{/key}
 
 	<h2>Author's Address</h2>
-	<pre class="address">Atmosphere: <a href="https://bsky.app/profile/jyc.dev">@jyc.dev</a>
+	<pre class="address">Atmosphere: <a href={profileUrl('jyc.dev')}>@jyc.dev</a>
 Source:     <a href={source}>{post.slug}.md</a>
 Words:      {post.words}{post.tags.length ? `\nTags:       ${post.tags.join(', ')}` : ''}</pre>
 </article>

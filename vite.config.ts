@@ -20,12 +20,7 @@ export default defineConfig({
 				},
 			},
 		}),
-		kitRoutes<KIT_ROUTES>({
-			LINKS: {
-				bsky_profile: 'https://bsky.app/profile/[handle]',
-				bsky_post: 'https://bsky.app/profile/[handle]/post/[rkey]',
-			},
-		}),
+		kitRoutes<KIT_ROUTES>(),
 	],
 	devtools: { apply: 'serve', clientAuth: false },
 })

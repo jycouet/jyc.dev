@@ -8,6 +8,7 @@
 	import { page } from '$app/state'
 
 	import fav from '#lib/assets/favicon.svg'
+	import { loadClient, profileUrl } from '#lib/client.svelte.ts'
 	import Keys from '#lib/Keys.svelte'
 	import Phases from '#lib/Phases.svelte'
 	import { route } from '#lib/ROUTES.ts'
@@ -24,6 +25,7 @@
 		href === '/' ? page.url.pathname === '/' : page.url.pathname.startsWith(href)
 
 	onMount(() => {
+		loadClient()
 		if (PUBLIC_POSTHOG_KEY) {
 			posthog.init(PUBLIC_POSTHOG_KEY, {
 				api_host: `${page.url.origin}/posthog`,
@@ -73,7 +75,7 @@
 <footer>
 	<pre class="pagefoot"><span>jyc.dev</span><span>Personal</span><span>[Page 1]</span></pre>
 	<p>
-		<a href="https://bsky.app/profile/jyc.dev">atmosphere</a> · code:
+		<a href={profileUrl('jyc.dev')}>atmosphere</a> · code:
 		<a href="https://github.com/jycouet">github</a>
 		/ <a href="https://tangled.org/jyc.dev">tangled</a> ·
 		<a href="https://blento.app/jyc.dev">blento</a> ·

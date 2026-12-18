@@ -1,7 +1,8 @@
 <script lang="ts">
 	import { onMount } from 'svelte'
 
-	import { route } from '#lib/ROUTES.ts'
+	import { client, inClient, postUrl, profileUrl } from './client.svelte'
+	import Clients from './Clients.svelte'
 
 	type Author = { did: string; handle: string; displayName?: string; avatar?: string }
 	type PostView = {
@@ -38,8 +39,8 @@
 		}
 	})
 
-	const postUrl = (p: PostView) =>
-		route('bsky_post', { handle: p.author.handle, rkey: p.uri.match(REGEX_RKEY)![0] })
+	const linkOf = (p: PostView) => postUrl(p.author.handle, p.uri.match(REGEX_RKEY)![0])
+	let open = $derived(inClient(url))
 
 	const visible = (replies: Thread[] = []) =>
 		replies
@@ -55,10 +56,8 @@
 				<li>
 					<div class="who">
 						{#if p.author.avatar}<img src={p.author.avatar} alt="" width="20" height="20" />{/if}
-						<a href={route('bsky_profile', { handle: p.author.handle })}
-							>{p.author.displayName || p.author.handle}</a
-						>
-						<a class="quiet when" href={postUrl(p)}>{p.record.createdAt.slice(0, 10)}</a>
+						<a href={profileUrl(p.author.handle)}>{p.author.displayName || p.author.handle}</a>
+						<a class="quiet when" href={linkOf(p)}>{p.record.createdAt.slice(0, 10)}</a>
 					</div>
 					<p>{p.record.text}</p>
 					{@render replies(r.replies)}
@@ -71,16 +70,16 @@
 <section>
 	<h2>Reactions</h2>
 	{#if failed}
-		<p class="quiet">Bluesky did not answer. <a href={url}>See the post there</a>.</p>
+		<p class="quiet">Bluesky did not answer. <a href={open}>See the post there</a>.</p>
 	{:else if thread?.post}
 		{@const p = thread.post}
-		<pre class="counts"><a href={url}
+		<pre class="counts"><a href={open}
 				>♥ {p.likeCount ?? 0}  ⟲ {p.repostCount ?? 0}  ❝ {p.quoteCount ?? 0}  ↳ {p.replyCount ?? 0}</a
 			></pre>
 		{#if likers.length}
 			<p class="likers">
 				{#each likers as a (a.did)}
-					<a href={route('bsky_profile', { handle: a.did })} title={a.displayName || a.handle}>
+					<a href={profileUrl(a.did)} title={a.displayName || a.handle}>
 						{#if a.avatar}
 							<img src={a.avatar} alt="" width="24" height="24" loading="lazy" />
 						{:else}
@@ -91,7 +90,8 @@
 			</p>
 		{/if}
 		{@render replies(thread.replies)}
-		<p><a href={url}>Reply on Bluesky</a></p>
+		<p><a href={open}>Reply on {client.id}</a></p>
+		<Clients />
 	{:else}
 		<p class="quiet">Loading from Bluesky…</p>
 	{/if}
