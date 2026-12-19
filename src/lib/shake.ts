@@ -4,7 +4,7 @@ const REGEX_WORD = /\p{L}{4,}/gu
 const TICK = 160
 
 // one random swap inside the word, first and last letters stay: the eye still finds it
-const jiggle = (word: string) => {
+export const jiggle = (word: string) => {
 	if (Math.random() < 0.6) return word
 	const i = 1 + Math.floor(Math.random() * (word.length - 3))
 	return word.slice(0, i) + word[i + 1] + word[i] + word.slice(i + 2)
