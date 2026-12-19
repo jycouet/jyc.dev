@@ -38,6 +38,10 @@ The official one is [OpenDyslexic](https://opendyslexic.org). I gave it a few tr
 
 ## A personal font
 
-With personal software everywhere now, why not a personal font? So I forked OpenDyslexic, and as it is personal taste, I named it jyslexic. This site reads in it by default.
+Everyone is talking about personal software these days. So I thought... why not a personal font? Something tailored to my own needs and preferences.
 
-It is a fun project to kick off. I have no plan to push it to everyone, I use it for myself and tune it to my needs. Still, every letter is on [/jyslexic](/jyslexic), so take it as it is, or fork it and make your own!
+So I forked OpenDyslexic and called it [jyslexic](/jyslexic) _(It's for me after all *[JY...C]*)_
+
+And you know what's fun about making a font for yourself? If `rn` looks like `m` to me, that's already a good enough reason to give the `r` a bit more room!
+
+In first grade, I was counting kids to find *MY* sentence. Now I have a whole blog in *MY* font! 😉
