@@ -93,6 +93,24 @@ const wrap = (font: Font, s: string, size: number, width: number, max: number) =
 // a plain Uint8Array: a Buffer is not a Response body for TypeScript
 export const png = (svg: string) => new Uint8Array(new Resvg(svg).render().asPng())
 
+// One solid shadow keeps the J legible at tab and link-card sizes.
+export const favicon = (color: string) => {
+	const j = wordmark('J', 'solid', () => color)
+	const [x, y] = j.viewBox.split(' ').map(Number)
+	const side = Math.max(j.w, j.h)
+	const viewBox = `${x - (side - j.w) / 2} ${y - (side - j.h) / 2} ${side} ${side}`
+	return { body: j.body, viewBox }
+}
+
+/** The standard.site icon leaves room for the badge over its top left corner. */
+export const publicationIcon = () => {
+	const j = favicon(NUIT.l[0])
+	return png(`<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<rect width="512" height="512" fill="${NUIT.ground}"/>
+<svg x="56" y="56" width="400" height="400" viewBox="${j.viewBox}">${j.body}</svg>
+</svg>`)
+}
+
 type OgPost = {
 	title: string
 	description: string

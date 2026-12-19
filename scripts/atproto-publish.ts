@@ -1,7 +1,8 @@
 // Publishes the blog as standard.site records on my PDS. Rerun = update, rkeys are derived from the posts.
 //   ATPROTO_APP_PASSWORD=... pnpm atproto:publish [--dry] [--announce <slug>]
+import { hash } from 'node:crypto'
 import { readFileSync, writeFileSync } from 'node:fs'
-import { AtpAgent } from '@atproto/api'
+import { AtpAgent, BlobRef, ComAtprotoRepoGetRecord } from '@atproto/api'
 import { createServer } from 'vite'
 
 import type { Post } from '../src/lib/server/posts.ts'
@@ -27,9 +28,9 @@ const { posts, postText } = (await vite.ssrLoadModule('/src/lib/server/posts.ts'
 	postText: (slug: string) => string
 }
 const site = await vite.ssrLoadModule('/src/lib/site.ts')
-const { postOg } = (await vite.ssrLoadModule('/src/lib/server/og.ts')) as {
-	postOg: (post: Post) => Uint8Array
-}
+const { postOg, publicationIcon } = (await vite.ssrLoadModule(
+	'/src/lib/server/og.ts',
+)) as typeof import('../src/lib/server/og.ts')
 await vite.close()
 
 const didDoc = await (await fetch(`https://plc.directory/${site.DID}`)).json()
@@ -44,9 +45,22 @@ const getRecord = async (collection: string, rkey: string) => {
 	try {
 		const { data } = await agent.com.atproto.repo.getRecord({ repo: site.DID, collection, rkey })
 		return data.value as Record<string, unknown>
-	} catch {
+	} catch (error) {
+		if (!(error instanceof ComAtprotoRepoGetRecord.RecordNotFoundError)) throw error
 		return undefined
 	}
+}
+
+const iconBlob = async (bytes: Uint8Array, current: unknown) => {
+	// AT Protocol blob CIDs contain the SHA-256 digest of the original bytes.
+	if (
+		current instanceof BlobRef &&
+		current.mimeType === 'image/png' &&
+		hash('sha256', bytes, 'buffer').equals(current.ref.multihash.digest)
+	)
+		return current
+	if (dry) return null // Mark the icon as changed without uploading it.
+	return (await agent.uploadBlob(bytes, { encoding: 'image/png' })).data.blob
 }
 
 // key order and updatedAt must not count as a change
@@ -64,8 +78,14 @@ const canon = (v: unknown): unknown =>
 const same = (a: Record<string, unknown> | undefined, b: Record<string, unknown>) =>
 	!!a && JSON.stringify(canon(a)) === JSON.stringify(canon(b))
 
-const put = async (collection: string, rkey: string, record: Record<string, unknown>) => {
+const put = async (
+	collection: string,
+	rkey: string,
+	record: Record<string, unknown>,
+	icon?: Uint8Array,
+) => {
 	const current = await getRecord(collection, rkey)
+	if (icon) record.icon = await iconBlob(icon, current?.icon)
 	if (same(current, record)) return console.info(`=  ${collection}/${rkey}`)
 	const value = current ? { ...record, updatedAt: new Date().toISOString() } : record
 	console.info(`${current ? '~ ' : '+ '} ${collection}/${rkey}`)
@@ -121,13 +141,18 @@ if (announce) {
 	}
 }
 
-await put('site.standard.publication', site.PUBLICATION.rkey, {
-	$type: 'site.standard.publication',
-	url: site.SITE_URL,
-	name: site.PUBLICATION.name,
-	description: site.PUBLICATION.description,
-	preferences: { showInDiscover: true },
-})
+await put(
+	'site.standard.publication',
+	site.PUBLICATION.rkey,
+	{
+		$type: 'site.standard.publication',
+		url: site.SITE_URL,
+		name: site.PUBLICATION.name,
+		description: site.PUBLICATION.description,
+		preferences: { showInDiscover: true },
+	},
+	publicationIcon(),
+)
 
 for (const post of posts) {
 	await put('site.standard.document', post.rkey, {
@@ -139,6 +164,6 @@ for (const post of posts) {
 		publishedAt: `${post.date}T00:00:00.000Z`,
 		tags: post.tags,
 		textContent: postText(post.slug),
-		...(post.bsky && !dry ? { bskyPostRef: await strongRef(post.bsky) } : {}),
+		...(post.bsky ? { bskyPostRef: await strongRef(post.bsky) } : {}),
 	})
 }

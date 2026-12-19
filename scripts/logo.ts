@@ -1,7 +1,7 @@
 // Writes the favicon and the share image from the vector wordmark in src/lib/logo.ts
 import { writeFileSync } from 'node:fs'
 
-import { bold, H, NUIT, png, regular, text, W, wordmark } from '../src/lib/server/og.ts'
+import { bold, favicon, H, NUIT, png, regular, text, W, wordmark } from '../src/lib/server/og.ts'
 
 const FAVICON = 'src/lib/assets/favicon.svg'
 const SHARE = 'static/og.png'
@@ -9,14 +9,10 @@ const TOUCH = 'static/apple-touch-icon.png'
 
 const JOUR_L1 = '#c1381e'
 
-// favicon: the J alone, one thick shadow line (two blur at 16px), dark-tab colour from the system
-const j = wordmark('J', 'solid', () => 'var(--c)')
-const [jx, jy] = j.viewBox.split(' ').map(Number)
-const side = Math.max(j.w, j.h)
-const square = `${jx - (side - j.w) / 2} ${jy - (side - j.h) / 2} ${side} ${side}`
+const j = favicon('var(--c)')
 writeFileSync(
 	FAVICON,
-	`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${square}"><style>svg{--c:${JOUR_L1}}@media (prefers-color-scheme: dark){svg{--c:${NUIT.l[0]}}}</style>${j.body}</svg>\n`,
+	`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${j.viewBox}"><style>svg{--c:${JOUR_L1}}@media (prefers-color-scheme: dark){svg{--c:${NUIT.l[0]}}}</style>${j.body}</svg>\n`,
 )
 
 // home screen icon: iOS fills transparency with black and rounds the corners itself, so a full square
