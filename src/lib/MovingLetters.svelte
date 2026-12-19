@@ -14,7 +14,7 @@
 <p {@attach (p) => (shaking ? shake(p.parentElement!) : undefined)}>
 	<button class="link" aria-pressed={shaking} onclick={() => (shaking = !shaking)}
 		>{shaking
-			? "[|| I'm not dys, can you turn it off?]"
-			: '[> done! I wish I could!!! play again]'}</button
+			? "[I'm not dys, stop the letters!]"
+			: '[stopped! I wish I could!!! move them again]'}</button
 	>
 </p>
