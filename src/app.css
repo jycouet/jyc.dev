@@ -357,8 +357,9 @@ button.link {
 	--mono: 'Monaspace Neon', ui-monospace, 'SF Mono', Menlo, monospace;
 	--hand: 'Monaspace Radon', 'Monaspace Neon', ui-monospace, monospace;
 }
+/* Calibri is licensed, not shipped: Windows has it, the others fall back */
 :root[data-font='sans'] {
-	--text: system-ui, sans-serif;
+	--text: Calibri, Carlito, system-ui, sans-serif;
 }
 
 /* konami */
