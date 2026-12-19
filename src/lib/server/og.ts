@@ -2,6 +2,7 @@
 import { readFileSync } from 'node:fs'
 import { Resvg } from '@resvg/resvg-js'
 import opentype from 'opentype.js'
+import wawoff2 from 'wawoff2'
 
 import { logo, type Shadow } from '../logo.ts'
 import { monthYear, rfc } from '../site.ts'
@@ -23,12 +24,15 @@ export const NUIT = {
 
 type Font = ReturnType<typeof opentype.parse>
 
-const load = (file: string): Font => {
-	const bytes = readFileSync(`node_modules/@fontsource/monaspace-neon/files/${file}`)
-	return opentype.parse(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength))
-}
+const parse = (bytes: Uint8Array<ArrayBuffer>): Font =>
+	opentype.parse(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength))
+const load = (file: string) =>
+	parse(readFileSync(`node_modules/@fontsource/monaspace-neon/files/${file}`))
 export const bold = load('monaspace-neon-latin-700-normal.woff')
 export const regular = load('monaspace-neon-latin-400-normal.woff')
+// opentype.js reads no woff2
+const ours = async (file: string) =>
+	parse(await wawoff2.decompress(readFileSync(`src/lib/fonts/${file}`)))
 
 /** The wordmark as SVG paths, with its size in logo units. */
 export const wordmark = (word: string, shadow: Shadow, color: (i: number) => string) => {
@@ -101,16 +105,28 @@ type OgPost = {
 const PAD = 80
 const INNER = W - 2 * PAD
 
-/** A post as an RFC memo cover: header, title, abstract, wordmark. */
-export const postOg = (post: OgPost) => {
+/** The RFC memo frame every cover shares: header, then body, then the wordmark over a dashed rule. */
+const memo = (doc: string, date: string, body: string[], meta: string) => {
 	const head = 24
-	const header = [
-		text(regular, 'Independent Submission', head, PAD, 80, NUIT.quiet),
-		text(regular, 'jyc.dev', head, W - PAD, 80, NUIT.quiet, 'right'),
-		text(regular, `Request for Comments: ${rfc(post.number)}`, head, PAD, 116, NUIT.quiet),
-		text(regular, monthYear(post.date), head, W - PAD, 116, NUIT.quiet, 'right'),
-	]
+	const mark = wordmark('JYC.DEV', 'double', (i) => NUIT.l[i])
+	const markH = 52
+	const foot = H - PAD
+	return png(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
+<rect width="${W}" height="${H}" fill="${NUIT.ground}"/>
+<rect width="${W}" height="10" fill="${NUIT.l[0]}"/>
+${text(regular, 'Independent Submission', head, PAD, 80, NUIT.quiet)}
+${text(regular, 'jyc.dev', head, W - PAD, 80, NUIT.quiet, 'right')}
+${text(regular, doc, head, PAD, 116, NUIT.quiet)}
+${text(regular, date, head, W - PAD, 116, NUIT.quiet, 'right')}
+${body.join('\n')}
+<line x1="${PAD}" x2="${W - PAD}" y1="${foot - markH - 34}" y2="${foot - markH - 34}" stroke="${NUIT.rule}" stroke-width="2" stroke-dasharray="8 8"/>
+<g transform="translate(${PAD} ${foot - markH}) scale(${markH / mark.h})">${mark.body}</g>
+${text(regular, meta, head, W - PAD, foot - 14, NUIT.quiet, 'right')}
+</svg>`)
+}
 
+/** A post as an RFC memo cover: title, abstract. */
+export const postOg = (post: OgPost) => {
 	// the title shrinks before it takes a fourth line
 	const title = drawable(bold, post.title)
 	const size = [64, 56, 48].find((s) => wrap(bold, title, s, INNER, 9).length <= 2) ?? 48
@@ -133,20 +149,35 @@ export const postOg = (post: OgPost) => {
 		text(regular, line, 28, PAD, y + i * 40, NUIT.quiet),
 	)
 
-	const mark = wordmark('JYC.DEV', 'double', (i) => NUIT.l[i])
-	const markH = 52
-	const markScale = markH / mark.h
-	const foot = H - PAD
-	const meta = [`${post.minutes} min read`, ...post.tags.slice(0, 2)].join(' · ')
+	return memo(
+		`Request for Comments: ${rfc(post.number)}`,
+		monthYear(post.date),
+		[...titleSvg, ...abstractSvg],
+		[`${post.minutes} min read`, ...post.tags.slice(0, 2)].join(' · '),
+	)
+}
 
-	return png(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
-<rect width="${W}" height="${H}" fill="${NUIT.ground}"/>
-<rect width="${W}" height="10" fill="${NUIT.l[0]}"/>
-${header.join('\n')}
-${titleSvg.join('\n')}
-${abstractSvg.join('\n')}
-<line x1="${PAD}" x2="${W - PAD}" y1="${foot - markH - 34}" y2="${foot - markH - 34}" stroke="${NUIT.rule}" stroke-width="2" stroke-dasharray="8 8"/>
-<g transform="translate(${PAD} ${foot - markH}) scale(${markScale})">${mark.body}</g>
-${text(regular, meta, 24, W - PAD, foot - 14, NUIT.quiet, 'right')}
-</svg>`)
+const LOOK_ALIKES = ['b d p q', 'rn m', 'i l 1 I |', '3 6 7 9']
+
+/** The jyslexic page cover, set in the fonts themselves. */
+export const jyslexicOg = async (date: string) => {
+	const mono = await ours('jyslexic-mono.woff2')
+	const prop = await ours('jyslexic.woff2')
+	const size = 44
+	let x = PAD
+	const pairs = LOOK_ALIKES.map((s, i) => {
+		const svg = text(mono, s, size, x, 410, NUIT.l[i + 1])
+		x += mono.getAdvanceWidth(s, size) + 56
+		return svg
+	})
+	return memo(
+		'STD: 0002',
+		date,
+		[
+			text(mono, 'jyslexic', 112, PAD, 252, NUIT.ink),
+			text(prop, 'reading fonts for jyc.dev, forked from OpenDyslexic', 32, PAD, 316, NUIT.quiet),
+			...pairs,
+		],
+		'jyslexic Mono · jyslexic',
+	)
 }
