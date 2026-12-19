@@ -39,6 +39,9 @@ declare module 'opentype.js' {
 }
 
 declare module 'wawoff2' {
-	const wawoff2: { compress(otf: Uint8Array): Promise<Uint8Array> }
+	const wawoff2: {
+		compress(otf: Uint8Array): Promise<Uint8Array>
+		decompress(woff2: Uint8Array): Promise<Uint8Array<ArrayBuffer>>
+	}
 	export default wawoff2
 }

@@ -38,6 +38,8 @@ const SERVERS = {
   "GET /blog/[slug]/og.png": (params: { slug: (string | number) }) => {
     return `/blog/${params['slug']}/og.png`
   },
+  "prerender /jyslexic/og.png": `/jyslexic/og.png`,
+  "GET /jyslexic/og.png": `/jyslexic/og.png`,
   "prerender /rss.xml": `/rss.xml`,
   "GET /rss.xml": `/rss.xml`
 }
@@ -162,7 +164,7 @@ export function route<T extends keyof AllTypes>(key: T, ...params: any[]): strin
 */
 export type KIT_ROUTES = {
   PAGES: { '/': never, '/blog': never, '/blog/[slug]': 'slug', '/blog/tag/[tag]': 'tag', '/jyslexic': never, '/projects': never }
-  SERVERS: { 'prerender /.well-known/site.standard.publication': never, 'GET /.well-known/site.standard.publication': never, 'prerender /api/healthz': never, 'GET /api/healthz': never, 'prerender /blog/[slug]/og.png': 'slug', 'entries /blog/[slug]/og.png': 'slug', 'GET /blog/[slug]/og.png': 'slug', 'prerender /rss.xml': never, 'GET /rss.xml': never }
+  SERVERS: { 'prerender /.well-known/site.standard.publication': never, 'GET /.well-known/site.standard.publication': never, 'prerender /api/healthz': never, 'GET /api/healthz': never, 'prerender /blog/[slug]/og.png': 'slug', 'entries /blog/[slug]/og.png': 'slug', 'GET /blog/[slug]/og.png': 'slug', 'prerender /jyslexic/og.png': never, 'GET /jyslexic/og.png': never, 'prerender /rss.xml': never, 'GET /rss.xml': never }
   ACTIONS: Record<string, never>
   LINKS: Record<string, never>
   Params: { 'slug': never, 'tag': never }
