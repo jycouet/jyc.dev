@@ -71,15 +71,14 @@
 <div class="memo">
 	<h2>Introduction</h2>
 	<p>
-		Two forks of OpenDyslexic, made for this site. Why they exist:
+		I made these fonts for my own needs. I am dyslexic, and I like the idea of OpenDyslexic more than
+		its look, so I forked it. <span class="jy-mono">jyslexic Mono</span> puts every letter in the same
+		cell, <span class="jy">jyslexic</span> gives each letter its own width. This whole site reads in
+		jyslexic Mono. The longer story is in
 		<a href={route('/blog/[slug]', { slug: 'why-jyslexic' })}>Why jyslexic</a>.
 	</p>
-	<ul>
-		<li><span class="jy-mono">jyslexic Mono</span>, one cell per letter. This site reads in it.</li>
-		<li><span class="jy">jyslexic</span>, each letter its own width.</li>
-	</ul>
 	<p>
-		Read in another font:
+		Not for you? Read in another font:
 		{#each FONTS as font, i (font)}
 			{i ? ' ' : ''}<button class="link" onclick={() => setFont(font)}>[{font}]</button>
 		{/each}, or press <kbd>f</kbd> anywhere.
