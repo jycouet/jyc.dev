@@ -15,6 +15,18 @@
 	font-display: swap;
 }
 
+/* the originals, shown in the post and the specimen */
+@font-face {
+	font-family: 'OpenDyslexic Mono';
+	src: url('./lib/fonts/opendyslexic-mono.woff2') format('woff2');
+	font-display: swap;
+}
+@font-face {
+	font-family: 'OpenDyslexic';
+	src: url('./lib/fonts/opendyslexic.woff2') format('woff2');
+	font-display: swap;
+}
+
 /* reading faces for the non-mono picks: same x-height as the mono, they still read smaller,
    being narrower. size-adjust grows the prose only, code and specimens keep their size */
 @font-face {
@@ -307,6 +319,10 @@ button.link {
 .memo {
 	counter-reset: section;
 }
+/* Keep word widths stable when the letters swap and when the reader pauses. */
+.memo:has(> [data-moving-letters]) {
+	font-kerning: none;
+}
 /* prose only (components carry a class): mono needs more leading, and a
    shorter measure; code and art keep the full column */
 .memo > :is(p, ul, ol, blockquote):not([class]) {
@@ -315,6 +331,16 @@ button.link {
 }
 .memo p {
 	margin-bottom: 1.25rem;
+}
+/* Measure the reader's lowercase x on the paragraph, before the span switches fonts. */
+.memo p:has(> .opendyslexic) {
+	font-size-adjust: calc(1ex / 1em);
+}
+.opendyslexic {
+	font-family: 'OpenDyslexic Mono', ui-monospace, monospace;
+}
+:root:is([data-font='dys'], [data-font='sans']) .opendyslexic {
+	font-family: 'OpenDyslexic', sans-serif;
 }
 .memo li + li {
 	margin-top: 0.35rem;

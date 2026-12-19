@@ -11,7 +11,7 @@
 </script>
 
 <!-- moves the letters of its parent, not a wrapper: a wrapper would break `.memo > p` -->
-<p {@attach (p) => (shaking ? shake(p.parentElement!) : undefined)}>
+<p data-moving-letters {@attach (p) => (shaking ? shake(p.parentElement!) : undefined)}>
 	<button class="link" aria-pressed={shaking} onclick={() => (shaking = !shaking)}
 		>{shaking
 			? "[I'm not dys, stop the letters!]"

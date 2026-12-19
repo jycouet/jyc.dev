@@ -25,7 +25,7 @@
 		'i l 1 I |',
 		'0 O o',
 		'rn m',
-		'3 6 7 9',
+		'0 2 3 6 7 9',
 		'a e o c',
 		'g q y',
 		'f t',
@@ -74,7 +74,7 @@
 		I made these fonts for my own needs. I am <b>dyslexic</b>, and I like the idea of OpenDyslexic
 		more than its look, so I forked it! As it is personal taste, I named it jyslexic! The longer story
 		is in
-		<a href={route('/blog/[slug]', { slug: 'why-jyslexic' })}>Why jyslexic</a>.
+		<a href={route('/blog/[slug]', { slug: 'why-jyslexic' })}>Why jyslexic?</a>
 	</p>
 	<p>
 		Not for you? Read in another font:
@@ -187,16 +187,6 @@
 </div>
 
 <style>
-	@font-face {
-		font-family: 'OpenDyslexic Mono';
-		src: url('../../lib/fonts/opendyslexic-mono.woff2') format('woff2');
-		font-display: swap;
-	}
-	@font-face {
-		font-family: 'OpenDyslexic';
-		src: url('../../lib/fonts/opendyslexic.woff2') format('woff2');
-		font-display: swap;
-	}
 	/* the specimens show their font, the prose follows the reader's pick */
 	.od-mono {
 		--mono: 'OpenDyslexic Mono', ui-monospace, monospace;
@@ -258,7 +248,7 @@
 	}
 	.pairs {
 		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(9ch, 1fr));
+		grid-template-columns: repeat(auto-fill, minmax(11ch, 1fr));
 		gap: 0.5rem 2ch;
 		padding: 0;
 		font-size: 1.6em;
