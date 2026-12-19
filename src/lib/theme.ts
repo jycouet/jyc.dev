@@ -17,7 +17,7 @@ export const nextPhase = () => {
 }
 
 /** dys = jyslexic, our fork. Rotation order. Keep in step with the list in app.html. */
-export const FONTS = ['sans', 'dys', 'mono', 'dys mono'] as const
+export const FONTS = ['dys mono', 'mono', 'dys', 'sans'] as const
 export type Font = (typeof FONTS)[number]
 
 const attr = (font: Font) => font.replace(' ', '-')

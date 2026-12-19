@@ -79,7 +79,7 @@
 |    p      projects                   |
 |    j / k  older / newer RFC          |
 |    t      next phase (nuit/aube/jour)|
-|    f      font (sans/dys/mono)       |
+|    f      font (dys/mono/sans)       |
 |    ?      this appendix              |
 |                                      |
 |    <span class="hand">one more, from a famous game</span>      |
