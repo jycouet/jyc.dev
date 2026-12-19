@@ -31,10 +31,10 @@
 		'f t',
 		'h n',
 	]
-	// the alphabet already shows every letter: real sentences here
+	// the alphabet already shows every letter: real sentences here. The \u00a0 keeps ! on its line
 	const SENTENCES = [
 		'On ne voit bien qu’avec le cœur. L’essentiel est invisible pour les yeux.',
-		'Trois tortues trottaient sur trois toits très étroits. 13 et 3, seize.',
+		'Trois tortues trottaient sur trois toits très étroits. 13 et 3, seize\u00a0!',
 	]
 	// through mdsvex, so it is highlighted like a post's code block
 	const Sample = import.meta.glob<Component>('./sample.md', { import: 'default', eager: true })[
