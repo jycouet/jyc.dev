@@ -1,7 +1,7 @@
 ---
 title: Why jyslexic
 date: 2026-12-19
-description: I am dyslexic, so jyc.dev now reads in a font I forked from OpenDyslexic. Here is why.
+description: I am dyslexic, and the letters always move for me. So I made my own font.
 tags: [dyslexia, fonts, meta]
 ---
 
@@ -9,33 +9,26 @@ tags: [dyslexia, fonts, meta]
 	import MovingLetters from '#lib/MovingLetters.svelte'
 </script>
 
-I am dyslexic.
+I am dyslexic. Reading was always hard for me, and it still is.
 
-<!-- TODO: your story, when you found out, what a page of text does to you -->
+Yes, the letters of this post move. That is how text looks to me, all the time. Where you see fixed words, I see letters swapping places. So reading this page is no particular challenge for me, I am very used to it! It is also a good way for you to see what I see. Thanks to Victor Widell and his [Dsxyliea](https://geon.github.io/programming/2016/03/03/dsxyliea) for the idea.
 
-When I read, some letters swap places. b and d flip, rn turns into m, 3 and 9 blur together.
+<MovingLetters />
 
-## OpenDyslexic
+## 9 or 6
 
-[OpenDyslexic](https://opendyslexic.org) gives each letter a heavy bottom, so it stays put and does not flip. I like the idea more than the look. So I forked it, twice:
+So many times I had the right reasoning in a math exercise, and still a wrong answer, because a 9 became a 6, or the other way around.
 
-- **jyslexic Mono**, one cell per letter. This is the one you are reading now.
-- **jyslexic**, each letter its own width.
+In the end, I think I developed a way to see the "global picture", in general. Going letter by letter is still hard for me.
 
-The license asks for a new name on a changed font, hence jyslexic. So far the changes are small. Lighter feet, serifs on I and i so they do not read as l, more room after r so rn does not read as m, and 3 6 7 9 that each look like themselves. Every letter, side by side with the original, is on [/jyslexic](/jyslexic).
+## Fonts help
 
-## Why it is the default here
+Some fonts make it easier for the brain of people like me. The famous one is Comic Sans MS, the one everybody on the web makes fun of. For dys people, it is an easy-going font. Not perfect, but okay!
 
-This is my site, so it reads the way I read best. If it does not work for you, press `f` anywhere. It cycles through dys mono, mono, dys and sans, and code stays mono in every pick.
+The official one is [OpenDyslexic](https://opendyslexic.org). I gave it a few tries, and every time I found it "too much". I like the idea more than its look. And there are millions of fonts out there, why should dys people get only ONE? haha
 
-## Letters that move
+## A personal font
 
-Victor Widell made [Dsxyliea](https://geon.github.io/programming/2016/03/03/dsxyliea), a page where the first and last letters of each word stay and the middle keeps swapping. It shows people what reading can feel like for us.
+With personal software everywhere now, why not a personal font? So I forked OpenDyslexic, and as it is personal taste, I named it jyslexic. This site reads in it by default.
 
-<MovingLetters>
-<p>Yes, the letters of this paragraph move. I read it just fine like this, and if you are dyslexic like me, it is probably no problem for you either :) The first and last letters of each word stay, the middle keeps swapping, and you can still read it.</p>
-</MovingLetters>
-
-## What next
-
-The two fonts start from OpenDyslexic and will drift from there, one letter at a time. If you are dyslexic and a letter still trips you, tell me which one.
+It is a fun project to kick off. I have no plan to push it to everyone, I use it for myself and tune it to my needs. Still, every letter is on [/jyslexic](/jyslexic), so take it as it is, or fork it and make your own!

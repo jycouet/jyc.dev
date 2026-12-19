@@ -1,9 +1,7 @@
 <script lang="ts">
-	import { onMount, type Snippet } from 'svelte'
+	import { onMount } from 'svelte'
 
 	import { shake } from '#lib/shake.ts'
-
-	let { children }: { children: Snippet } = $props()
 
 	// moving by default, still for readers who asked for less motion
 	let shaking = $state(true)
@@ -12,12 +10,10 @@
 	})
 </script>
 
-<div {@attach shaking && shake}>
-	{@render children()}
-	<!-- same length both ways, on its own line: toggling never reflows the text -->
-	<p>
-		<button class="link" aria-pressed={shaking} onclick={() => (shaking = !shaking)}
-			>{shaking ? '[stop the letters]' : '[move the letters]'}</button
-		>
-	</p>
-</div>
+<!-- moves the letters of its parent, not a wrapper: a wrapper would break `.memo > p` -->
+<!-- same length both ways: toggling never reflows the text -->
+<p {@attach (p) => (shaking ? shake(p.parentElement!) : undefined)}>
+	<button class="link" aria-pressed={shaking} onclick={() => (shaking = !shaking)}
+		>{shaking ? '[stop the letters, plz!]' : '[move the letters again]'}</button
+	>
+</p>
