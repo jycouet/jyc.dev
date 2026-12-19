@@ -31,11 +31,13 @@
 		'f t',
 		'h n',
 	]
-	const PANGRAMS = [
-		'The quick brown fox jumps over the lazy dog.',
-		'Portez ce vieux whisky au juge blond qui fume.',
-		'const sales = await repo(User).find({ where: { isSale: true } })',
+	// the alphabet already shows every letter: these pack the look-alikes into real words
+	const SENTENCES = [
+		'Bob dipped bread in the pond, and Doug picked plums.',
+		'Ill Bill burned modern corn in the barn every morning.',
+		'Le bébé de Paul boude, puis quémande du pain doré.',
 	]
+	const CODE = 'const sales = await repo(User).find({ where: { isSale: true } })'
 
 	const hex = (u: number) => `U+${u.toString(16).toUpperCase().padStart(4, '0')}`
 
@@ -124,14 +126,13 @@
 					{#each [13, 15, 18, 24] as size (size)}
 						<p class="sample" style="font-size: {size}px">
 							<span class="quiet">{size}px</span>
-							{PANGRAMS[0]}
-							{PANGRAMS[1]}
+							{SENTENCES.join(' ')}
 						</p>
 					{/each}
 				</figure>
 			{/each}
 		</div>
-		<pre class="jy-mono"><code>{PANGRAMS[2]}</code></pre>
+		<pre class="jy-mono"><code>{CODE}</code></pre>
 
 		<h2>Every glyph</h2>
 		<p>All {chars.length} characters of jyslexic Mono. Hover one for its code point.</p>
