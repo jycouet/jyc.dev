@@ -10,7 +10,7 @@
 				const p = new URLSearchParams(location.search).get('phase') || localStorage.getItem('phase')
 				if (['nuit', 'aube', 'jour'].includes(p)) document.documentElement.dataset.phase = p
 				const f = new URLSearchParams(location.search).get('font') || localStorage.getItem('font')
-				if (f === 'mono') document.documentElement.dataset.font = f
+				if (['mono', 'dys', 'sans'].includes(f)) document.documentElement.dataset.font = f
 				if (localStorage.getItem('1999')) document.documentElement.classList.add('y1999')
 			} catch {}
 		</script>

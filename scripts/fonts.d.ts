@@ -19,12 +19,13 @@ declare module 'opentype.js' {
 		path: { commands: Command[]; getBoundingBox(): Box }
 		getBoundingBox(): Box
 	}
-	type Font = {
+	export type Font = {
 		numGlyphs: number
 		names: { windows?: Names; macintosh?: Names }
 		glyphs: { get(index: number): Glyph }
 		toArrayBuffer(): ArrayBuffer
 		hasChar(c: string): boolean
+		charToGlyph(c: string): Glyph
 		getAdvanceWidth(text: string, size: number): number
 		getPath(
 			text: string,

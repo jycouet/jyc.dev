@@ -16,20 +16,23 @@ export const nextPhase = () => {
 	setPhase(PHASES[(i + 1) % PHASES.length])
 }
 
-export const FONTS = ['mono', 'jyslexic'] as const
+/** dys = jyslexic, our fork. Rotation order. Keep in step with the list in app.html. */
+export const FONTS = ['dys mono', 'mono', 'dys', 'sans'] as const
 export type Font = (typeof FONTS)[number]
 
-// jyslexic is the default: only mono is written on <html>
+const attr = (font: Font) => font.replace(' ', '-')
+
+// dys mono is the default: only the others are written on <html>
 export const currentFont = (): Font =>
-	document.documentElement.dataset.font === 'mono' ? 'mono' : 'jyslexic'
+	FONTS.find((f) => attr(f) === document.documentElement.dataset.font) ?? 'dys mono'
 
 export const setFont = (font: Font) => {
-	if (font === 'jyslexic') delete document.documentElement.dataset.font
-	else document.documentElement.dataset.font = font
-	localStorage.setItem('font', font)
+	if (font === 'dys mono') delete document.documentElement.dataset.font
+	else document.documentElement.dataset.font = attr(font)
+	localStorage.setItem('font', attr(font))
 }
 
-export const nextFont = () => setFont(currentFont() === 'mono' ? 'jyslexic' : 'mono')
+export const nextFont = () => setFont(FONTS[(FONTS.indexOf(currentFont()) + 1) % FONTS.length])
 
 export const toggle1999 = () => {
 	const on = document.documentElement.classList.toggle('y1999')

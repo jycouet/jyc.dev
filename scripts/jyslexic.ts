@@ -1,20 +1,20 @@
-// Builds jyslexic, a fork of OpenDyslexic Mono: fonts/jyslexic/source.otf -> src/lib/fonts/jyslexic.woff2
+// Builds jyslexic Mono and jyslexic, forks of OpenDyslexic Mono and OpenDyslexic: fonts/jyslexic/*.otf -> src/lib/fonts/*.woff2
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
-import { dirname } from 'node:path'
-import opentype, { type Command } from 'opentype.js'
+import opentype, { type Command, type Font } from 'opentype.js'
 import wawoff2 from 'wawoff2'
 
 const { parse } = opentype
 const { compress } = wawoff2
 
-const SOURCE = 'fonts/jyslexic/source.otf'
-const OUT = 'src/lib/fonts/jyslexic.woff2'
-const ORIGINAL = 'src/lib/fonts/opendyslexic-mono.woff2'
+const VERSION = '0.6'
+const DIR = 'src/lib/fonts'
 
 /** Source cell width, font units. */
 const SOURCE_CELL = 732
-/** Halfway between the source (0.732em) and Monaspace Neon (0.62em): tighter, still airy. */
-const CELL = 676
+/** The source (0.732em) reads too airy, 0.676em read cramped. */
+const CELL = 704
+/** Taken off each side of a proportional glyph: OpenDyslexic gives 73 units, too airy. */
+const TRIM = 16
 /** Widest ink allowed in a cell, wider glyphs (m, w, M, W, @) get narrowed. */
 const MAX_INK = CELL - 40
 /** Height of the weighted foot when it cannot be measured, and under descenders. */
@@ -25,9 +25,6 @@ const FOOT_KEEP = 0.72
 const FOOT_MAX = 116
 /** Above this, outlines are untouched. */
 const FOOT_TOP = 550
-
-const bytes = readFileSync(SOURCE)
-const font = parse(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength))
 
 // squeeze [floor, floor+foot] into [floor, floor+kept] and stretch the rest up to top
 const squeeze = (y: number, floor: number, top: number, foot: number, kept: number) => {
@@ -89,6 +86,26 @@ const SERIFS: Record<string, [number, number, number, number][]> = {
 const SHIFT: Record<string, number> = { j: -100, ȷ: -100 }
 /** Corner radius of a serif, soft like the rest of the font. */
 const SERIF_R = 22
+/** The proportional serifs, x from the ink center: narrower than the mono's, there is no cell to fill. */
+const PROP_SERIFS: Record<string, [number, number, number, number][]> = {
+	I: [
+		[-120, 120, 646, 729],
+		[-120, 120, 0, 105],
+	],
+	i: [
+		[-130, 0, 477, 547],
+		[-120, 120, 0, 105],
+	],
+	ı: [
+		[-130, 0, 477, 547],
+		[-120, 120, 0, 105],
+	],
+}
+/** Extra right side, font units: r's arm nearly met the next stem, rn read as m. */
+const AIR: Record<string, number> = { r: 70 }
+
+const baseOf = (unicode?: number) =>
+	unicode ? String.fromCodePoint(unicode).normalize('NFD')[0] : ''
 
 // signed area of the on-curve polygon: positive when the outline runs counter-clockwise
 const area = (commands: Command[]) => {
@@ -146,35 +163,50 @@ const bar = ([x1, x2, y1, y2]: [number, number, number, number], ccw: boolean): 
 	return out
 }
 
-for (let i = 0; i < font.numGlyphs; i++) {
-	const glyph = font.glyphs.get(i)
-	const cells = Math.round(glyph.advanceWidth / SOURCE_CELL)
-	const commands = glyph.path.commands
-	// combining marks have no cell, they follow the base glyph's new center
-	if (cells === 0) {
-		for (const c of commands)
-			for (const k of ['x', 'x1', 'x2'] as const) if (k in c) c[k]! -= (SOURCE_CELL - CELL) / 2
-	} else {
-		const box = glyph.getBoundingBox()
-		const foot = footAt(commands, (box.x1 + box.x2) / 2)
-		const kept = Math.min(foot * FOOT_KEEP, FOOT_MAX)
-		const footY = (y: number) =>
-			y >= 0
-				? squeeze(y, 0, FOOT_TOP, foot, kept)
-				: box.y1 < -FOOT
-					? squeeze(y, box.y1, 0, FOOT, FOOT * FOOT_KEEP)
-					: y
-		for (const c of commands)
-			for (const k of ['y', 'y1', 'y2'] as const) if (k in c) c[k] = footY(c[k]!)
+const moveX = (commands: Command[], f: (x: number) => number) => {
+	for (const c of commands) for (const k of ['x', 'x1', 'x2'] as const) if (k in c) c[k] = f(c[k]!)
+}
+
+// lighter weighted feet, the change both forks share
+const feet = (commands: Command[], box: { x1: number; x2: number; y1: number }) => {
+	const foot = footAt(commands, (box.x1 + box.x2) / 2)
+	const kept = Math.min(foot * FOOT_KEEP, FOOT_MAX)
+	const footY = (y: number) =>
+		y >= 0
+			? squeeze(y, 0, FOOT_TOP, foot, kept)
+			: box.y1 < -FOOT
+				? squeeze(y, box.y1, 0, FOOT, FOOT * FOOT_KEEP)
+				: y
+	for (const c of commands)
+		for (const k of ['y', 'y1', 'y2'] as const) if (k in c) c[k] = footY(c[k]!)
+}
+
+const load = (path: string) => {
+	const bytes = readFileSync(path)
+	return {
+		bytes,
+		font: parse(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength)),
+	}
+}
+
+const mono = (font: Font) => {
+	for (let i = 0; i < font.numGlyphs; i++) {
+		const glyph = font.glyphs.get(i)
+		const cells = Math.round(glyph.advanceWidth / SOURCE_CELL)
+		const commands = glyph.path.commands
+		// combining marks have no cell, they follow the base glyph's new center
+		if (cells === 0) {
+			moveX(commands, (x) => x - (SOURCE_CELL - CELL) / 2)
+			continue
+		}
+		feet(commands, glyph.getBoundingBox())
 
 		const { x1, x2 } = glyph.path.getBoundingBox()
 		const ink = x2 - x1
 		const scale = Math.min(1, (MAX_INK * cells) / ink)
-		const base = glyph.unicode ? String.fromCodePoint(glyph.unicode).normalize('NFD')[0] : ''
+		const base = baseOf(glyph.unicode)
 		const left = (CELL * cells - ink * scale) / 2 + (SHIFT[base] ?? 0)
-		if (commands.length)
-			for (const c of commands)
-				for (const k of ['x', 'x1', 'x2'] as const) if (k in c) c[k] = left + (c[k]! - x1) * scale
+		if (commands.length) moveX(commands, (x) => left + (x - x1) * scale)
 		glyph.advanceWidth = CELL * cells
 
 		const bars = SERIFS[base]
@@ -184,37 +216,97 @@ for (let i = 0; i < font.numGlyphs; i++) {
 				commands.push(...bar([x1 + CELL / 2, x2 + CELL / 2, y1, y2], ccw))
 		}
 	}
-	for (const c of commands)
-		for (const k of ['x', 'y', 'x1', 'y1', 'x2', 'y2'] as const) if (k in c) c[k] = Math.round(c[k]!)
-	glyph.leftSideBearing = commands.length ? glyph.path.getBoundingBox().x1 : 0
 }
 
-// both licenses require a new name on a modified font; copyright and license notices stay as they are
-const names = {
-	fontFamily: 'jyslexic',
-	fullName: 'jyslexic',
-	postScriptName: 'jyslexic-Regular',
-	uniqueID: 'jyslexic-Regular',
-	version: 'Version 0.5',
-	description: 'jyslexic, a fork of OpenDyslexic Mono by Abelardo Gonzalez, for jyc.dev',
-}
-for (const platform of ['windows', 'macintosh'] as const) {
-	const table = font.names[platform]
-	if (!table) continue
-	for (const [key, value] of Object.entries(names)) table[key] = { en: value }
+const proportional = (font: Font) => {
+	for (let i = 0; i < font.numGlyphs; i++) {
+		const glyph = font.glyphs.get(i)
+		const commands = glyph.path.commands
+		// a mark hangs back over its base, whose center is now TRIM closer
+		if (glyph.advanceWidth === 0) {
+			moveX(commands, (x) => x + TRIM)
+			continue
+		}
+		const base = baseOf(glyph.unicode)
+		const bars = PROP_SERIFS[base]
+		if (commands.length) feet(commands, glyph.getBoundingBox())
+		if (bars) {
+			const { x1, x2 } = glyph.path.getBoundingBox()
+			const ccw = area(commands) > 0
+			for (const [bx1, bx2, y1, y2] of bars)
+				commands.push(...bar([bx1 + (x1 + x2) / 2, bx2 + (x1 + x2) / 2, y1, y2], ccw))
+			// the serifs widen the ink: sides back to the trimmed width
+			const box = glyph.path.getBoundingBox()
+			const side = (glyph.advanceWidth - (x2 - x1)) / 2 - TRIM
+			moveX(commands, (x) => x - box.x1 + side)
+			glyph.advanceWidth = box.x2 - box.x1 + 2 * side
+		} else {
+			if (commands.length) moveX(commands, (x) => x - TRIM)
+			glyph.advanceWidth = Math.max(0, glyph.advanceWidth - 2 * TRIM)
+		}
+		glyph.advanceWidth += AIR[base] ?? 0
+	}
+	// the source's no-break space is twice its space: French « ! » and « ? » gaped
+	font.charToGlyph('\u00a0').advanceWidth = font.charToGlyph(' ').advanceWidth
 }
 
-const otf = new Uint8Array(font.toArrayBuffer())
-mkdirSync(dirname(OUT), { recursive: true })
-writeFileSync(OUT, await compress(otf))
-// the specimen page shows the untouched original next to the fork
-writeFileSync(ORIGINAL, await compress(new Uint8Array(bytes)))
-
-// the specimen page lists every mapped character
-const chars = new Set<number>()
-for (let i = 0; i < font.numGlyphs; i++) {
-	for (const u of font.glyphs.get(i).unicodes) if (u > 32) chars.add(u)
+const write = async (font: Font, family: string, from: string, file: string) => {
+	for (let i = 0; i < font.numGlyphs; i++) {
+		const glyph = font.glyphs.get(i)
+		const commands = glyph.path.commands
+		for (const c of commands)
+			for (const k of ['x', 'y', 'x1', 'y1', 'x2', 'y2'] as const) if (k in c) c[k] = Math.round(c[k]!)
+		glyph.leftSideBearing = commands.length ? glyph.path.getBoundingBox().x1 : 0
+	}
+	// both licenses require a new name on a modified font; copyright and license notices stay as they are
+	const ps = family.replace(' ', '')
+	const names = {
+		fontFamily: family,
+		fullName: family,
+		postScriptName: `${ps}-Regular`,
+		uniqueID: `${ps}-Regular`,
+		version: `Version ${VERSION}`,
+		description: `${family}, a fork of ${from} by Abelardo Gonzalez, for jyc.dev`,
+	}
+	for (const platform of ['windows', 'macintosh'] as const) {
+		const table = font.names[platform]
+		if (!table) continue
+		for (const [key, value] of Object.entries(names)) table[key] = { en: value }
+	}
+	writeFileSync(`${DIR}/${file}.woff2`, await compress(new Uint8Array(font.toArrayBuffer())))
+	console.info(`${DIR}/${file}.woff2: ${font.numGlyphs} glyphs`)
 }
-const list = [...chars].sort((a, b) => a - b)
-writeFileSync(OUT.replace('.woff2', '.chars.json'), JSON.stringify(list) + '\n')
-console.info(`${OUT}: ${font.numGlyphs} glyphs, ${list.length} characters`)
+
+mkdirSync(DIR, { recursive: true })
+for (const { source, from, family, file, original, build } of [
+	{
+		source: 'OpenDyslexicMono-Regular',
+		from: 'OpenDyslexic Mono',
+		family: 'jyslexic Mono',
+		file: 'jyslexic-mono',
+		original: 'opendyslexic-mono',
+		build: mono,
+	},
+	{
+		source: 'OpenDyslexic-Regular',
+		from: 'OpenDyslexic',
+		family: 'jyslexic',
+		file: 'jyslexic',
+		original: 'opendyslexic',
+		build: proportional,
+	},
+]) {
+	const { bytes, font } = load(`fonts/jyslexic/${source}.otf`)
+	build(font)
+	await write(font, family, from, file)
+	// the specimen page shows the untouched original next to the fork
+	writeFileSync(`${DIR}/${original}.woff2`, await compress(new Uint8Array(bytes)))
+
+	// the specimen page lists every character of the mono, one per cell
+	if (build !== mono) continue
+	const chars = new Set<number>()
+	for (let i = 0; i < font.numGlyphs; i++)
+		for (const u of font.glyphs.get(i).unicodes) if (u > 32) chars.add(u)
+	const list = [...chars].sort((a, b) => a - b)
+	writeFileSync(`${DIR}/${file}.chars.json`, JSON.stringify(list) + '\n')
+}

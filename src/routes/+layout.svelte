@@ -10,7 +10,7 @@
 	import fav from '#lib/assets/favicon.svg'
 	import { loadClient, profileUrl } from '#lib/client.svelte.ts'
 	import Clients from '#lib/Clients.svelte'
-	import jyslexic from '#lib/fonts/jyslexic.woff2?url'
+	import jyslexic from '#lib/fonts/jyslexic-mono.woff2?url'
 	import Keys from '#lib/Keys.svelte'
 	import Prefs from '#lib/Prefs.svelte'
 	import { route } from '#lib/ROUTES.ts'
@@ -85,14 +85,17 @@
 </main>
 
 <footer>
-	<pre class="pagefoot"><span>jyc.dev</span><span>Personal</span><span>[Page 1]</span></pre>
-	<p>
-		<a href={profileUrl('jyc.dev')}>atmosphere</a><Clients compact /> · code:
-		<a href="https://github.com/jycouet">github</a>
-		/ <a href="https://tangled.org/jyc.dev">tangled</a> ·
-		<a href="https://blento.app/jyc.dev">blento</a> ·
-		<a href={route('GET /rss.xml')}>rss</a> ·
-		<a href={route('/jyslexic')}>jyslexic</a> · press <kbd>?</kbd>
+	<pre class="pagefoot"><span>jyc.dev</span><span>Personal · press <kbd>?</kbd></span><span
+			>[Page 1]</span
+		></pre>
+	<p class="links">
+		<span><a href={profileUrl('jyc.dev')}>atmosphere</a><Clients compact /></span>
+		<span>
+			<a href={route('/jyslexic')}>jyslexic</a> ·
+			<a href="https://github.com/jycouet">github</a>
+			/ <a href="https://tangled.org/jyc.dev">tangled</a> ·
+			<a href="https://blento.app/jyc.dev">blento</a>
+		</span>
 	</p>
 </footer>
 
@@ -135,6 +138,12 @@
 		border-top: 1px dashed var(--rule);
 		padding-top: 1rem;
 		margin-bottom: 0.5rem;
+	}
+	.links {
+		display: flex;
+		justify-content: space-between;
+		flex-wrap: wrap;
+		gap: 0 2ch;
 	}
 	footer a,
 	footer a:visited {
