@@ -2,6 +2,8 @@
 	import type { Component } from 'svelte'
 
 	import chars from '#lib/fonts/jyslexic-mono.chars.json'
+	import monoUrl from '#lib/fonts/jyslexic-mono.woff2?url'
+	import propUrl from '#lib/fonts/jyslexic.woff2?url'
 	import RfcHeader from '#lib/RfcHeader.svelte'
 	import { route } from '#lib/ROUTES.ts'
 	import { FONTS, setFont } from '#lib/theme.ts'
@@ -36,9 +38,14 @@
 		'On ne voit bien qu’avec le cœur. L’essentiel est invisible pour les yeux.',
 		'Trois tortues trottaient sur trois toits très étroits. 13 et 3, seize\u00a0!',
 	]
-	// through mdsvex, so it is highlighted like a post's code block
-	const Sample = import.meta.glob<Component>('./sample.md', { import: 'default', eager: true })[
-		'./sample.md'
+	// through mdsvex, so they are highlighted like a post's code block
+	const MD = import.meta.glob<Component>('./*.md', { import: 'default', eager: true })
+	const Sample = MD['./sample.md']
+	const Use = MD['./use.md']
+	const SOURCE = 'https://github.com/jycouet/jyc.dev/blob/main'
+	const DOWNLOADS = [
+		{ name: 'jyslexic Mono', file: 'jyslexic-mono.woff2', url: monoUrl },
+		{ name: 'jyslexic', file: 'jyslexic.woff2', url: propUrl },
 	]
 
 	const hex = (u: number) => `U+${u.toString(16).toUpperCase().padStart(4, '0')}`
@@ -120,12 +127,31 @@
 		{/each}
 	</ol>
 
+	<h2>Use it</h2>
+	<p>
+		Take the fonts as they are, host them next to your CSS, and keep the license below with them.
+	</p>
+	<ul>
+		{#each DOWNLOADS as font (font.file)}
+			<li>
+				<a href={font.url} download={font.file}>{font.file}</a> <span class="quiet">· {font.name}</span>
+			</li>
+		{/each}
+	</ul>
+	<Use />
+	<p>
+		Or start from the source and make your own. The originals are in
+		<a href="{SOURCE}/fonts/jyslexic">fonts/jyslexic</a>, every change is in
+		<a href="{SOURCE}/scripts/jyslexic.ts">scripts/jyslexic.ts</a>, and
+		<code>pnpm font:jyslexic</code> builds them. Changed fonts need a new name.
+	</p>
+
 	<h2>License</h2>
 	<p>
 		Based on OpenDyslexic by Abelardo Gonzalez (<a href="https://opendyslexic.org">opendyslexic.org</a
 		>), CC BY 3.0, itself built on Bitstream Vera. Both ask for a new name on a changed font, hence
 		jyslexic. Full notice:
-		<a href="https://github.com/jycouet/jyc.dev/blob/main/fonts/jyslexic/LICENSE.md">LICENSE.md</a>.
+		<a href="{SOURCE}/fonts/jyslexic/LICENSE.md">LICENSE.md</a>.
 	</p>
 
 	<h2>Changes</h2>
