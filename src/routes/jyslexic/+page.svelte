@@ -79,9 +79,7 @@
 	<p>
 		Not for you? Read in another font:
 		{#each FONTS as font, i (font)}
-			{i ? ' ' : ''}<button class="link" onclick={() => setFont(font)}>
-				[{font}]
-			</button>
+			{i ? ' ' : ''}<button class="link" onclick={() => setFont(font)}>[{font}]</button>
 		{/each}, or press <kbd>f</kbd> anywhere.
 	</p>
 
