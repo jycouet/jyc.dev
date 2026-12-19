@@ -18,11 +18,11 @@ Yes, letters of this post are moving. That's how text looks to me, all the time.
 
 ## Zoom out
 
-I was never diagnosed, but school was, let's say, challenging!
+I was never diagnosed, but school was... let's say... challenging!
 
-In first grade, everyone had to read a sentence out loud in class. Those were some of the worst moments of my life. I counted the people before me to find MY sentence, and practiced it again and again until my turn. It was HORRIBLE!
+You remember in first grade, when everyone had to read out loud in class? Sentence by sentence... people after people? These moments were terrifying for me! I remember counting the people before me to find *MY* sentence, and practicing it again and again to deliver it correctly by heart. It was HORRIBLE!
 
-Even today, under stress, sometimes I just can't read anymore, it moves too much. I need to focus, and the more I focus, the more it moves, because I look at one spot. <Zoom text="I zoom in so much that EVERYTHING MOVES!" />
+Even today, under stress, sometimes I just can't read: it moves too much. With stress, my field of vision narrows and I lock onto the letters. The more I focus, the more they move, because I look at one spot. <Zoom text="I zoom in so much that EVERYTHING MOVES!" />
 
 But all this taught me to zoom out, to look at the big picture instead of staying ultra zoomed in. And yes, the brain is fascinating! It adapts... to fit into society!
 
