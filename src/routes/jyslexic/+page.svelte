@@ -3,6 +3,7 @@
 
 	import chars from '#lib/fonts/jyslexic-mono.chars.json'
 	import RfcHeader from '#lib/RfcHeader.svelte'
+	import { route } from '#lib/ROUTES.ts'
 	import { shake } from '#lib/shake.ts'
 	import { FONTS, setFont } from '#lib/theme.ts'
 
@@ -68,10 +69,8 @@
 	<section class="front">
 		<h2>Moving letters</h2>
 		<p>
-			Yes, the letters on this page move. I read it just fine like this, and if you are dyslexic like
-			me, it is probably no problem for you either :) Victor Widell shows the idea in <a
-				href="https://geon.github.io/programming/2016/03/03/dsxyliea">Dsxyliea</a
-			>: the first and last letters stay, the middle keeps swapping, and you can still read it.
+			Yes, the letters on this page move. The story behind them and these fonts is in
+			<a href={route('/blog/[slug]', { slug: 'why-jyslexic' })}>Why jyslexic</a>.
 		</p>
 		<!-- same length both ways, on its own line: toggling never reflows the text -->
 		<p>
@@ -84,10 +83,8 @@
 	<div class="memo">
 		<h2>Introduction</h2>
 		<p>
-			OpenDyslexic gives each letter a heavy bottom, so it stays put and does not flip. I like the idea
-			more than the look, so these are my forks: jyslexic Mono, one cell per letter, and jyslexic, each
-			letter its own width. Same start, and they will drift from there. The whole site reads in
-			jyslexic Mono by default. Pick another:
+			Two forks of OpenDyslexic: jyslexic Mono, one cell per letter, and jyslexic, each letter its own
+			width. The whole site reads in jyslexic Mono by default. Pick another:
 			{#each FONTS as font, i (font)}
 				{i ? ' ' : ''}<button class="link" onclick={() => setFont(font)}>[{font}]</button>
 			{/each}, or press <kbd>f</kbd> anywhere.
