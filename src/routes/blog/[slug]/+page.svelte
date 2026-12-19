@@ -127,6 +127,7 @@ Words:      {post.words}{#if post.tags.length}{NL}Tags:       {#each post.tags a
 	.address {
 		border: 0;
 		padding: 0;
+		white-space: pre-wrap;
 		overflow: visible;
 	}
 	.pager {

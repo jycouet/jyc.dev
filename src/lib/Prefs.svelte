@@ -24,7 +24,7 @@
 </script>
 
 <!-- empty until mounted: the prerendered page cannot know the visitor's pick -->
-<span class="prefs" class:ready={font}>
+<span class={['prefs', font && 'ready']}>
 	<button title="Font, press f" aria-label="Font: {font}, change" onclick={nextFont}>[{font}]</button
 	>
 	<button title="Phase, press t" aria-label="Phase: {phase}, change" onclick={nextPhase}
@@ -35,7 +35,9 @@
 <style>
 	.prefs {
 		display: inline-flex;
-		gap: 1ch;
+		flex-wrap: wrap;
+		justify-content: flex-end;
+		gap: 0 1ch;
 		visibility: hidden;
 	}
 	.ready {
@@ -43,6 +45,7 @@
 	}
 	button {
 		font: inherit;
+		white-space: nowrap;
 		color: var(--quiet);
 		background: none;
 		border: 0;
