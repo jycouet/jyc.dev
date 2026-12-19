@@ -1,4 +1,4 @@
-// Builds jyslexic Mono and jyslexic, forks of OpenDyslexic Mono and OpenDyslexic: fonts/jyslexic/*.otf -> src/lib/fonts/*.woff2
+// Builds jyslexic Mono and jyslexic, forks of OpenDyslexic Mono and OpenDyslexic: fonts/jyslexic/*.otf -> src/lib/fonts/*.woff2 + *.otf
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import opentype, { type Command, type Font } from 'opentype.js'
 import wawoff2 from 'wawoff2'
@@ -273,8 +273,11 @@ const write = async (font: Font, family: string, from: string, file: string) => 
 		if (!table) continue
 		for (const [key, value] of Object.entries(names)) table[key] = { en: value }
 	}
-	writeFileSync(`${DIR}/${file}.woff2`, await compress(new Uint8Array(font.toArrayBuffer())))
-	console.info(`${DIR}/${file}.woff2: ${font.numGlyphs} glyphs`)
+	const otf = new Uint8Array(font.toArrayBuffer())
+	writeFileSync(`${DIR}/${file}.woff2`, await compress(otf))
+	// woff2 is web only: the otf installs in desktop apps
+	writeFileSync(`${DIR}/${file}.otf`, otf)
+	console.info(`${DIR}/${file}.woff2 + .otf: ${font.numGlyphs} glyphs`)
 }
 
 mkdirSync(DIR, { recursive: true })

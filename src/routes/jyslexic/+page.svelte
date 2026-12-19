@@ -2,8 +2,10 @@
 	import type { Component } from 'svelte'
 
 	import chars from '#lib/fonts/jyslexic-mono.chars.json'
-	import monoUrl from '#lib/fonts/jyslexic-mono.woff2?url'
-	import propUrl from '#lib/fonts/jyslexic.woff2?url'
+	import monoOtf from '#lib/fonts/jyslexic-mono.otf?url'
+	import monoWoff2 from '#lib/fonts/jyslexic-mono.woff2?url'
+	import propOtf from '#lib/fonts/jyslexic.otf?url'
+	import propWoff2 from '#lib/fonts/jyslexic.woff2?url'
 	import RfcHeader from '#lib/RfcHeader.svelte'
 	import { route } from '#lib/ROUTES.ts'
 	import { FONTS, setFont } from '#lib/theme.ts'
@@ -44,8 +46,8 @@
 	const Use = MD['./use.md']
 	const SOURCE = 'https://github.com/jycouet/jyc.dev/blob/main'
 	const DOWNLOADS = [
-		{ name: 'jyslexic Mono', file: 'jyslexic-mono.woff2', url: monoUrl },
-		{ name: 'jyslexic', file: 'jyslexic.woff2', url: propUrl },
+		{ name: 'jyslexic Mono', file: 'jyslexic-mono', woff2: monoWoff2, otf: monoOtf },
+		{ name: 'jyslexic', file: 'jyslexic', woff2: propWoff2, otf: propOtf },
 	]
 
 	const hex = (u: number) => `U+${u.toString(16).toUpperCase().padStart(4, '0')}`
@@ -129,12 +131,15 @@
 
 	<h2>Use it</h2>
 	<p>
-		Take the fonts as they are, host them next to your CSS, and keep the license below with them.
+		Take the fonts as they are and keep the license below with them. woff2 is for a website, host it
+		next to your CSS. otf installs on your computer, for your editor or your documents.
 	</p>
 	<ul>
 		{#each DOWNLOADS as font (font.file)}
 			<li>
-				<a href={font.url} download={font.file}>{font.file}</a> <span class="quiet">· {font.name}</span>
+				{font.name}:
+				<a href={font.woff2} download="{font.file}.woff2">[woff2]</a>
+				<a href={font.otf} download="{font.file}.otf">[otf]</a>
 			</li>
 		{/each}
 	</ul>
