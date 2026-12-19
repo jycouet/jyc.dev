@@ -37,7 +37,35 @@
 		'Ill Bill burned modern corn in the barn every morning.',
 		'Le bébé de Paul boude, puis quémande du pain doré.',
 	]
-	const CODE = 'const sales = await repo(User).find({ where: { isSale: true } })'
+	// the tokens the post highlighter would emit, so the line reads like a ts block
+	const CODE: [string, string][] = [
+		['keyword', 'const'],
+		['', ' '],
+		['constant', 'sales'],
+		['punctuation', ':'],
+		['', ' '],
+		['class-name', 'User'],
+		['punctuation', '[]'],
+		['', ' '],
+		['operator', '='],
+		['', ' '],
+		['keyword', 'await'],
+		['', ' '],
+		['function', 'repo'],
+		['punctuation', '('],
+		['class-name', 'User'],
+		['punctuation', ').'],
+		['function', 'find'],
+		['punctuation', '({'],
+		['', ' where'],
+		['operator', ':'],
+		['punctuation', ' {'],
+		['', ' isSale'],
+		['operator', ':'],
+		['', ' '],
+		['boolean', 'true'],
+		['punctuation', ' } })'],
+	]
 
 	const hex = (u: number) => `U+${u.toString(16).toUpperCase().padStart(4, '0')}`
 
@@ -132,7 +160,10 @@
 				</figure>
 			{/each}
 		</div>
-		<pre class="jy-mono"><code>{CODE}</code></pre>
+		<pre class="jy-mono" data-language="ts"><code
+				>{#each CODE as [kind, text], i (i)}{#if kind}<span class="tok {kind}">{text}</span
+						>{:else}{text}{/if}{/each}</code
+			></pre>
 
 		<h2>Every glyph</h2>
 		<p>All {chars.length} characters of jyslexic Mono. Hover one for its code point.</p>
