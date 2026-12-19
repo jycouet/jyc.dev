@@ -1,5 +1,5 @@
 ---
-title: My brothers and the Atmosphere
+title: I care about the Atmosphere, so I should NEVER speak about atproto
 date: 2026-12-18
 description: As a dev, I'm sooo lucky to have 3 brothers. The other way around? You'll have to ask them ;)
 tags: [atproto, kimbia, ux]
