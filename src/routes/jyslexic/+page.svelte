@@ -31,11 +31,10 @@
 		'f t',
 		'h n',
 	]
-	// the alphabet already shows every letter: these pack the look-alikes into real words
+	// the alphabet already shows every letter: real sentences here. The \u00a0 keeps ? on its line
 	const SENTENCES = [
-		'Bob dipped bread in the pond, and Doug picked plums.',
-		'Ill Bill burned modern corn in the barn every morning.',
-		'Le bébé de Paul boude, puis quémande du pain doré.',
+		"L'essentiel est invisible pour les yeux.",
+		'Pourquoi tu bois\u00a0? Pour oublier que je bois.',
 	]
 	// through mdsvex, so it is highlighted like a post's code block
 	const Sample = import.meta.glob<Component>('./sample.md', { import: 'default', eager: true })[
