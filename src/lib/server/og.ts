@@ -157,17 +157,17 @@ export const postOg = (post: OgPost) => {
 	)
 }
 
-const LOOK_ALIKES = ['b d p q', 'rn m', 'i l 1 I |', '6 9']
+const LOOK_ALIKES = ['b d p q', 'rn m', 'i l 1 I |', '3 6 7 9']
 
 /** The jyslexic page cover, set in the fonts themselves. */
 export const jyslexicOg = async (date: string) => {
 	const mono = await ours('jyslexic-mono.woff2')
 	const prop = await ours('jyslexic.woff2')
-	const size = 46
+	const size = 44
 	let x = PAD
 	const pairs = LOOK_ALIKES.map((s, i) => {
 		const svg = text(mono, s, size, x, 410, NUIT.l[i + 1])
-		x += mono.getAdvanceWidth(s, size) + 64
+		x += mono.getAdvanceWidth(s, size) + 56
 		return svg
 	})
 	return memo(
