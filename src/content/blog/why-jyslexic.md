@@ -7,19 +7,26 @@ tags: [dyslexia, fonts, meta]
 
 <script>
 	import MovingLetters from '#lib/MovingLetters.svelte'
+	import Zoom from '#lib/Zoom.svelte'
 </script>
 
-I am dyslexic `(dys)`. Reading was always hard for me, and it still is!
+I am dyslexic (`dys`). Reading was always hard for me, and it still is!
 
 Yes, letters of this post are moving. That's how text looks to me, all the time. Where you see fixed words, I see letters swapping places non stop. So reading this page is no particular challenge for me, I'm actually very used to it! It is also a good way for you to see what I see. _Thanks to Victor Widell and his [Dsxyliea](https://geon.github.io/programming/2016/03/03/dsxyliea) post that helps illustrate it._
 
 <MovingLetters />
 
-## 9 or 6
+## Zoom out
 
-So many times I had the right reasoning in a math exercise, and still a wrong answer, because a 9 became a 6, or the other way around.
+I was never diagnosed, but school was, let's say, challenging!
 
-In the end, I think I developed a way to see the "global picture", in general. Going letter by letter is still hard for me.
+In first grade, everyone had to read a sentence out loud in class. Those were some of the worst moments of my life. I counted the people before me to find MY sentence, and practiced it again and again until my turn. It was HORRIBLE!
+
+Even today, under stress, sometimes I just can't read anymore, it moves too much. I need to focus, and the more I focus, the more it moves, because I look at one spot. <Zoom text="I zoom in so much that EVERYTHING MOVES!" />
+
+But all this taught me to zoom out, to look at the big picture instead of staying ultra zoomed in. And yes, the brain is fascinating! It adapts... to fit into society!
+
+Same in math. So many times I had the whole reasoning right, and paff, a 9 turned into a 6, and the result was wrong! So I had to grow other skills. Check the result another way, with orders of magnitude. Work with diagrams and drawings... those don't move! :)
 
 ## Fonts help
 
