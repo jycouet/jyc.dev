@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { inClient, profileUrl } from '#lib/client.svelte.ts'
+	import { inClient, linksInClient, profileUrl } from '#lib/client.svelte.ts'
 	import Reactions from '#lib/Reactions.svelte'
 	import RfcHeader from '#lib/RfcHeader.svelte'
 	import { route } from '#lib/ROUTES.ts'
@@ -20,7 +20,11 @@
 	<title>{post.title} · jyc.dev</title>
 	<meta name="description" content={post.description} />
 	<link rel="canonical" href="{SITE_URL}/blog/{post.slug}" />
-	<link rel="site.standard.document" href={post.uri} />
+	{#if post.draft}
+		<meta name="robots" content="noindex" />
+	{:else}
+		<link rel="site.standard.document" href={post.uri} />
+	{/if}
 	<meta property="og:type" content="article" />
 	<meta property="og:title" content={post.title} />
 	<meta property="og:description" content={post.description} />
@@ -28,6 +32,7 @@
 </svelte:head>
 
 <RfcHeader
+	series={post.draft ? 'Internet-Draft' : undefined}
 	number={rfc(post.number)}
 	category={post.tags[0] ?? 'Personal'}
 	date={monthYear(post.date)}
@@ -45,11 +50,16 @@
 
 <section class="front">
 	<h2>Status of This Memo</h2>
-	<p class="quiet">
-		This document is a <a href="https://pdsls.dev/{post.uri}">standard.site record</a> on the
-		atmosphere{#if post.bsky}, announced <a href={inClient(post.bsky)}>there</a>{/if}. Distribution of
-		this memo is unlimited.
-	</p>
+	{#if post.draft}
+		<p class="quiet">
+			This document is an Internet-Draft, shared by link for review. It is not listed anywhere yet,
+			please do not distribute it.
+		</p>
+	{:else}<p class="quiet">
+			This document is a <a href="https://pdsls.dev/{post.uri}">standard.site record</a> on the
+			atmosphere{#if post.bsky}, announced <a href={inClient(post.bsky)}>there</a>{/if}. Distribution
+			of this memo is unlimited.
+		</p>{/if}
 </section>
 
 {#if post.toc.length > 1}
@@ -63,22 +73,22 @@
 	</nav>
 {/if}
 
-<article class="memo">
-	<data.Content />
+<!-- keyed: the links of each post's markdown get rewritten once it is in the DOM -->
+{#key post.slug}<article class="memo" {@attach linksInClient}>
+		<data.Content />
 
-	{#key post.slug}
 		{#if post.bsky && bskyUri}
 			<Reactions uri={bskyUri} url={post.bsky} />
 		{/if}
-	{/key}
 
-	<h2>Author's Address</h2>
-	<pre class="address">Atmosphere: <a href={profileUrl('jyc.dev')}>@jyc.dev</a>
+		<h2>Author's Address</h2>
+		<pre class="address">Atmosphere: <a href={profileUrl('jyc.dev')}>@jyc.dev</a>
 Source:     <a href={source}>{post.slug}.md</a>
 Words:      {post.words}{#if post.tags.length}{NL}Tags:       {#each post.tags as tag, i (tag)}{i
-					? ', '
-					: ''}<a href={route('/blog/tag/[tag]', { tag })}>{tag}</a>{/each}{/if}</pre>
-</article>
+						? ', '
+						: ''}{#if post.draft}{tag}{:else}<a href={route('/blog/tag/[tag]', { tag })}>{tag}</a
+						>{/if}{/each}{/if}</pre>
+	</article>{/key}
 
 <nav class="pager" aria-label="Other memos">
 	{#if data.older}
@@ -123,10 +133,11 @@ Words:      {post.words}{#if post.tags.length}{NL}Tags:       {#each post.tags a
 		padding-bottom: 1.5rem;
 		margin-bottom: 1rem;
 	}
-	/* short lines, nothing to scroll: visible keeps link underlines from being clipped */
+	/* Wrap long source links on phones and leave room for their underlines. */
 	.address {
 		border: 0;
 		padding: 0;
+		white-space: pre-wrap;
 		overflow: visible;
 	}
 	.pager {

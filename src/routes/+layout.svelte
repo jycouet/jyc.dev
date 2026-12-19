@@ -85,15 +85,18 @@
 </main>
 
 <footer>
-	<pre class="pagefoot"><span>jyc.dev</span><span>Personal</span><span>[Page 1]</span></pre>
-	<p>
-		<a href={profileUrl('jyc.dev')}>atmosphere</a><Clients compact /> · code:
-		<a href="https://github.com/jycouet">github</a>
-		/ <a href="https://tangled.org/jyc.dev">tangled</a> ·
-		<a href="https://blento.app/jyc.dev">blento</a> ·
-		<a href={route('GET /rss.xml')}>rss</a> ·
-		<a href={route('/jyslexic')}>jyslexic</a> · press <kbd>?</kbd>
-	</p>
+	<pre class="pagefoot"><a href={route('/')}>jyc.dev</a><span>Personal</span><span
+			>press <kbd>?</kbd></span
+		></pre>
+	<div class="links">
+		<span><a href={profileUrl('jyc.dev')}>atmosphere</a><Clients compact /></span>
+		<span>
+			<a href="https://github.com/jycouet">github</a>
+			/ <a href="https://tangled.org/jyc.dev">tangled</a> ·
+			<a href="https://blento.app/jyc.dev">blento</a> ·
+			<a href={route('/jyslexic')}>jyslexic</a>
+		</span>
+	</div>
 </footer>
 
 <Keys />
@@ -135,6 +138,13 @@
 		border-top: 1px dashed var(--rule);
 		padding-top: 1rem;
 		margin-bottom: 0.5rem;
+	}
+	.links {
+		display: flex;
+		justify-content: space-between;
+		flex-wrap: wrap;
+		gap: 0.5rem 2ch;
+		margin: 1rem 0;
 	}
 	footer a,
 	footer a:visited {

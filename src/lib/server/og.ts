@@ -96,6 +96,7 @@ type OgPost = {
 	number: number
 	minutes: number
 	tags: string[]
+	draft?: boolean
 }
 
 const PAD = 80
@@ -107,7 +108,14 @@ export const postOg = (post: OgPost) => {
 	const header = [
 		text(regular, 'Independent Submission', head, PAD, 80, NUIT.quiet),
 		text(regular, 'jyc.dev', head, W - PAD, 80, NUIT.quiet, 'right'),
-		text(regular, `Request for Comments: ${rfc(post.number)}`, head, PAD, 116, NUIT.quiet),
+		text(
+			regular,
+			`${post.draft ? 'Internet-Draft' : 'Request for Comments'}: ${rfc(post.number)}`,
+			head,
+			PAD,
+			116,
+			NUIT.quiet,
+		),
 		text(regular, monthYear(post.date), head, W - PAD, 116, NUIT.quiet, 'right'),
 	]
 
