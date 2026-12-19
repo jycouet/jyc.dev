@@ -211,9 +211,11 @@ pre {
 	margin: 0;
 	white-space: pre;
 }
+/* --code alone is too close to --ground: the frame makes inline code stand out */
 :not(pre) > code {
 	background: var(--code);
-	padding: 0 0.25em;
+	border: 1px dashed var(--quiet);
+	padding: 0 0.4ch;
 }
 
 kbd {
