@@ -246,6 +246,8 @@ const proportional = (font: Font) => {
 		}
 		glyph.advanceWidth += AIR[base] ?? 0
 	}
+	// the source's no-break space is twice its space: French « ! » and « ? » gaped
+	font.charToGlyph('\u00a0').advanceWidth = font.charToGlyph(' ').advanceWidth
 }
 
 const write = async (font: Font, family: string, from: string, file: string) => {

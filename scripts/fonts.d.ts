@@ -25,6 +25,7 @@ declare module 'opentype.js' {
 		glyphs: { get(index: number): Glyph }
 		toArrayBuffer(): ArrayBuffer
 		hasChar(c: string): boolean
+		charToGlyph(c: string): Glyph
 		getAdvanceWidth(text: string, size: number): number
 		getPath(
 			text: string,
