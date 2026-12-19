@@ -86,6 +86,26 @@ const SERIFS: Record<string, [number, number, number, number][]> = {
 const SHIFT: Record<string, number> = { j: -100, ȷ: -100 }
 /** Corner radius of a serif, soft like the rest of the font. */
 const SERIF_R = 22
+/** The proportional serifs, x from the ink center: narrower than the mono's, there is no cell to fill. */
+const PROP_SERIFS: Record<string, [number, number, number, number][]> = {
+	I: [
+		[-120, 120, 646, 729],
+		[-120, 120, 0, 105],
+	],
+	i: [
+		[-130, 0, 477, 547],
+		[-120, 120, 0, 105],
+	],
+	ı: [
+		[-130, 0, 477, 547],
+		[-120, 120, 0, 105],
+	],
+}
+/** Extra right side, font units: r's arm nearly met the next stem, rn read as m. */
+const AIR: Record<string, number> = { r: 70 }
+
+const baseOf = (unicode?: number) =>
+	unicode ? String.fromCodePoint(unicode).normalize('NFD')[0] : ''
 
 // signed area of the on-curve polygon: positive when the outline runs counter-clockwise
 const area = (commands: Command[]) => {
@@ -184,7 +204,7 @@ const mono = (font: Font) => {
 		const { x1, x2 } = glyph.path.getBoundingBox()
 		const ink = x2 - x1
 		const scale = Math.min(1, (MAX_INK * cells) / ink)
-		const base = glyph.unicode ? String.fromCodePoint(glyph.unicode).normalize('NFD')[0] : ''
+		const base = baseOf(glyph.unicode)
 		const left = (CELL * cells - ink * scale) / 2 + (SHIFT[base] ?? 0)
 		if (commands.length) moveX(commands, (x) => left + (x - x1) * scale)
 		glyph.advanceWidth = CELL * cells
@@ -207,11 +227,24 @@ const proportional = (font: Font) => {
 			moveX(commands, (x) => x + TRIM)
 			continue
 		}
-		if (commands.length) {
-			feet(commands, glyph.getBoundingBox())
-			moveX(commands, (x) => x - TRIM)
+		const base = baseOf(glyph.unicode)
+		const bars = PROP_SERIFS[base]
+		if (commands.length) feet(commands, glyph.getBoundingBox())
+		if (bars) {
+			const { x1, x2 } = glyph.path.getBoundingBox()
+			const ccw = area(commands) > 0
+			for (const [bx1, bx2, y1, y2] of bars)
+				commands.push(...bar([bx1 + (x1 + x2) / 2, bx2 + (x1 + x2) / 2, y1, y2], ccw))
+			// the serifs widen the ink: sides back to the trimmed width
+			const box = glyph.path.getBoundingBox()
+			const side = (glyph.advanceWidth - (x2 - x1)) / 2 - TRIM
+			moveX(commands, (x) => x - box.x1 + side)
+			glyph.advanceWidth = box.x2 - box.x1 + 2 * side
+		} else {
+			if (commands.length) moveX(commands, (x) => x - TRIM)
+			glyph.advanceWidth = Math.max(0, glyph.advanceWidth - 2 * TRIM)
 		}
-		glyph.advanceWidth = Math.max(0, glyph.advanceWidth - 2 * TRIM)
+		glyph.advanceWidth += AIR[base] ?? 0
 	}
 }
 

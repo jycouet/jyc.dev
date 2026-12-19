@@ -152,7 +152,10 @@
 
 		<h2>Changes</h2>
 		<ul>
-			<li>v0.6: jyslexic, the proportional sibling from OpenDyslexic: same feet, tighter sides.</li>
+			<li>
+				v0.6: jyslexic, the proportional sibling from OpenDyslexic: same feet, tighter sides, serifs on
+				I and i, more room after r so rn does not read as m.
+			</li>
 			<li>v0.5: serifs on I, J, i, j, and j centered in its cell.</li>
 			<li>v0.4: tighter cell, 0.704em instead of 0.732em.</li>
 			<li>v0.3: tall feet (0, O, D, E) as light as the rest.</li>
