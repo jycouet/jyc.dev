@@ -1,7 +1,7 @@
 ---
 title: I care about the Atmosphere, so I should NEVER speak about atproto
 date: 2026-12-18
-description: As a dev, I'm sooo lucky to have 3 brothers. The other way around? You'll have to ask them ;)
+description: Give me 2 sentences to pitch my running app. I might need a 3rd one to mention running ;)
 tags: [atproto, kimbia, ux]
 draft: true
 ---
@@ -10,7 +10,39 @@ draft: true
 	import Didascalie from '#lib/Didascalie.svelte'
 </script>
 
-I use my 3 brothers as guinea pigs, aka `test users` 😅
+I didn't even make it to the end of the title 🤦‍♂️
+
+I just read [On Atmosphere Experiences](https://lou.gg/blog/on-atmosphere-experiences) by Lou ([@lou.gg](https://bsky.app/profile/lou.gg)) and immediately thought of [Kimbia](https://kimbia.app), my training journal for runners.
+
+When I started Kimbia, I wanted to tell EVERY runner they should care about their data. And btw, Bluesky is an amazing place, you can tweet there!
+
+Et voilà! Data, Bluesky, Twitter... How is Kimbia going to help you prepare your next race? Ah yes, I forgot to speak about that!
+
+I was all wrong.
+
+Users don't care a lot about their data. Hummm, they care... but they don't really care... "Jean-Yves, you are too technical."
+
+## How long was my longest run?
+
+Let's say you're preparing for a half marathon. You ran one 2 years ago and you'd like to check how you trained for it. How many times a week did you go running? And how many days before the race did you do your last long run?
+
+Now imagine you switched apps in between and your journal starts on the day you switched. Ah merde! What do you do? You install the previous one again? You keep both? And the day you change again you keep all 3?
+
+I find it a bit funny that to know how much I ran 2 years ago, I first have to remember which app I was using 2 years ago.
+
+And yes, you can give me a big zip file with all my activities. Merci beaucoup, I own the zip! So... how long was my longest run?
+
+So now, on my side, it's **feature, feature, feature!** The underlying tech is 0 important when I present Kimbia.
+
+In a traditional app nobody tells you they are using PostgreSQL. Here, give a dev 2 sentences to present an app and hop, we are already speaking about atproto. It's like going to see your family and telling them "SQLite is amazing!"
+
+Yes it is! Don't tell your family, they don't care!
+
+<Didascalie cue="jyc, à voix basse">(Rhooo, but SQLite is REALLY amazing!)</Didascalie>
+
+## It works on my brother
+
+Lou tested on mom! On my side, I use my 3 brothers as guinea pigs, aka `test users` 😅
 
 I even called them ["a panel of people"](https://bsky.app/profile/jyc.dev/post/3n4os45rlas22) on Bluesky the other day. Voilà le panel!
 
@@ -19,10 +51,6 @@ I even called them ["a panel of people"](https://bsky.app/profile/jyc.dev/post/3
 [4 bros, 1 fam 🖤](https://bsky.app/profile/jyc.dev/post/3mgascjdjr22w)
 
 We are 4 bros, all VERY different. For me, it's THE perfect test panel!
-
-I just read [On Atmosphere Experiences](https://lou.gg/blog/on-atmosphere-experiences) by Lou ([@lou.gg](https://bsky.app/profile/lou.gg)). Lou tested on mom! Here is what happened on my side.
-
-## It works on my brother
 
 Jean-Yves ([@jyc.dev](https://bsky.app/profile/jyc.dev)), dev. Go check [what made Bluesky click for me](/blog/bsky-it-just-clicked). First item? I could have my domain as a handle! So of course I'm putting everybody's full handle here \^\^
 
@@ -50,7 +78,7 @@ Let's say he writes the new menu in a message to this person. By the time he cli
 
 Hoooo, now that I'm writing this... Maybe I should ask Geoffrey to show Blento to Alexis and see if it could do the job? In any case I know who should shut up during the demo ;)
 
-Mathieu ([@gueco13.kimbia.social](https://bsky.app/profile/gueco13.kimbia.social)) is the youngest. He barely knows what a website is, he is full on phone. What a generation! I enrolled him on [Kimbia](https://kimbia.app), my training journal for runners (of course).
+Mathieu ([@gueco13.kimbia.social](https://bsky.app/profile/gueco13.kimbia.social)) is the youngest. He barely knows what a website is, he is full on phone. What a generation! I enrolled him on Kimbia (of course).
 
 Each time I tell him he can post a run in public, he reminds me he doesn't want a Bluesky account and asks me to keep it simple.
 
@@ -81,32 +109,6 @@ I speak sooo much about owning your data (I annoy so many people with this!) tha
 I'm trying to convince 1 guy. My mum goes directly for the whole town 🤣
 
 Let's see when this happens!
-
-## I forgot to speak about running
-
-Actually, when I started Kimbia I wanted to tell EVERY runner that they should care about their data. And btw, Bluesky is an amazing place, you can tweet your runs there!
-
-Et voilà! In 2 sentences I managed to speak about data, Bluesky, Twitter... How is Kimbia going to help you prepare your next race? Ah yes, I forgot to speak about that!
-
-I was all wrong.
-
-Users don't care a lot about their data. Hummm, they care... but they don't really care... "Jean-Yves, you are too technical."
-
-Let's say you want to run a half marathon. You already ran one 2 years ago and you would like to check how you trained for it. How many times a week did you go running? How long was your longest run? And how many days before the race did you do your last long run?
-
-Now imagine you switched apps in between and your journal starts on the day you switched. Ah merde! What do you do? You install the previous one again? You keep both? And the day you change again you keep all 3?
-
-I find it a bit funny that to know how much I ran 2 years ago, I first have to remember which app I was using 2 years ago.
-
-And yes, you can give me a big zip file with all my activities. Merci beaucoup, I own the zip! So... how long was my longest run?
-
-So now, on my side, it's **feature, feature, feature!** The underlying tech is 0 important when I present Kimbia.
-
-In a traditional app nobody tells you they are using PostgreSQL. Here, give a dev 2 sentences to present an app and hop, we are already speaking about atproto. It's like going to see your family and telling them "SQLite is amazing!"
-
-Yes it is! Don't tell your family, they don't care!
-
-<Didascalie cue="jyc, à voix basse">(Rhooo, but SQLite is REALLY amazing!)</Didascalie>
 
 ## Stop being a dev
 
