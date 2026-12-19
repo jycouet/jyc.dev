@@ -11,9 +11,8 @@
 </script>
 
 <!-- moves the letters of its parent, not a wrapper: a wrapper would break `.memo > p` -->
-<!-- same length both ways: toggling never reflows the text -->
 <p {@attach (p) => (shaking ? shake(p.parentElement!) : undefined)}>
 	<button class="link" aria-pressed={shaking} onclick={() => (shaking = !shaking)}
-		>{shaking ? '[stop the letters, plz!]' : '[move the letters again]'}</button
+		>{shaking ? "[I'm not dys, can you turn it off?]" : '[done! I wish I could!!!]'}</button
 	>
 </p>

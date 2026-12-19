@@ -9,9 +9,9 @@ tags: [dyslexia, fonts, meta]
 	import MovingLetters from '#lib/MovingLetters.svelte'
 </script>
 
-I am dyslexic. Reading was always hard for me, and it still is.
+I am dyslexic. Reading was always hard for me, and it still is!
 
-Yes, the letters of this post move. That is how text looks to me, all the time. Where you see fixed words, I see letters swapping places. So reading this page is no particular challenge for me, I am very used to it! It is also a good way for you to see what I see. Thanks to Victor Widell and his [Dsxyliea](https://geon.github.io/programming/2016/03/03/dsxyliea) for the idea.
+Yes, letters of this post are moving. That's how text looks to me, all the time. Where you see fixed words, I see letters swapping places non stop. So reading this page is no particular challenge for me, I'm actually very used to it! It is also a good way for you to see what I see. _Thanks to Victor Widell and his [Dsxyliea](https://geon.github.io/programming/2016/03/03/dsxyliea) post that helps illustrate it._
 
 <MovingLetters />
 
