@@ -1,7 +1,7 @@
 ---
 title: Why jyslexic
 date: 2026-12-19
-description: I am dyslexic, and the letters always move for me. So I made my own font.
+description: I am dyslexic. With personal software everywhere, why not a personal font?
 tags: [dyslexia, fonts, meta]
 ---
 
