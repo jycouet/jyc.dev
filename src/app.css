@@ -15,6 +15,38 @@
 	font-display: swap;
 }
 
+/* reading faces for the non-mono picks: same x-height as the mono, they still read smaller,
+   being narrower. size-adjust grows the prose only, code and specimens keep their size */
+@font-face {
+	font-family: 'dys text';
+	src: url('./lib/fonts/jyslexic.woff2') format('woff2');
+	font-display: swap;
+	size-adjust: 108%;
+}
+/* Calibri is licensed, not shipped: Windows has it. Its short x-height needs more */
+@font-face {
+	font-family: 'sans text';
+	src: local('Calibri'), local('Carlito');
+	size-adjust: 118%;
+}
+@font-face {
+	font-family: 'sans text';
+	src: local('Calibri Bold'), local('Carlito Bold');
+	font-weight: 700;
+	size-adjust: 118%;
+}
+@font-face {
+	font-family: 'sans fallback';
+	src: local('Segoe UI'), local('Helvetica Neue'), local('Arial');
+	size-adjust: 108%;
+}
+@font-face {
+	font-family: 'sans fallback';
+	src: local('Segoe UI Bold'), local('Helvetica Neue Bold'), local('Arial Bold');
+	font-weight: 700;
+	size-adjust: 108%;
+}
+
 /* jour: paper and ink */
 :root {
 	--ground: #fbfbf9;
@@ -348,8 +380,8 @@ button.link {
 
 /* the other reading fonts, picked in the header. Code stays mono in every pick */
 :root[data-font='dys'] {
-	--text: 'jyslexic', ui-sans-serif, sans-serif;
-	--hand: 'jyslexic', ui-sans-serif, sans-serif;
+	--text: 'dys text', ui-sans-serif, sans-serif;
+	--hand: 'dys text', ui-sans-serif, sans-serif;
 }
 /* Neon for text, Radon for the hand notes */
 :root:is([data-font='mono'], [data-font='sans']) {
@@ -357,9 +389,8 @@ button.link {
 	--mono: 'Monaspace Neon', ui-monospace, 'SF Mono', Menlo, monospace;
 	--hand: 'Monaspace Radon', 'Monaspace Neon', ui-monospace, monospace;
 }
-/* Calibri is licensed, not shipped: Windows has it, the others fall back */
 :root[data-font='sans'] {
-	--text: Calibri, Carlito, system-ui, sans-serif;
+	--text: 'sans text', 'sans fallback', system-ui, sans-serif;
 }
 
 /* konami */
