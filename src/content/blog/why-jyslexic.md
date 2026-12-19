@@ -3,6 +3,7 @@ title: Why jyslexic?
 date: 2026-12-19
 description: I am dyslexic. With personal software everywhere, why not a personal font?
 tags: [dyslexia, fonts, meta]
+bsky: https://bsky.app/profile/jyc.dev/post/3n52c66jgtc24
 ---
 
 <script>
@@ -11,7 +12,7 @@ tags: [dyslexia, fonts, meta]
 	import Zoom from '#lib/Zoom.svelte'
 </script>
 
-I am dyslexic (_`dys`_). Reading was always hard for me, and it still is!
+I am dyslexic _`(dys)`_. Reading was always hard for me, and it still is!
 
 Yes, letters of this post are moving. That's how text looks to me, all the time.
 Where you see fixed words, I see letters swapping places non stop.
