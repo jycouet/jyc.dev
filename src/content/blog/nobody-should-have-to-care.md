@@ -1,7 +1,7 @@
 ---
-title: Nobody should have to care about the Atmosphere
+title: 4 bros walk into the Atmosphere
 date: 2026-12-18
-description: My brother managed to get his husband on Blento. I managed to get both of them to tell me they didn't want a Bluesky account.
+description: One of us is a comedian. Unfortunately for you, it's the dev telling the joke.
 tags: [atproto, kimbia, ux]
 draft: true
 ---
@@ -10,17 +10,19 @@ draft: true
 	import Didascalie from '#lib/Didascalie.svelte'
 </script>
 
-> "No, I don't want a Bluesky account, don't make it complicated, jyc!"
+In November 2024, you could stop being a sloth on Bluesky just by posting "I'm a sloth 🦥".
 
-This is what my youngest brother answers each time I tell him he can post his run in public.
+I know, [I wrote the code](https://github.com/jycouet/jyc.dev/blob/6ec3e8b354e96f9e45aa3b36d3739e82465812b1/src/routes/at/%5Bhandle%5D/determineCategory.ts#L105-L108) 😅
 
-Please note the **"each time"**.
+I discovered atproto while building [skyzoo.blue](https://skyzoo.blue). You enter your Bluesky handle and you get an animal based on your activity. Back then I counted your posts and replies over the last 4 weeks. Anything below 10 and you were a Sleepy Sloth.
 
-If you are thinking "Poor guy, how many times will he have to repeat the same thing?!"... thx a lot for your support. I'll forward it to my brother 😅
+So if you had 9 and you shared your result... hop, 10!
 
-I just read [On Atmosphere Experiences](https://lou.gg/blog/on-atmosphere-experiences) by Lou ([@lou.gg](https://bsky.app/profile/lou.gg)). Go read it! It made me want to share what happens on my side when I speak about all this with my family.
+Good thing [I asked for a screenshot](https://bsky.app/profile/jyc.dev/post/3ldyhjjkgt22h) ;)
 
-## You should care about your data!
+Now, if I can [get a sloth to post](https://bsky.app/profile/jyc.dev/post/3la6lp5hadv2q), how hard can it be to get a runner to share a run?
+
+## What happened between the sloth and the half marathon?
 
 When I started [Kimbia](https://kimbia.app), a training journal for runners, I wanted to tell every runner that they should care about their data. And btw, Bluesky is an amazing place, you can tweet your runs there!
 
@@ -29,12 +31,6 @@ Et voilà! In 2 sentences I managed to speak about data, Bluesky, Twitter... How
 I was all wrong.
 
 Users don't care a lot about their data. Hummm, they care... but they don't really care... "Jean-Yves, you are too technical."
-
-I discovered atproto while building [skyzoo.blue](https://skyzoo.blue). You enter your Bluesky handle and you get an animal based on your activity. [My pitch in 2024?](https://bsky.app/profile/jyc.dev/post/3ldyhjjkgt22h)
-
-> Are you 🐝🦚🕷️🦥🐱🦉 or 🦋 ?
-
-So I already knew how to get people interested in their own data! What happened between the sloth and the half marathon?! 😅
 
 Let's say you want to run a half marathon. You already ran one 2 years ago and you would like to check how you trained for it. How many times a week did you go running? How long was your longest run? And how many days before the race did you do your last long run?
 
@@ -53,6 +49,8 @@ Yes it is! Don't tell your family, they don't care!
 <Didascalie cue="jyc, à voix basse">(Rhooo, but SQLite is REALLY amazing!)</Didascalie>
 
 ## It works on my brother
+
+I just read [On Atmosphere Experiences](https://lou.gg/blog/on-atmosphere-experiences) by Lou ([@lou.gg](https://bsky.app/profile/lou.gg)). Go read it!
 
 Lou tested on mom! On my side I have THE perfect test panel.
 
@@ -88,13 +86,13 @@ Hoooo, now that I'm writing this... Maybe I should ask Geoffrey to show Blento t
 
 Mathieu ([@gueco13.kimbia.social](https://bsky.app/profile/gueco13.kimbia.social)) is the youngest. He barely knows what a website is, he is full on phone. What a generation! I enrolled him on Kimbia (of course).
 
-You already know what he answers when I tell him he can post a run in public. Now go back one paragraph and look at the end of his handle.
+**Each time** I tell him he can post a run in public, he reminds me he doesn't want a Bluesky account and asks me to keep it simple.
 
-`kimbia.social`
+Have another look at his handle. See the `kimbia.social`?
 
 He already has an Atmosphere account! He doesn't know it. And it's perfectly fine.
 
-Btw, I want Mathieu to decide what he does with HIS data. He tells me. And me, I ask again 🤦‍♂️
+See what's wrong with my question about the sloth? I want Mathieu to decide what he does with HIS data. He tells me. And me, I ask again 🤦‍♂️
 
 ## 4 bros, 4 setups
 
