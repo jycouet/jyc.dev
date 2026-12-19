@@ -2,10 +2,6 @@
 	import type { Component } from 'svelte'
 
 	import chars from '#lib/fonts/jyslexic-mono.chars.json'
-	import monoOtf from '#lib/fonts/jyslexic-mono.otf?url'
-	import monoWoff2 from '#lib/fonts/jyslexic-mono.woff2?url'
-	import propOtf from '#lib/fonts/jyslexic.otf?url'
-	import propWoff2 from '#lib/fonts/jyslexic.woff2?url'
 	import RfcHeader from '#lib/RfcHeader.svelte'
 	import { route } from '#lib/ROUTES.ts'
 	import { FONTS, setFont } from '#lib/theme.ts'
@@ -41,14 +37,18 @@
 		'Trois tortues trottaient sur trois toits très étroits. 13 et 3, seize\u00a0!',
 	]
 	// through mdsvex, so they are highlighted like a post's code block
-	const MD = import.meta.glob<Component>('./*.md', { import: 'default', eager: true })
+	const MD = import.meta.glob<Component>('./*.md', {
+		import: 'default',
+		eager: true,
+	})
 	const Sample = MD['./sample.md']
 	const Use = MD['./use.md']
 	const SOURCE = 'https://github.com/jycouet/jyc.dev/blob/main'
 	const DOWNLOADS = [
-		{ name: 'jyslexic Mono', file: 'jyslexic-mono', woff2: monoWoff2, otf: monoOtf },
-		{ name: 'jyslexic', file: 'jyslexic', woff2: propWoff2, otf: propOtf },
+		{ name: 'jyslexic Mono', file: 'jyslexic-mono' },
+		{ name: 'jyslexic', file: 'jyslexic' },
 	]
+	const font = (file: string) => route('GET /fonts/[file]', { file })
 
 	const hex = (u: number) => `U+${u.toString(16).toUpperCase().padStart(4, '0')}`
 </script>
@@ -64,7 +64,9 @@
 <RfcHeader series="STD" number="0002" category="Typography" date="December 2026" />
 
 <h1 class="jy-mono">jyslexic</h1>
-<p class="sub">reading fonts for jyc.dev, forked from OpenDyslexic · {VERSION}</p>
+<p class="sub">
+	reading fonts for jyc.dev, forked from OpenDyslexic · {VERSION}
+</p>
 
 <div class="memo">
 	<h2>Introduction</h2>
@@ -74,7 +76,9 @@
 		<a href={route('/blog/[slug]', { slug: 'why-jyslexic' })}>Why jyslexic</a>. The whole site reads
 		in jyslexic Mono by default. Pick another:
 		{#each FONTS as font, i (font)}
-			{i ? ' ' : ''}<button class="link" onclick={() => setFont(font)}>[{font}]</button>
+			{i ? ' ' : ''}<button class="link" onclick={() => setFont(font)}>
+				[{font}]
+			</button>
 		{/each}, or press <kbd>f</kbd> anywhere.
 	</p>
 
@@ -82,7 +86,9 @@
 	<div class="versus">
 		{#each SPECIMENS as font (font.name)}
 			<figure class={font.cls}>
-				<figcaption>{font.name} <span class="quiet">· {font.note}</span></figcaption>
+				<figcaption>
+					{font.name} <span class="quiet">· {font.note}</span>
+				</figcaption>
 				<p class="big">{UPPER}</p>
 				<p class="big">{LOWER}</p>
 				<p class="big">{DIGITS}</p>
@@ -109,7 +115,9 @@
 	<div class="versus">
 		{#each SPECIMENS as font (font.name)}
 			<figure class={font.cls}>
-				<figcaption>{font.name} <span class="quiet">· {font.note}</span></figcaption>
+				<figcaption>
+					{font.name} <span class="quiet">· {font.note}</span>
+				</figcaption>
 				{#each [13, 15, 18, 24] as size (size)}
 					<p class="sample" style="font-size: {size}px">
 						<span class="quiet">{size}px</span>
@@ -122,7 +130,9 @@
 	<div class="jy-mono"><Sample /></div>
 
 	<h2>Every glyph</h2>
-	<p>All {chars.length} characters of jyslexic Mono. Hover one for its code point.</p>
+	<p>
+		All {chars.length} characters of jyslexic Mono. Hover one for its code point.
+	</p>
 	<ol class="jy-mono grid">
 		{#each chars as u (u)}
 			<li title={hex(u)}>{String.fromCodePoint(u)}</li>
@@ -131,15 +141,16 @@
 
 	<h2>Use it</h2>
 	<p>
-		Take the fonts as they are and keep the license below with them. woff2 is for a website, host it
-		next to your CSS. otf installs on your computer, for your editor or your documents.
+		Take the fonts as they are and keep the license below with them. woff2 is for a website. Link it
+		from jyc.dev as below, or host your own copy. otf installs on your computer, for your editor or
+		your documents.
 	</p>
 	<ul>
-		{#each DOWNLOADS as font (font.file)}
+		{#each DOWNLOADS as { name, file } (file)}
 			<li>
-				{font.name}:
-				<a href={font.woff2} download="{font.file}.woff2">[woff2]</a>
-				<a href={font.otf} download="{font.file}.otf">[otf]</a>
+				{name}:
+				<a href={font(`${file}.woff2`)} download>[woff2]</a>
+				<a href={font(`${file}.otf`)} download>[otf]</a>
 			</li>
 		{/each}
 	</ul>
@@ -153,8 +164,9 @@
 
 	<h2>License</h2>
 	<p>
-		Based on OpenDyslexic by Abelardo Gonzalez (<a href="https://opendyslexic.org">opendyslexic.org</a
-		>), CC BY 3.0, itself built on Bitstream Vera. Both ask for a new name on a changed font, hence
+		Based on OpenDyslexic by Abelardo Gonzalez (<a href="https://opendyslexic.org">
+			opendyslexic.org
+		</a>), CC BY 3.0, itself built on Bitstream Vera. Both ask for a new name on a changed font, hence
 		jyslexic. Full notice:
 		<a href="{SOURCE}/fonts/jyslexic/LICENSE.md">LICENSE.md</a>.
 	</p>
