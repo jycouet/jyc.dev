@@ -91,10 +91,10 @@
 	<p class="links">
 		<span><a href={profileUrl('jyc.dev')}>atmosphere</a><Clients compact /></span>
 		<span>
-			code: <a href="https://github.com/jycouet">github</a>
+			<a href={route('/jyslexic')}>jyslexic</a> ·
+			<a href="https://github.com/jycouet">github</a>
 			/ <a href="https://tangled.org/jyc.dev">tangled</a> ·
-			<a href="https://blento.app/jyc.dev">blento</a> ·
-			<a href={route('/jyslexic')}>jyslexic</a>
+			<a href="https://blento.app/jyc.dev">blento</a>
 		</span>
 	</p>
 </footer>
