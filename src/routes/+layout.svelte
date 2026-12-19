@@ -10,7 +10,7 @@
 	import fav from '#lib/assets/favicon.svg'
 	import { loadClient, profileUrl } from '#lib/client.svelte.ts'
 	import Clients from '#lib/Clients.svelte'
-	import jyslexic from '#lib/fonts/jyslexic.woff2?url'
+	import jyslexic from '#lib/fonts/jyslexic-mono.woff2?url'
 	import Keys from '#lib/Keys.svelte'
 	import Prefs from '#lib/Prefs.svelte'
 	import { route } from '#lib/ROUTES.ts'

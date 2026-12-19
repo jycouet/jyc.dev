@@ -1,6 +1,6 @@
 # jyslexic
 
-A fork of OpenDyslexic Mono 1.001 (`source.otf`, from the `open-dyslexic` npm package 1.0.3), renamed as both licenses below require for a modified font. Build: `pnpm font:jyslexic`.
+jyslexic Mono and jyslexic fork OpenDyslexic Mono 1.001 and OpenDyslexic (`OpenDyslexicMono-Regular.otf`, `OpenDyslexic-Regular.otf`, from the `open-dyslexic` npm package 1.0.3), renamed as both licenses below require for a modified font. Build: `pnpm font:jyslexic`.
 
 ## OpenDyslexic
 

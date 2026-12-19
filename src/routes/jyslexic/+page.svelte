@@ -1,10 +1,20 @@
 <script lang="ts">
-	import chars from '#lib/fonts/jyslexic.chars.json'
+	import { onMount } from 'svelte'
+
+	import chars from '#lib/fonts/jyslexic-mono.chars.json'
 	import RfcHeader from '#lib/RfcHeader.svelte'
-	import { setFont } from '#lib/theme.ts'
+	import { shake } from '#lib/shake.ts'
+	import { FONTS, setFont } from '#lib/theme.ts'
 
 	// keep in step with the version in scripts/jyslexic.ts
-	const VERSION = 'v0.5'
+	const VERSION = 'v0.6'
+	const SPECIMENS = [
+		{ name: 'OpenDyslexic Mono', note: 'the original', cls: 'od-mono' },
+		{ name: 'jyslexic Mono', note: VERSION, cls: 'jy-mono' },
+		{ name: 'OpenDyslexic', note: 'the original', cls: 'od' },
+		{ name: 'jyslexic', note: VERSION, cls: 'jy' },
+	]
+	const FORKS = SPECIMENS.filter((s) => s.cls.startsWith('jy'))
 	const UPPER = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'
 	const LOWER = 'abcdefghijklmnopqrstuvwxyz'
 	const DIGITS = '0123456789'
@@ -28,87 +38,119 @@
 	]
 
 	const hex = (u: number) => `U+${u.toString(16).toUpperCase().padStart(4, '0')}`
+
+	// moving by default, still for readers who asked for less motion
+	let shaking = $state(true)
+	onMount(() => {
+		if (matchMedia('(prefers-reduced-motion: reduce)').matches) shaking = false
+	})
 </script>
 
 <svelte:head>
 	<title>jyslexic · jyc.dev</title>
 	<meta
 		name="description"
-		content="jyslexic, the reading font of jyc.dev: a fork of OpenDyslexic Mono. Every letter, side by side."
+		content="jyslexic and jyslexic Mono, the reading fonts of jyc.dev: forks of OpenDyslexic. Every letter, side by side."
 	/>
 </svelte:head>
 
 <RfcHeader series="STD" number="0002" category="Typography" date="December 2026" />
 
-<div class="jy">
-	<h1>jyslexic</h1>
-	<p class="sub">a reading font for jyc.dev, forked from OpenDyslexic Mono · {VERSION}</p>
+<h1 class="jy-mono">jyslexic</h1>
+<p class="sub">reading fonts for jyc.dev, forked from OpenDyslexic · {VERSION}</p>
 
-	<div class="memo">
-		<h2>Introduction</h2>
-		<p>
-			OpenDyslexic gives each letter a heavy bottom, so it stays put and does not flip. I like the idea
-			more than the look, so this is my fork: same start, and it will drift from there. The whole site
-			reads in it by default. Prefer the classic mono?
-			<button class="link" onclick={() => setFont('mono')}>Switch</button>, or press <kbd>f</kbd> anywhere.
-		</p>
+<div class="memo" {@attach shaking && shake}>
+	<h2>Introduction</h2>
+	<p>
+		OpenDyslexic gives each letter a heavy bottom, so it stays put and does not flip. I like the idea
+		more than the look, so these are my forks: jyslexic Mono, one cell per letter, and jyslexic, each
+		letter its own width. Same start, and they will drift from there. The whole site reads in jyslexic
+		Mono by default. Pick another:
+		{#each FONTS as font, i (font)}
+			{i ? ' ' : ''}<button class="link" onclick={() => setFont(font)}>[{font}]</button>
+		{/each}, or press <kbd>f</kbd> anywhere.
+	</p>
 
-		<h2>Changes</h2>
-		<ul>
-			<li>v0.5: j centered in its cell, longer top serifs on i and j.</li>
-			<li>v0.4: halfway back on both (0.676em, feet a bit heavier), serifs on I, J, i, j.</li>
-			<li>v0.3: tall feet (0, O, D, E) as light as the rest.</li>
-			<li>v0.2: less space (0.62em, like mono), lighter feet.</li>
-			<li>v0.1: OpenDyslexic Mono, renamed.</li>
-		</ul>
+	<h2>Moving letters</h2>
+	<p>
+		If you are dyslexic, reading this page is no problem: letters that will not sit still may be how
+		text always looks to you. So here they move, by default. Victor Widell shows it in <a
+			href="https://geon.github.io/programming/2016/03/03/dsxyliea">Dsxyliea</a
+		>: the first and last letters stay, the middle keeps swapping, and you can still read it.
+		<button class="link" aria-pressed={shaking} onclick={() => (shaking = !shaking)}
+			>{shaking ? '[stop the letters]' : '[let them move]'}</button
+		>
+	</p>
 
-		<h2>Alphabet</h2>
-		<div class="versus">
-			{#each [{ name: 'OpenDyslexic Mono', note: 'the original', cls: 'original' }, { name: 'jyslexic', note: VERSION, cls: '' }] as font (font.name)}
-				<figure class={font.cls}>
-					<figcaption>{font.name} <span class="quiet">· {font.note}</span></figcaption>
-					<p class="big">{UPPER}</p>
-					<p class="big">{LOWER}</p>
-					<p class="big">{DIGITS}</p>
-				</figure>
-			{/each}
-		</div>
-
-		<h2>Look-alikes</h2>
-		<p>The letters that swap places. Each one has to look like itself and nothing else.</p>
-		<ul class="pairs">
-			{#each LOOKALIKES as pair (pair)}
-				<li>{pair}</li>
-			{/each}
-		</ul>
-
-		<h2>Text</h2>
-		{#each [13, 15, 18, 24] as size (size)}
-			<p class="sample" style="font-size: {size}px">
-				<span class="quiet">{size}px</span>
-				{PANGRAMS[0]}
-				{PANGRAMS[1]}
-			</p>
+	<h2>Alphabet</h2>
+	<div class="versus still">
+		{#each SPECIMENS as font (font.name)}
+			<figure class={font.cls}>
+				<figcaption>{font.name} <span class="quiet">· {font.note}</span></figcaption>
+				<p class="big">{UPPER}</p>
+				<p class="big">{LOWER}</p>
+				<p class="big">{DIGITS}</p>
+			</figure>
 		{/each}
-		<pre><code>{PANGRAMS[2]}</code></pre>
-
-		<h2>Every glyph</h2>
-		<p>All {chars.length} characters in the font. Hover one for its code point.</p>
-		<ol class="grid">
-			{#each chars as u (u)}
-				<li title={hex(u)}>{String.fromCodePoint(u)}</li>
-			{/each}
-		</ol>
-
-		<h2>License</h2>
-		<p>
-			Based on OpenDyslexic by Abelardo Gonzalez (<a href="https://opendyslexic.org"
-				>opendyslexic.org</a
-			>), CC BY 3.0, itself built on Bitstream Vera. Both ask for a new name on a changed font, hence
-			jyslexic. Full notice:
-			<a href="https://github.com/jycouet/jyc.dev/blob/main/fonts/jyslexic/LICENSE.md">LICENSE.md</a>.
-		</p>
 	</div>
+
+	<h2>Look-alikes</h2>
+	<p>The letters that swap places. Each one has to look like itself and nothing else.</p>
+	<div class="versus still">
+		{#each FORKS as font (font.name)}
+			<figure class={font.cls}>
+				<figcaption>{font.name}</figcaption>
+				<ul class="pairs">
+					{#each LOOKALIKES as pair (pair)}
+						<li>{pair}</li>
+					{/each}
+				</ul>
+			</figure>
+		{/each}
+	</div>
+
+	<h2>Text</h2>
+	<div class="versus">
+		{#each SPECIMENS as font (font.name)}
+			<figure class={font.cls}>
+				<figcaption class="still">{font.name} <span class="quiet">· {font.note}</span></figcaption>
+				{#each [13, 15, 18, 24] as size (size)}
+					<p class="sample" style="font-size: {size}px">
+						<span class="quiet">{size}px</span>
+						{PANGRAMS[0]}
+						{PANGRAMS[1]}
+					</p>
+				{/each}
+			</figure>
+		{/each}
+	</div>
+	<pre class="jy-mono"><code>{PANGRAMS[2]}</code></pre>
+
+	<h2>Every glyph</h2>
+	<p>All {chars.length} characters of jyslexic Mono. Hover one for its code point.</p>
+	<ol class="jy-mono still grid">
+		{#each chars as u (u)}
+			<li title={hex(u)}>{String.fromCodePoint(u)}</li>
+		{/each}
+	</ol>
+
+	<h2>License</h2>
+	<p>
+		Based on OpenDyslexic by Abelardo Gonzalez (<a href="https://opendyslexic.org">opendyslexic.org</a
+		>), CC BY 3.0, itself built on Bitstream Vera. Both ask for a new name on a changed font, hence
+		jyslexic. Full notice:
+		<a href="https://github.com/jycouet/jyc.dev/blob/main/fonts/jyslexic/LICENSE.md">LICENSE.md</a>.
+	</p>
+
+	<h2>Changes</h2>
+	<ul>
+		<li>v0.6: jyslexic, the proportional sibling from OpenDyslexic: same feet, tighter sides.</li>
+		<li>v0.5: serifs on I, J, i, j, and j centered in its cell.</li>
+		<li>v0.4: tighter cell, 0.704em instead of 0.732em.</li>
+		<li>v0.3: tall feet (0, O, D, E) as light as the rest.</li>
+		<li>v0.2: lighter feet.</li>
+		<li>v0.1: OpenDyslexic Mono, renamed.</li>
+	</ul>
 </div>
 
 <style>
@@ -117,11 +159,29 @@
 		src: url('../../lib/fonts/opendyslexic-mono.woff2') format('woff2');
 		font-display: swap;
 	}
-	/* this page always shows the font, whatever the reader picked */
+	@font-face {
+		font-family: 'OpenDyslexic';
+		src: url('../../lib/fonts/opendyslexic.woff2') format('woff2');
+		font-display: swap;
+	}
+	/* the specimens show their font, the prose follows the reader's pick */
+	.od-mono {
+		--mono: 'OpenDyslexic Mono', ui-monospace, monospace;
+	}
+	.jy-mono {
+		--mono: 'jyslexic Mono', ui-monospace, monospace;
+	}
+	.od {
+		--mono: 'OpenDyslexic', sans-serif;
+	}
 	.jy {
-		--mono: 'jyslexic', ui-monospace, monospace;
-		--hand: 'jyslexic', ui-monospace, monospace;
+		--mono: 'jyslexic', sans-serif;
+	}
+	:is(.od-mono, .jy-mono, .od, .jy) {
 		font-family: var(--mono);
+	}
+	figcaption {
+		font-family: var(--text);
 	}
 	h1 {
 		text-align: center;
@@ -132,7 +192,7 @@
 		text-align: center;
 		color: var(--quiet);
 	}
-	/* the one section that leaves the column: two alphabets need the room */
+	/* the sections that leave the column: two fonts side by side need the room */
 	.versus {
 		display: grid;
 		grid-template-columns: 1fr 1fr;
@@ -148,9 +208,6 @@
 		color: var(--quiet);
 		margin-bottom: 0.5rem;
 		border-bottom: 1px dashed var(--rule);
-	}
-	.original .big {
-		font-family: 'OpenDyslexic Mono', ui-monospace, monospace;
 	}
 	.big {
 		font-size: clamp(1.3em, 1.9vw, 2em);

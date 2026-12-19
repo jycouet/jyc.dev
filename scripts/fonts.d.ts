@@ -19,7 +19,7 @@ declare module 'opentype.js' {
 		path: { commands: Command[]; getBoundingBox(): Box }
 		getBoundingBox(): Box
 	}
-	type Font = {
+	export type Font = {
 		numGlyphs: number
 		names: { windows?: Names; macintosh?: Names }
 		glyphs: { get(index: number): Glyph }
