@@ -5,6 +5,10 @@ description: I am dyslexic, so jyc.dev now reads in a font I forked from OpenDys
 tags: [dyslexia, fonts, meta]
 ---
 
+<script>
+	import MovingLetters from '#lib/MovingLetters.svelte'
+</script>
+
 I am dyslexic.
 
 <!-- TODO: your story, when you found out, what a page of text does to you -->
@@ -26,7 +30,11 @@ This is my site, so it reads the way I read best. If it does not work for you, p
 
 ## Letters that move
 
-Victor Widell made [Dsxyliea](https://geon.github.io/programming/2016/03/03/dsxyliea), a page where the first and last letters of each word stay and the middle keeps swapping. It shows people what reading can feel like for us. I read it just fine. If you are dyslexic like me, it is probably no problem for you either :) Try it on [/jyslexic](/jyslexic), the letters move there.
+Victor Widell made [Dsxyliea](https://geon.github.io/programming/2016/03/03/dsxyliea), a page where the first and last letters of each word stay and the middle keeps swapping. It shows people what reading can feel like for us.
+
+<MovingLetters>
+<p>Yes, the letters of this paragraph move. I read it just fine like this, and if you are dyslexic like me, it is probably no problem for you either :) The first and last letters of each word stay, the middle keeps swapping, and you can still read it.</p>
+</MovingLetters>
 
 ## What next
 
