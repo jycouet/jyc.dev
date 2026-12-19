@@ -56,10 +56,10 @@
 
 <RfcHeader series="STD" number="0002" category="Typography" date="December 2026" />
 
-<h1 class="jy-mono">jyslexic</h1>
-<p class="sub">reading fonts for jyc.dev, forked from OpenDyslexic · {VERSION}</p>
-
 <div {@attach shaking && shake}>
+	<h1 class="jy-mono">jyslexic</h1>
+	<p class="sub">reading fonts for jyc.dev, forked from OpenDyslexic · {VERSION}</p>
+
 	<!-- before the numbered sections, like a memo's status: it explains what the reader sees first -->
 	<section class="front">
 		<h2>Moving letters</h2>
