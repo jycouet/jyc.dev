@@ -1,6 +1,7 @@
 <script lang="ts">
 	import type { Component } from 'svelte'
 
+	import FontComparison from '#lib/FontComparison.svelte'
 	import chars from '#lib/fonts/jyslexic-mono.chars.json'
 	import RfcHeader from '#lib/RfcHeader.svelte'
 	import { route } from '#lib/ROUTES.ts'
@@ -97,8 +98,19 @@
 		{/each}
 	</div>
 
+	<p>
+		Look at the bottom of the <code>0</code> and the <code>d</code>. I like the extra weight
+		OpenDyslexic puts there. For my taste, a little less is enough!
+	</p>
+	<FontComparison sample="weight" />
+
 	<h2>Look-alikes</h2>
-	<p>The letters that swap places. Each one has to look like itself and nothing else.</p>
+	<p>
+		Can you tell <b>modern</b> from <b>modem</b>? Depending on the font, I can easily read
+		<code>rn</code> as <code>m</code>.
+	</p>
+	<FontComparison sample="words" />
+	<p>Each letter and number has to look like itself and nothing else.</p>
 	<div class="versus">
 		{#each FORKS as font (font.name)}
 			<figure class={font.cls}>
@@ -140,7 +152,7 @@
 		{/each}
 	</ol>
 
-	<h2>Use it</h2>
+	<h2 id="use-it">Use it</h2>
 	<p>
 		Take the fonts as they are and keep the license below with them. woff2 is for a website. Link it
 		from jyc.dev as below, or host your own copy. otf installs on your computer, for your editor or
@@ -176,7 +188,7 @@
 	<ul>
 		<li>
 			v0.6: jyslexic, the proportional sibling from OpenDyslexic: same feet, tighter sides, serifs on I
-			and i, more room after r so rn does not read as m.
+			and i, more room after r.
 		</li>
 		<li>v0.5: serifs on I, J, i, j, and j centered in its cell.</li>
 		<li>v0.4: tighter cell, 0.704em instead of 0.732em.</li>

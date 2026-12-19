@@ -6,11 +6,12 @@ tags: [dyslexia, fonts, meta]
 ---
 
 <script>
+	import FontComparison from '#lib/FontComparison.svelte'
 	import MovingLetters from '#lib/MovingLetters.svelte'
 	import Zoom from '#lib/Zoom.svelte'
 </script>
 
-I am dyslexic (`dys`). Reading was always hard for me, and it still is!
+I am dyslexic (_`dys`_). Reading was always hard for me, and it still is!
 
 Yes, letters of this post are moving. That's how text looks to me, all the time.
 Where you see fixed words, I see letters swapping places non stop.
@@ -18,10 +19,10 @@ Where you see fixed words, I see letters swapping places non stop.
 So reading this page is no particular challenge for me, I'm actually very used to it!
 It is also a good way for you to see what I see.
 
+<MovingLetters />
+
 _Thanks to Victor Widell and his [Dsxyliea](https://geon.github.io/programming/2016/03/03/dsxyliea)
 post that helps illustrate it._
-
-<MovingLetters />
 
 ## Zoom out
 
@@ -64,16 +65,44 @@ Not perfect, but okay!
 	</span>
 </p>
 
-👆 You just read that paragraph in the original OpenDyslexic!
+> 👆 You just read that paragraph in the original OpenDyslexic!
+
+Let's have a closer look at how different fonts affect readability:
+
+<FontComparison sample="words" />
+
+Depending on the font, `rn` can look so much like `m`
+
+To me that I read `modem` twice! 😅
+
+You can see that letter swings and shapes can make a big difference in readability (for everyone?)
 
 ## A personal font
 
 Everyone is talking about personal software these days. So I thought... why not a personal font?
-Something tailored to my own needs and preferences.
 
-So I forked OpenDyslexic and called it [jyslexic](/jyslexic) _(It's for me after all *[JY...C]*)_
+So I forked OpenDyslexic as a good base and called it [jyslexic](/jyslexic) _(It's for me, after all! *[JY...C]*)_
 
-And you know what's fun about making a font for yourself? If `rn` looks like `m` to me, that's
-already a good enough reason to give the `r` a bit more room!
+What did I mean by "too much"? Look at the bottom of the `0` and the `d`.
+
+<FontComparison sample="weight" />
+
+I like the extra weight down there. I just wanted a little less of it.
+Et voilà... **MY** flavor! 😉
+
+That's what I like about personal software. How many people need to have this problem before
+it's worth fixing? Well... one, ME!
+
+This one is for me. You don't like, don't use it and press <kbd>f</kbd> or tap the font name at the top right. I picked mine. You pick yours!
+
+## So, does it help?
+
+I've been using jyslexic for a few days now, and I really enjoy it!
+
+Is it easier for me to read? Or do I love how easy it is to tweak the font just for me?
+
+Honestly, I don't know yet! But I'm happy with it!
 
 In first grade, I was counting kids to find **MY** sentence. Now I have a whole blog in **MY** font! 😉
+
+Now, go [grab jyslexic](/jyslexic#use-it) and go make **YOUR** own font!

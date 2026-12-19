@@ -78,6 +78,7 @@
 	--l7: #16171a;
 	--select: #ffe27a;
 	/* dys mono by default, the other picks are at the end. --text is prose, --mono is code */
+	--sans: 'sans text', 'sans fallback', system-ui, sans-serif;
 	--text: 'jyslexic Mono', ui-monospace, monospace;
 	--mono: 'jyslexic Mono', ui-monospace, monospace;
 	--hand: 'jyslexic Mono', ui-monospace, monospace;
@@ -418,7 +419,7 @@ button.link {
 	--hand: 'Monaspace Radon', 'Monaspace Neon', ui-monospace, monospace;
 }
 :root[data-font='sans'] {
-	--text: 'sans text', 'sans fallback', system-ui, sans-serif;
+	--text: var(--sans);
 }
 
 /* konami */

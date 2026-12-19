@@ -107,11 +107,19 @@
 		justify-content: space-between;
 		align-items: baseline;
 		gap: 2ch;
-		flex-wrap: wrap;
 	}
 	nav {
 		display: flex;
 		gap: 2ch;
+	}
+	@media (max-width: 600px) {
+		header {
+			font-size: clamp(0.94em, 3.55vw, 1em);
+		}
+		header,
+		nav {
+			gap: 1ch;
+		}
 	}
 	nav a:first-child {
 		font-weight: 700;
@@ -134,6 +142,8 @@
 	}
 	.pagefoot {
 		display: flex;
+		flex-wrap: wrap;
+		column-gap: 1ch;
 		justify-content: space-between;
 		border-top: 1px dashed var(--rule);
 		padding-top: 1rem;
