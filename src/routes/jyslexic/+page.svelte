@@ -71,14 +71,17 @@
 <div class="memo">
 	<h2>Introduction</h2>
 	<p>
-		Two forks of OpenDyslexic: jyslexic Mono, one cell per letter, and jyslexic, each letter its own
-		width. The story is in
-		<a href={route('/blog/[slug]', { slug: 'why-jyslexic' })}>Why jyslexic</a>. The whole site reads
-		in jyslexic Mono by default. Pick another:
+		Two forks of OpenDyslexic, made for this site. Why they exist:
+		<a href={route('/blog/[slug]', { slug: 'why-jyslexic' })}>Why jyslexic</a>.
+	</p>
+	<ul>
+		<li><span class="jy-mono">jyslexic Mono</span>, one cell per letter. This site reads in it.</li>
+		<li><span class="jy">jyslexic</span>, each letter its own width.</li>
+	</ul>
+	<p>
+		Read in another font:
 		{#each FONTS as font, i (font)}
-			{i ? ' ' : ''}<button class="link" onclick={() => setFont(font)}>
-				[{font}]
-			</button>
+			{i ? ' ' : ''}<button class="link" onclick={() => setFont(font)}>[{font}]</button>
 		{/each}, or press <kbd>f</kbd> anywhere.
 	</p>
 
