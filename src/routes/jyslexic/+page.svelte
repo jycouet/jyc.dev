@@ -60,6 +60,20 @@
 <p class="sub">reading fonts for jyc.dev, forked from OpenDyslexic · {VERSION}</p>
 
 <div class="memo" {@attach shaking && shake}>
+	<h2>Moving letters</h2>
+	<p>
+		Yes, the letters on this page move. I read it just fine like this, and if you are dyslexic like
+		me, it is probably no problem for you either :) Victor Widell shows the idea in <a
+			href="https://geon.github.io/programming/2016/03/03/dsxyliea">Dsxyliea</a
+		>: the first and last letters stay, the middle keeps swapping, and you can still read it.
+	</p>
+	<!-- same length both ways, on its own line: toggling never reflows the text -->
+	<p>
+		<button class="link" aria-pressed={shaking} onclick={() => (shaking = !shaking)}
+			>{shaking ? '[stop the letters]' : '[move the letters]'}</button
+		>
+	</p>
+
 	<h2>Introduction</h2>
 	<p>
 		OpenDyslexic gives each letter a heavy bottom, so it stays put and does not flip. I like the idea
@@ -69,17 +83,6 @@
 		{#each FONTS as font, i (font)}
 			{i ? ' ' : ''}<button class="link" onclick={() => setFont(font)}>[{font}]</button>
 		{/each}, or press <kbd>f</kbd> anywhere.
-	</p>
-
-	<h2>Moving letters</h2>
-	<p>
-		If you are dyslexic, reading this page is no problem: letters that will not sit still may be how
-		text always looks to you. So here they move, by default. Victor Widell shows it in <a
-			href="https://geon.github.io/programming/2016/03/03/dsxyliea">Dsxyliea</a
-		>: the first and last letters stay, the middle keeps swapping, and you can still read it.
-		<button class="link" aria-pressed={shaking} onclick={() => (shaking = !shaking)}
-			>{shaking ? '[stop the letters]' : '[let them move]'}</button
-		>
 	</p>
 
 	<h2>Alphabet</h2>
