@@ -20,17 +20,19 @@ Yes, letters of this post are moving. That's how text looks to me, all the time.
 
 I was never diagnosed, but school was... let's say... challenging!
 
-You remember in first grade, when everyone had to read out loud in class? Sentence by sentence... people after people? These moments were terrifying for me! I remember counting the people before me to find *MY* sentence, and practicing it again and again to deliver it correctly by heart. It was HORRIBLE!
+You remember in first grade, when everyone had to read out loud in class? Sentence by sentence... people after people? These moments were terrifying for me! I remember counting the people before me to find *MY* sentence, and practicing it again and again to try to deliver it by heart. It was HORRIBLE!
 
-Even today, under stress, sometimes I just can't read: it moves too much. With stress, my field of vision narrows and I lock onto the letters. The more I focus, the more they move, because I look at one spot. <Zoom text="I zoom in so much that EVERYTHING MOVES!" />
+Even today, under stress, sometimes I just can't read: it moves too much. With stress, my field of vision narrows and I lock onto letters. The more I focus, the more they move, because I look only at one spot. <Zoom text="I zoom in so much that EVERYTHING MOVES!" />
 
-But all this taught me to zoom out, to look at the big picture instead of staying ultra zoomed in. And yes, the brain is fascinating! It adapts... to fit into society!
+With this experiences, I think that my brain learned to adapt, by zooming out instead of staying locked onto one spot. It's fascinating! From a bigger perspective, I think that's why I can grasp big pictures in general better.
 
-Same in math. So many times I had the whole reasoning right, and paff, a 9 turned into a 6, and the result was wrong! So I had to grow other skills. Check the result another way, with orders of magnitude. Work with diagrams and drawings... those don't move! :)
+Same in math. So many times I had the whole reasoning right, and paff, a 9 turned into a 6, and the result was wrong! So I had to grow other skills. Check the result another way, with orders of magnitude to be more confident. 
+
+In the end, work with diagrams and drawings... those don't move! 😉
 
 ## Fonts help
 
-Some fonts make it easier for the brain of people like me. The famous one is Comic Sans MS, the one everybody on the web makes fun of. For dys people, it is an easy-going font. Not perfect, but okay!
+Some fonts make it easier for people like me. The famous one is `Comic Sans MS`, the font everybody on the web makes fun of. But for dys people, it is an easy-going font. Not perfect, but okay!
 
 The official one is [OpenDyslexic](https://opendyslexic.org). I gave it a few tries, and every time I found it "too much". I like the idea more than its look. And there are millions of fonts out there, why should dys people get only ONE? haha
 
