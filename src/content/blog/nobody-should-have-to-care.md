@@ -1,7 +1,7 @@
 ---
 title: My brothers and the Atmosphere
 date: 2026-12-18
-description: What does my brother's menu in Marseille have to do with a training journal for runners?
+description: As a dev, I'm sooo lucky to have 3 brothers. The other way around? You'll have to ask them ;)
 tags: [atproto, kimbia, ux]
 draft: true
 ---
@@ -10,19 +10,17 @@ draft: true
 	import Didascalie from '#lib/Didascalie.svelte'
 </script>
 
-In a few days I'll be with my family for the fêtes de fin d'année!
+I use my 3 brothers as guinea pigs, aka `test users` 😅
 
-Or, as I very affectionately called them [on Bluesky this week](https://bsky.app/profile/jyc.dev/post/3n4os45rlas22), "a panel of people" 😅
-
-Voilà le panel!
+I even called them ["a panel of people"](https://bsky.app/profile/jyc.dev/post/3n4os45rlas22) on Bluesky the other day. Voilà le panel!
 
 ![4 brothers smiling, each holding a glass of champagne](https://npmx.social/xrpc/com.atproto.sync.getBlob?did=did%3Aplc%3Adacfxuonkf2qtqft22sc23tu&cid=bafkreiadixybu3f7rrqrbrvtn76yzycg3k63w7jwqxfvzadvpi57t3naoy)
 
 [4 bros, 1 fam 🖤](https://bsky.app/profile/jyc.dev/post/3mgascjdjr22w)
 
-We are 4 bros, all VERY different. Each time I have an idea for an app, I can already picture which one of us would use it.
+We are 4 bros, all VERY different. For me, it's THE perfect test panel!
 
-I just read [On Atmosphere Experiences](https://lou.gg/blog/on-atmosphere-experiences) by Lou ([@lou.gg](https://bsky.app/profile/lou.gg)). Lou tested on mom! It made me want to share a few things I learned testing on my brothers.
+I just read [On Atmosphere Experiences](https://lou.gg/blog/on-atmosphere-experiences) by Lou ([@lou.gg](https://bsky.app/profile/lou.gg)). Lou tested on mom! Here is what happened on my side.
 
 ## It works on my brother
 
@@ -32,7 +30,7 @@ I discovered atproto while building [skyzoo.blue](https://skyzoo.blue). Give me 
 
 Geoffrey ([@geoffreycouet.fr](https://bsky.app/profile/geoffreycouet.fr)) is a comedian. Sharing what he does and when is de facto part of his job. He was on Linktree. I showed him [Blento](https://blento.app) and he got hooked! In 2 clicks he can change things on his page. He even switched his husband to Blento!
 
-I would loooove to know how he presented it to his husband! Here you have a user recommending an Atmosphere app to another user, without knowing ANYTHING about the Atmosphere.
+Here you have a user recommending an Atmosphere app to another user, without knowing ANYTHING about the Atmosphere.
 
 <Didascalie cue="jyc, counting on his fingers">(Shit, I'm still saying "Atmosphere" too many times!!!)</Didascalie>
 
@@ -71,6 +69,10 @@ Alexis, easy! The `bsky.social` gave it away. And... Geoffrey! Yes, the one who 
 Mathieu has a `kimbia.social` handle and Kimbia hosts his account. And me, I use my own domain, `jyc.dev`, and my account lives on `npmx.social`. I'm a .dev after all!!!
 
 2 personal domains, 3 hosts, 4 bros. Diversity at its [PIC](https://bsky.app/profile/jyc.dev/post/3mgascjdjr22w)!!!
+
+Hummm... Did I say "perfect test panel"? I just realized that **100% of my brothers have an Atmosphere account**. I'm not sure we're very representative of the world population anymore 🤣
+
+<Didascalie cue="jyc, redoing the maths">(I added myself to get a bigger sample. Still 100%.)</Didascalie>
 
 ## And my mum?!
 
