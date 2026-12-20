@@ -1,6 +1,7 @@
 // Switches desktop apps to jyslexic (prose, UI) + jyslexic Mono (code, terminal) and back: pnpm dys [on|off|status]
 import { execFileSync } from 'node:child_process'
-import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { createHash } from 'node:crypto'
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { homedir, platform, tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { applyEdits, modify, parse, type JSONPath } from 'jsonc-parser'
@@ -99,9 +100,18 @@ const setGhosttyFonts = (file: string, fonts: string[]) => {
 
 const present = jsonApps.filter((a) => existsSync(a.file))
 
+const USER_FONTS = MAC ? join(HOME, 'Library/Fonts') : join(localAppData, 'Microsoft/Windows/Fonts')
+
 const installFonts = () => {
 	const dir = mkdtempSync(join(tmpdir(), 'dys-'))
 	const zip = join(dir, 'jyslexic.zip')
+	// a running app locks the font file it loaded: a new build goes beside it under a new name
+	const files = ['jyslexic', 'jyslexic-bold', 'jyslexic-mono'].map((name) => {
+		const bytes = readFileSync(join(FONTS, `${name}.ttf`))
+		const file = `${name}-${createHash('sha256').update(bytes).digest('hex').slice(0, 8)}.ttf`
+		writeFileSync(join(dir, file), bytes)
+		return file
+	})
 	try {
 		// bsdtar (macOS, Windows 10+; not Git Bash's GNU tar) picks zip from the extension
 		execFileSync(MAC ? 'tar' : join(process.env.SystemRoot ?? 'C:/Windows', 'System32/tar.exe'), [
@@ -109,10 +119,8 @@ const installFonts = () => {
 			'-cf',
 			zip,
 			'-C',
-			FONTS,
-			'jyslexic.ttf',
-			'jyslexic-bold.ttf',
-			'jyslexic-mono.ttf',
+			dir,
+			...files,
 		])
 		execFileSync('oh-my-posh', ['font', 'install', zip, '--plain'], { stdio: 'inherit' })
 	} catch (e) {
@@ -120,6 +128,12 @@ const installFonts = () => {
 	} finally {
 		rmSync(dir, { recursive: true, force: true })
 	}
+	// older builds go once no app holds them, else on a later run
+	for (const old of readdirSync(USER_FONTS))
+		if (old.startsWith('jyslexic') && !files.includes(old))
+			try {
+				rmSync(join(USER_FONTS, old))
+			} catch {}
 }
 
 const on = () => {
