@@ -5,12 +5,14 @@
 
 	const labels = {
 		still: '[Try the moving letters]',
+		// says why they wait: else a reader with less motion asked thinks the page is broken
+		reduced: '[Your device asks for less motion, so they wait. Move the letters]',
 		moving: '[Tired yet? Stop the letters!]',
 		paused: '[I wish I could too! Resume]',
 	}
 	let motion = $state<keyof typeof labels>('still')
 	onMount(() => {
-		if (!matchMedia('(prefers-reduced-motion: reduce)').matches) motion = 'moving'
+		motion = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'reduced' : 'moving'
 	})
 </script>
 
