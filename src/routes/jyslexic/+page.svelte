@@ -155,7 +155,7 @@
 	<h2 id="use-it">Use it</h2>
 	<p>
 		Take the fonts as they are and keep the license below with them. woff2 is for a website. Link it
-		from jyc.dev as below, or host your own copy. otf installs on your computer, for your editor or
+		from jyc.dev as below, or host your own copy. ttf installs on your computer, for your editor or
 		your documents.
 	</p>
 	<ul>
@@ -163,7 +163,7 @@
 			<li>
 				{name}:
 				<a href={font(`${file}.woff2`)} download>[woff2]</a>
-				<a href={font(`${file}.otf`)} download>[otf]</a>
+				<a href={font(`${file}.ttf`)} download>[ttf]</a>
 			</li>
 		{/each}
 	</ul>

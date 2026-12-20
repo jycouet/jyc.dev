@@ -275,12 +275,13 @@ const write = async (font: Font, family: string, from: string, file: string) => 
 	}
 	const otf = new Uint8Array(font.toArrayBuffer())
 	writeFileSync(`${DIR}/${file}.woff2`, await compress(otf))
-	// woff2 is web only: the otf installs in desktop apps
-	writeFileSync(`${DIR}/${file}.otf`, otf)
-	console.info(`${DIR}/${file}.woff2 + .otf: ${font.numGlyphs} glyphs`)
+	// unhinted: jyslexic-hint.py turns it into the desktop ttf
+	writeFileSync(`tmp/fonts/${file}.otf`, otf)
+	console.info(`${DIR}/${file}.woff2 + tmp/fonts/${file}.otf: ${font.numGlyphs} glyphs`)
 }
 
 mkdirSync(DIR, { recursive: true })
+mkdirSync('tmp/fonts', { recursive: true })
 for (const { source, from, family, file, original, build } of [
 	{
 		source: 'OpenDyslexicMono-Regular',

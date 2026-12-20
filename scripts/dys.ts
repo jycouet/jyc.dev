@@ -110,8 +110,8 @@ const installFonts = () => {
 			zip,
 			'-C',
 			FONTS,
-			'jyslexic.otf',
-			'jyslexic-mono.otf',
+			'jyslexic.ttf',
+			'jyslexic-mono.ttf',
 		])
 		execFileSync('oh-my-posh', ['font', 'install', zip, '--plain'], { stdio: 'inherit' })
 	} catch (e) {

@@ -15,7 +15,7 @@
     "preview": "vite preview",
     "start": "node build",
     "atproto:publish": "node scripts/atproto-publish.ts",
-    "font:jyslexic": "node scripts/jyslexic.ts && oxfmt src/lib/fonts/*.chars.json",
+    "font:jyslexic": "node scripts/jyslexic.ts && uv run scripts/jyslexic-hint.py && oxfmt src/lib/fonts/*.chars.json",
     "logo": "node scripts/logo.ts",
     "dys": "node scripts/dys.ts"
   },

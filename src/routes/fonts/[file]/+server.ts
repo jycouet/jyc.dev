@@ -1,23 +1,32 @@
-import { error } from '@sveltejs/kit'
+import { error, redirect } from '@sveltejs/kit'
 
 import { read } from '$app/server'
 
-import monoOtf from '#lib/fonts/jyslexic-mono.otf'
+import monoTtf from '#lib/fonts/jyslexic-mono.ttf'
 import monoWoff2 from '#lib/fonts/jyslexic-mono.woff2'
-import propOtf from '#lib/fonts/jyslexic.otf'
+import propTtf from '#lib/fonts/jyslexic.ttf'
 import propWoff2 from '#lib/fonts/jyslexic.woff2'
+import { route } from '#lib/ROUTES.ts'
 
 // not static/: adapter-node serves it before any hook, so no CORS header for other sites
 export const prerender = false
 
 const FILES: Record<string, { asset: string; type: string }> = {
 	'jyslexic-mono.woff2': { asset: monoWoff2, type: 'font/woff2' },
-	'jyslexic-mono.otf': { asset: monoOtf, type: 'font/otf' },
+	'jyslexic-mono.ttf': { asset: monoTtf, type: 'font/ttf' },
 	'jyslexic.woff2': { asset: propWoff2, type: 'font/woff2' },
-	'jyslexic.otf': { asset: propOtf, type: 'font/otf' },
+	'jyslexic.ttf': { asset: propTtf, type: 'font/ttf' },
+}
+
+// the unhinted otf was the desktop file before the hinted ttf
+const MOVED: Record<string, string> = {
+	'jyslexic-mono.otf': 'jyslexic-mono.ttf',
+	'jyslexic.otf': 'jyslexic.ttf',
 }
 
 export const GET = ({ params }) => {
+	const moved = MOVED[params.file]
+	if (moved) redirect(301, route('GET /fonts/[file]', { file: moved }))
 	const file = FILES[params.file]
 	if (!file) error(404)
 	return new Response(read(file.asset).body, {
