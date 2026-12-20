@@ -106,7 +106,7 @@ const installFonts = () => {
 	const dir = mkdtempSync(join(tmpdir(), 'dys-'))
 	const zip = join(dir, 'jyslexic.zip')
 	// a running app locks the font file it loaded: a new build goes beside it under a new name
-	const files = ['jyslexic', 'jyslexic-bold', 'jyslexic-mono'].map((name) => {
+	const files = ['jyslexic', 'jyslexic-bold', 'jyslexic-mono', 'jyslexic-mono-bold'].map((name) => {
 		const bytes = readFileSync(join(FONTS, `${name}.ttf`))
 		const file = `${name}-${createHash('sha256').update(bytes).digest('hex').slice(0, 8)}.ttf`
 		writeFileSync(join(dir, file), bytes)

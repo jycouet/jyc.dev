@@ -10,8 +10,20 @@
 	font-display: swap;
 }
 @font-face {
+	font-family: 'jyslexic Mono';
+	src: url('./lib/fonts/jyslexic-mono-bold.woff2') format('woff2');
+	font-weight: 700;
+	font-display: swap;
+}
+@font-face {
 	font-family: 'jyslexic';
 	src: url('./lib/fonts/jyslexic.woff2') format('woff2');
+	font-display: swap;
+}
+@font-face {
+	font-family: 'jyslexic';
+	src: url('./lib/fonts/jyslexic-bold.woff2') format('woff2');
+	font-weight: 700;
 	font-display: swap;
 }
 
@@ -32,6 +44,13 @@
 @font-face {
 	font-family: 'dys text';
 	src: url('./lib/fonts/jyslexic.woff2') format('woff2');
+	font-display: swap;
+	size-adjust: 108%;
+}
+@font-face {
+	font-family: 'dys text';
+	src: url('./lib/fonts/jyslexic-bold.woff2') format('woff2');
+	font-weight: 700;
 	font-display: swap;
 	size-adjust: 108%;
 }

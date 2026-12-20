@@ -47,7 +47,9 @@
 	const SOURCE = 'https://github.com/jycouet/jyc.dev/blob/main'
 	const DOWNLOADS = [
 		{ name: 'jyslexic Mono', file: 'jyslexic-mono' },
+		{ name: 'jyslexic Mono Bold', file: 'jyslexic-mono-bold' },
 		{ name: 'jyslexic', file: 'jyslexic' },
+		{ name: 'jyslexic Bold', file: 'jyslexic-bold' },
 	]
 	const font = (file: string) => route('GET /fonts/[file]', { file })
 

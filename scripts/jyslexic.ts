@@ -171,6 +171,8 @@ const moveX = (commands: Command[], f: (x: number) => number) => {
 
 /** Font units added to every stroke of the Bold: the source Bold read light next to the regular. */
 const BOLDER = 24
+/** No Mono Bold upstream: the regular grows to the proportional Bold's stems (~150). */
+const MONO_BOLDER = 44
 /** Font units added to the slash stroke: slanted, it read thinner than the stems. */
 const SLASH = 30
 
@@ -416,15 +418,14 @@ const write = async (font: Font, family: string, from: string, file: string, sty
 	// the source Bold leaves it unset, and macOS reads it
 	if (style === 'Bold') font.tables.head.macStyle = 1
 	const otf = new Uint8Array(font.toArrayBuffer())
-	// the site has no bold: only desktop apps get it, so they stop faking it from the regular
-	if (style === 'Regular') writeFileSync(`${DIR}/${file}.woff2`, await compress(otf))
+	writeFileSync(`${DIR}/${file}.woff2`, await compress(otf))
 	hint(toTrueType(otf), file)
 	console.info(`${DIR}/${file}.ttf: ${font.numGlyphs} glyphs`)
 }
 
 mkdirSync(DIR, { recursive: true })
 mkdirSync('tmp/fonts', { recursive: true })
-for (const { source, from, family, style, file, original, build } of [
+for (const { source, from, family, style, file, original, build, bolder } of [
 	{
 		source: 'OpenDyslexicMono-Regular',
 		from: 'OpenDyslexic Mono',
@@ -433,6 +434,15 @@ for (const { source, from, family, style, file, original, build } of [
 		file: 'jyslexic-mono',
 		original: 'opendyslexic-mono',
 		build: mono,
+	},
+	{
+		source: 'OpenDyslexicMono-Regular',
+		from: 'OpenDyslexic Mono',
+		family: 'jyslexic Mono',
+		style: 'Bold',
+		file: 'jyslexic-mono-bold',
+		build: mono,
+		bolder: MONO_BOLDER,
 	},
 	{
 		source: 'OpenDyslexic-Regular',
@@ -450,15 +460,18 @@ for (const { source, from, family, style, file, original, build } of [
 		style: 'Bold',
 		file: 'jyslexic-bold',
 		build: proportional,
+		bolder: BOLDER,
 	},
 ]) {
 	const { bytes, font } = load(`fonts/jyslexic/${source}.otf`)
+	// before the build: the mono cell fitting then narrows the widened glyphs back into their cell
+	if (bolder) thicken(font, bolder, build === mono)
 	build(font)
-	if (style === 'Bold') thicken(font, BOLDER, build === mono)
 	thicken(font, SLASH, build === mono, '/')
 	await write(font, family, from, file, style)
+	if (!original) continue
 	// the specimen page shows the untouched original next to the fork
-	if (original) writeFileSync(`${DIR}/${original}.woff2`, await compress(new Uint8Array(bytes)))
+	writeFileSync(`${DIR}/${original}.woff2`, await compress(new Uint8Array(bytes)))
 
 	// the specimen page lists every character of the mono, one per cell
 	if (build !== mono) continue
