@@ -1,5 +1,7 @@
-// Builds jyslexic Mono and jyslexic, forks of OpenDyslexic Mono and OpenDyslexic: fonts/jyslexic/*.otf -> src/lib/fonts/*.woff2 + *.otf
+// Builds jyslexic Mono and jyslexic, forks of OpenDyslexic Mono and OpenDyslexic: fonts/jyslexic/*.otf -> src/lib/fonts/*.woff2 + *.ttf
+import { execFileSync } from 'node:child_process'
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { Font as Editor } from 'fonteditor-core'
 import opentype, { type Command, type Font } from 'opentype.js'
 import wawoff2 from 'wawoff2'
 
@@ -167,6 +169,71 @@ const moveX = (commands: Command[], f: (x: number) => number) => {
 	for (const c of commands) for (const k of ['x', 'x1', 'x2'] as const) if (k in c) c[k] = f(c[k]!)
 }
 
+/** Font units added to every stroke of the Bold: the source Bold read light next to the regular. */
+const BOLDER = 24
+/** No Mono Bold upstream: the regular grows to the proportional Bold's stems (~150). */
+const MONO_BOLDER = 44
+/** Font units added to the slash stroke: slanted, it read thinner than the stems. */
+const SLASH = 30
+
+// thickens every stroke by `strength`, half on each side: each point moves along the miter of its two edges
+const embolden = (commands: Command[], strength: number) => {
+	const sign = area(commands) > 0 ? 1 : -1
+	let contour: { c: Command; x: 'x' | 'x1' | 'x2'; y: 'y' | 'y1' | 'y2' }[] = []
+	const shift = () => {
+		const pts = contour.map(({ c, x, y }) => ({ x: c[x]!, y: c[y]! }))
+		const same = (a: number, b: number) => pts[a].x === pts[b].x && pts[a].y === pts[b].y
+		const unit = (a: number, b: number) => {
+			const dx = pts[b].x - pts[a].x
+			const dy = pts[b].y - pts[a].y
+			const l = Math.hypot(dx, dy)
+			return { x: dx / l, y: dy / l }
+		}
+		const n = pts.length
+		const moves = pts.map((_, i) => {
+			let p = (i - 1 + n) % n
+			while (p !== i && same(p, i)) p = (p - 1 + n) % n
+			let q = (i + 1) % n
+			while (q !== i && same(q, i)) q = (q + 1) % n
+			if (p === i || q === i) return { x: 0, y: 0 }
+			const a = unit(p, i)
+			const b = unit(i, q)
+			const d = 1 + a.x * b.x + a.y * b.y
+			// a near U-turn would shoot the point away
+			if (d < 0.0625) return { x: 0, y: 0 }
+			const k = (sign * strength) / 2 / d
+			return { x: (a.y + b.y) * k, y: -(a.x + b.x) * k }
+		})
+		contour.forEach(({ c, x, y }, i) => {
+			c[x] = c[x]! + moves[i].x
+			c[y] = c[y]! + moves[i].y
+		})
+		contour = []
+	}
+	for (const c of commands) {
+		if (c.type === 'Z') shift()
+		else if (c.type === 'C')
+			contour.push({ c, x: 'x1', y: 'y1' }, { c, x: 'x2', y: 'y2' }, { c, x: 'x', y: 'y' })
+		else if (c.type === 'Q') contour.push({ c, x: 'x1', y: 'y1' }, { c, x: 'x', y: 'y' })
+		else contour.push({ c, x: 'x', y: 'y' })
+	}
+	if (contour.length) shift()
+}
+
+// mono keeps its cell, the ink grows around its center; proportional glyphs widen, side bearings stay
+const thicken = (font: Font, strength: number, mono: boolean, only?: string) => {
+	for (let i = 0; i < font.numGlyphs; i++) {
+		const glyph = font.glyphs.get(i)
+		if (only && glyph.unicode !== only.codePointAt(0)) continue
+		const commands = glyph.path.commands
+		if (!commands.length) continue
+		embolden(commands, strength)
+		if (mono) continue
+		moveX(commands, (x) => x + strength / 2)
+		glyph.advanceWidth += strength
+	}
+}
+
 // lighter weighted feet, the change both forks share
 const feet = (commands: Command[], box: { x1: number; x2: number; y1: number }) => {
 	const foot = footAt(commands, (box.x1 + box.x2) / 2)
@@ -250,7 +317,82 @@ const proportional = (font: Font) => {
 	font.charToGlyph('\u00a0').advanceWidth = font.charToGlyph(' ').advanceWidth
 }
 
-const write = async (font: Font, family: string, from: string, file: string) => {
+const tablesOf = (bytes: Uint8Array) => {
+	const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength)
+	const tables = new Map<string, Uint8Array>()
+	for (let i = 0; i < view.getUint16(4); i++) {
+		const at = 12 + 16 * i
+		const offset = view.getUint32(at + 8)
+		tables.set(
+			String.fromCharCode(...bytes.subarray(at, at + 4)),
+			bytes.subarray(offset, offset + view.getUint32(at + 12)),
+		)
+	}
+	return tables
+}
+
+const checksum = (bytes: Uint8Array) => {
+	const padded = new Uint8Array(Math.ceil(bytes.length / 4) * 4)
+	padded.set(bytes)
+	const view = new DataView(padded.buffer)
+	let sum = 0
+	for (let i = 0; i < padded.length; i += 4) sum = (sum + view.getUint32(i)) >>> 0
+	return sum
+}
+
+const sfnt = (tables: Map<string, Uint8Array>) => {
+	const tags = [...tables.keys()].sort()
+	const pad = (n: number) => Math.ceil(n / 4) * 4
+	let size = 12 + 16 * tags.length
+	const offsets = tags.map((tag) => {
+		const at = size
+		size += pad(tables.get(tag)!.length)
+		return at
+	})
+	const out = new Uint8Array(size)
+	const view = new DataView(out.buffer)
+	const log2 = Math.floor(Math.log2(tags.length))
+	view.setUint32(0, 0x00010000)
+	view.setUint16(4, tags.length)
+	view.setUint16(6, 16 * 2 ** log2)
+	view.setUint16(8, log2)
+	view.setUint16(10, 16 * tags.length - 16 * 2 ** log2)
+	tags.forEach((tag, i) => {
+		const data = tables.get(tag)!.slice()
+		if (tag === 'head') new DataView(data.buffer).setUint32(8, 0)
+		out.set(data, offsets[i])
+		const at = 12 + 16 * i
+		for (let c = 0; c < 4; c++) out[at + c] = tag.charCodeAt(c)
+		view.setUint32(at + 4, checksum(data))
+		view.setUint32(at + 8, offsets[i])
+		view.setUint32(at + 12, data.length)
+	})
+	view.setUint32(offsets[tags.indexOf('head')] + 8, (0xb1b0afba - checksum(out)) >>> 0)
+	return out
+}
+
+// outlines to TrueType, keeping the otf's own tables (fonteditor-core would drop GSUB: liga, frac, locl)
+const toTrueType = (otf: Uint8Array) => {
+	const tables = tablesOf(otf)
+	const editor = Editor.create(Buffer.from(otf), { type: 'otf' })
+	const ttf = tablesOf(new Uint8Array(editor.write({ type: 'ttf' }) as ArrayBuffer))
+	tables.delete('CFF ')
+	for (const tag of ['glyf', 'loca', 'maxp', 'hhea', 'hmtx']) tables.set(tag, ttf.get(tag)!)
+	const head = tables.get('head')!.slice()
+	// short or long loca offsets, as written
+	head.set(ttf.get('head')!.subarray(50, 52), 50)
+	tables.set('head', head)
+	return sfnt(tables)
+}
+
+// opentype.js drops the CFF hints and the otf looked blurry on Windows: ttfautohint snaps the ttf to the pixels
+const hint = (ttf: Uint8Array, file: string) => {
+	const raw = `tmp/fonts/${file}.unhinted.ttf`
+	writeFileSync(raw, ttf)
+	execFileSync('ttfautohint', ['--windows-compatibility', raw, `${DIR}/${file}.ttf`])
+}
+
+const write = async (font: Font, family: string, from: string, file: string, style: string) => {
 	for (let i = 0; i < font.numGlyphs; i++) {
 		const glyph = font.glyphs.get(i)
 		const commands = glyph.path.commands
@@ -262,9 +404,9 @@ const write = async (font: Font, family: string, from: string, file: string) => 
 	const ps = family.replace(' ', '')
 	const names = {
 		fontFamily: family,
-		fullName: family,
-		postScriptName: `${ps}-Regular`,
-		uniqueID: `${ps}-Regular`,
+		fullName: style === 'Regular' ? family : `${family} ${style}`,
+		postScriptName: `${ps}-${style}`,
+		uniqueID: `${ps}-${style}`,
 		version: `Version ${VERSION}`,
 		description: `${family}, a fork of ${from} by Abelardo Gonzalez, for jyc.dev`,
 	}
@@ -273,35 +415,61 @@ const write = async (font: Font, family: string, from: string, file: string) => 
 		if (!table) continue
 		for (const [key, value] of Object.entries(names)) table[key] = { en: value }
 	}
+	// the source Bold leaves it unset, and macOS reads it
+	if (style === 'Bold') font.tables.head.macStyle = 1
 	const otf = new Uint8Array(font.toArrayBuffer())
 	writeFileSync(`${DIR}/${file}.woff2`, await compress(otf))
-	// woff2 is web only: the otf installs in desktop apps
-	writeFileSync(`${DIR}/${file}.otf`, otf)
-	console.info(`${DIR}/${file}.woff2 + .otf: ${font.numGlyphs} glyphs`)
+	hint(toTrueType(otf), file)
+	console.info(`${DIR}/${file}.ttf: ${font.numGlyphs} glyphs`)
 }
 
 mkdirSync(DIR, { recursive: true })
-for (const { source, from, family, file, original, build } of [
+mkdirSync('tmp/fonts', { recursive: true })
+for (const { source, from, family, style, file, original, build, bolder } of [
 	{
 		source: 'OpenDyslexicMono-Regular',
 		from: 'OpenDyslexic Mono',
 		family: 'jyslexic Mono',
+		style: 'Regular',
 		file: 'jyslexic-mono',
 		original: 'opendyslexic-mono',
 		build: mono,
 	},
 	{
+		source: 'OpenDyslexicMono-Regular',
+		from: 'OpenDyslexic Mono',
+		family: 'jyslexic Mono',
+		style: 'Bold',
+		file: 'jyslexic-mono-bold',
+		build: mono,
+		bolder: MONO_BOLDER,
+	},
+	{
 		source: 'OpenDyslexic-Regular',
 		from: 'OpenDyslexic',
 		family: 'jyslexic',
+		style: 'Regular',
 		file: 'jyslexic',
 		original: 'opendyslexic',
 		build: proportional,
 	},
+	{
+		source: 'OpenDyslexic-Bold',
+		from: 'OpenDyslexic',
+		family: 'jyslexic',
+		style: 'Bold',
+		file: 'jyslexic-bold',
+		build: proportional,
+		bolder: BOLDER,
+	},
 ]) {
 	const { bytes, font } = load(`fonts/jyslexic/${source}.otf`)
+	// before the build: the mono cell fitting then narrows the widened glyphs back into their cell
+	if (bolder) thicken(font, bolder, build === mono)
 	build(font)
-	await write(font, family, from, file)
+	thicken(font, SLASH, build === mono, '/')
+	await write(font, family, from, file, style)
+	if (!original) continue
 	// the specimen page shows the untouched original next to the fork
 	writeFileSync(`${DIR}/${original}.woff2`, await compress(new Uint8Array(bytes)))
 
