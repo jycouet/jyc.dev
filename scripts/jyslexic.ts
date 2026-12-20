@@ -1,5 +1,7 @@
-// Builds jyslexic Mono and jyslexic, forks of OpenDyslexic Mono and OpenDyslexic: fonts/jyslexic/*.otf -> src/lib/fonts/*.woff2 + *.otf
+// Builds jyslexic Mono and jyslexic, forks of OpenDyslexic Mono and OpenDyslexic: fonts/jyslexic/*.otf -> src/lib/fonts/*.woff2 + *.ttf
+import { execFileSync } from 'node:child_process'
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { Font as Editor } from 'fonteditor-core'
 import opentype, { type Command, type Font } from 'opentype.js'
 import wawoff2 from 'wawoff2'
 
@@ -250,7 +252,82 @@ const proportional = (font: Font) => {
 	font.charToGlyph('\u00a0').advanceWidth = font.charToGlyph(' ').advanceWidth
 }
 
-const write = async (font: Font, family: string, from: string, file: string) => {
+const tablesOf = (bytes: Uint8Array) => {
+	const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength)
+	const tables = new Map<string, Uint8Array>()
+	for (let i = 0; i < view.getUint16(4); i++) {
+		const at = 12 + 16 * i
+		const offset = view.getUint32(at + 8)
+		tables.set(
+			String.fromCharCode(...bytes.subarray(at, at + 4)),
+			bytes.subarray(offset, offset + view.getUint32(at + 12)),
+		)
+	}
+	return tables
+}
+
+const checksum = (bytes: Uint8Array) => {
+	const padded = new Uint8Array(Math.ceil(bytes.length / 4) * 4)
+	padded.set(bytes)
+	const view = new DataView(padded.buffer)
+	let sum = 0
+	for (let i = 0; i < padded.length; i += 4) sum = (sum + view.getUint32(i)) >>> 0
+	return sum
+}
+
+const sfnt = (tables: Map<string, Uint8Array>) => {
+	const tags = [...tables.keys()].sort()
+	const pad = (n: number) => Math.ceil(n / 4) * 4
+	let size = 12 + 16 * tags.length
+	const offsets = tags.map((tag) => {
+		const at = size
+		size += pad(tables.get(tag)!.length)
+		return at
+	})
+	const out = new Uint8Array(size)
+	const view = new DataView(out.buffer)
+	const log2 = Math.floor(Math.log2(tags.length))
+	view.setUint32(0, 0x00010000)
+	view.setUint16(4, tags.length)
+	view.setUint16(6, 16 * 2 ** log2)
+	view.setUint16(8, log2)
+	view.setUint16(10, 16 * tags.length - 16 * 2 ** log2)
+	tags.forEach((tag, i) => {
+		const data = tables.get(tag)!.slice()
+		if (tag === 'head') new DataView(data.buffer).setUint32(8, 0)
+		out.set(data, offsets[i])
+		const at = 12 + 16 * i
+		for (let c = 0; c < 4; c++) out[at + c] = tag.charCodeAt(c)
+		view.setUint32(at + 4, checksum(data))
+		view.setUint32(at + 8, offsets[i])
+		view.setUint32(at + 12, data.length)
+	})
+	view.setUint32(offsets[tags.indexOf('head')] + 8, (0xb1b0afba - checksum(out)) >>> 0)
+	return out
+}
+
+// outlines to TrueType, keeping the otf's own tables (fonteditor-core would drop GSUB: liga, frac, locl)
+const toTrueType = (otf: Uint8Array) => {
+	const tables = tablesOf(otf)
+	const editor = Editor.create(Buffer.from(otf), { type: 'otf' })
+	const ttf = tablesOf(new Uint8Array(editor.write({ type: 'ttf' }) as ArrayBuffer))
+	tables.delete('CFF ')
+	for (const tag of ['glyf', 'loca', 'maxp', 'hhea', 'hmtx']) tables.set(tag, ttf.get(tag)!)
+	const head = tables.get('head')!.slice()
+	// short or long loca offsets, as written
+	head.set(ttf.get('head')!.subarray(50, 52), 50)
+	tables.set('head', head)
+	return sfnt(tables)
+}
+
+// opentype.js drops the CFF hints and the otf looked blurry on Windows: ttfautohint snaps the ttf to the pixels
+const hint = (ttf: Uint8Array, file: string) => {
+	const raw = `tmp/fonts/${file}.unhinted.ttf`
+	writeFileSync(raw, ttf)
+	execFileSync('ttfautohint', ['--windows-compatibility', raw, `${DIR}/${file}.ttf`])
+}
+
+const write = async (font: Font, family: string, from: string, file: string, style: string) => {
 	for (let i = 0; i < font.numGlyphs; i++) {
 		const glyph = font.glyphs.get(i)
 		const commands = glyph.path.commands
@@ -262,9 +339,9 @@ const write = async (font: Font, family: string, from: string, file: string) => 
 	const ps = family.replace(' ', '')
 	const names = {
 		fontFamily: family,
-		fullName: family,
-		postScriptName: `${ps}-Regular`,
-		uniqueID: `${ps}-Regular`,
+		fullName: style === 'Regular' ? family : `${family} ${style}`,
+		postScriptName: `${ps}-${style}`,
+		uniqueID: `${ps}-${style}`,
 		version: `Version ${VERSION}`,
 		description: `${family}, a fork of ${from} by Abelardo Gonzalez, for jyc.dev`,
 	}
@@ -273,20 +350,23 @@ const write = async (font: Font, family: string, from: string, file: string) => 
 		if (!table) continue
 		for (const [key, value] of Object.entries(names)) table[key] = { en: value }
 	}
+	// the source Bold leaves it unset, and macOS reads it
+	if (style === 'Bold') font.tables.head.macStyle = 1
 	const otf = new Uint8Array(font.toArrayBuffer())
-	writeFileSync(`${DIR}/${file}.woff2`, await compress(otf))
-	// unhinted: jyslexic-hint.py turns it into the desktop ttf
-	writeFileSync(`tmp/fonts/${file}.otf`, otf)
-	console.info(`${DIR}/${file}.woff2 + tmp/fonts/${file}.otf: ${font.numGlyphs} glyphs`)
+	// the site has no bold: only desktop apps get it, so they stop faking it from the regular
+	if (style === 'Regular') writeFileSync(`${DIR}/${file}.woff2`, await compress(otf))
+	hint(toTrueType(otf), file)
+	console.info(`${DIR}/${file}.ttf: ${font.numGlyphs} glyphs`)
 }
 
 mkdirSync(DIR, { recursive: true })
 mkdirSync('tmp/fonts', { recursive: true })
-for (const { source, from, family, file, original, build } of [
+for (const { source, from, family, style, file, original, build } of [
 	{
 		source: 'OpenDyslexicMono-Regular',
 		from: 'OpenDyslexic Mono',
 		family: 'jyslexic Mono',
+		style: 'Regular',
 		file: 'jyslexic-mono',
 		original: 'opendyslexic-mono',
 		build: mono,
@@ -295,16 +375,25 @@ for (const { source, from, family, file, original, build } of [
 		source: 'OpenDyslexic-Regular',
 		from: 'OpenDyslexic',
 		family: 'jyslexic',
+		style: 'Regular',
 		file: 'jyslexic',
 		original: 'opendyslexic',
+		build: proportional,
+	},
+	{
+		source: 'OpenDyslexic-Bold',
+		from: 'OpenDyslexic',
+		family: 'jyslexic',
+		style: 'Bold',
+		file: 'jyslexic-bold',
 		build: proportional,
 	},
 ]) {
 	const { bytes, font } = load(`fonts/jyslexic/${source}.otf`)
 	build(font)
-	await write(font, family, from, file)
+	await write(font, family, from, file, style)
 	// the specimen page shows the untouched original next to the fork
-	writeFileSync(`${DIR}/${original}.woff2`, await compress(new Uint8Array(bytes)))
+	if (original) writeFileSync(`${DIR}/${original}.woff2`, await compress(new Uint8Array(bytes)))
 
 	// the specimen page lists every character of the mono, one per cell
 	if (build !== mono) continue

@@ -22,6 +22,7 @@ declare module 'opentype.js' {
 	export type Font = {
 		numGlyphs: number
 		names: { windows?: Names; macintosh?: Names }
+		tables: { head: { macStyle: number } }
 		glyphs: { get(index: number): Glyph }
 		toArrayBuffer(): ArrayBuffer
 		hasChar(c: string): boolean

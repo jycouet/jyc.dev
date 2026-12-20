@@ -15,7 +15,7 @@
     "preview": "vite preview",
     "start": "node build",
     "atproto:publish": "node scripts/atproto-publish.ts",
-    "font:jyslexic": "node scripts/jyslexic.ts && uv run scripts/jyslexic-hint.py && oxfmt src/lib/fonts/*.chars.json",
+    "font:jyslexic": "node scripts/jyslexic.ts && oxfmt src/lib/fonts/*.chars.json",
     "logo": "node scripts/logo.ts",
     "dys": "node scripts/dys.ts"
   },
@@ -36,6 +36,7 @@
     "@vitejs/devtools-vitest": "^0.8.3",
     "@vitest/ui": "5.1.2",
     "eslint": "10.15.0",
+    "fonteditor-core": "^2.6.3",
     "jsonc-parser": "^3.3.1",
     "mdsvex": "1.2.0",
     "oxfmt": "0.80.0",
