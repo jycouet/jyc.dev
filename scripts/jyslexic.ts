@@ -169,6 +169,69 @@ const moveX = (commands: Command[], f: (x: number) => number) => {
 	for (const c of commands) for (const k of ['x', 'x1', 'x2'] as const) if (k in c) c[k] = f(c[k]!)
 }
 
+/** Font units added to every stroke of the Bold: the source Bold read light next to the regular. */
+const BOLDER = 24
+/** Font units added to the slash stroke: slanted, it read thinner than the stems. */
+const SLASH = 30
+
+// thickens every stroke by `strength`, half on each side: each point moves along the miter of its two edges
+const embolden = (commands: Command[], strength: number) => {
+	const sign = area(commands) > 0 ? 1 : -1
+	let contour: { c: Command; x: 'x' | 'x1' | 'x2'; y: 'y' | 'y1' | 'y2' }[] = []
+	const shift = () => {
+		const pts = contour.map(({ c, x, y }) => ({ x: c[x]!, y: c[y]! }))
+		const same = (a: number, b: number) => pts[a].x === pts[b].x && pts[a].y === pts[b].y
+		const unit = (a: number, b: number) => {
+			const dx = pts[b].x - pts[a].x
+			const dy = pts[b].y - pts[a].y
+			const l = Math.hypot(dx, dy)
+			return { x: dx / l, y: dy / l }
+		}
+		const n = pts.length
+		const moves = pts.map((_, i) => {
+			let p = (i - 1 + n) % n
+			while (p !== i && same(p, i)) p = (p - 1 + n) % n
+			let q = (i + 1) % n
+			while (q !== i && same(q, i)) q = (q + 1) % n
+			if (p === i || q === i) return { x: 0, y: 0 }
+			const a = unit(p, i)
+			const b = unit(i, q)
+			const d = 1 + a.x * b.x + a.y * b.y
+			// a near U-turn would shoot the point away
+			if (d < 0.0625) return { x: 0, y: 0 }
+			const k = (sign * strength) / 2 / d
+			return { x: (a.y + b.y) * k, y: -(a.x + b.x) * k }
+		})
+		contour.forEach(({ c, x, y }, i) => {
+			c[x] = c[x]! + moves[i].x
+			c[y] = c[y]! + moves[i].y
+		})
+		contour = []
+	}
+	for (const c of commands) {
+		if (c.type === 'Z') shift()
+		else if (c.type === 'C')
+			contour.push({ c, x: 'x1', y: 'y1' }, { c, x: 'x2', y: 'y2' }, { c, x: 'x', y: 'y' })
+		else if (c.type === 'Q') contour.push({ c, x: 'x1', y: 'y1' }, { c, x: 'x', y: 'y' })
+		else contour.push({ c, x: 'x', y: 'y' })
+	}
+	if (contour.length) shift()
+}
+
+// mono keeps its cell, the ink grows around its center; proportional glyphs widen, side bearings stay
+const thicken = (font: Font, strength: number, mono: boolean, only?: string) => {
+	for (let i = 0; i < font.numGlyphs; i++) {
+		const glyph = font.glyphs.get(i)
+		if (only && glyph.unicode !== only.codePointAt(0)) continue
+		const commands = glyph.path.commands
+		if (!commands.length) continue
+		embolden(commands, strength)
+		if (mono) continue
+		moveX(commands, (x) => x + strength / 2)
+		glyph.advanceWidth += strength
+	}
+}
+
 // lighter weighted feet, the change both forks share
 const feet = (commands: Command[], box: { x1: number; x2: number; y1: number }) => {
 	const foot = footAt(commands, (box.x1 + box.x2) / 2)
@@ -391,6 +454,8 @@ for (const { source, from, family, style, file, original, build } of [
 ]) {
 	const { bytes, font } = load(`fonts/jyslexic/${source}.otf`)
 	build(font)
+	if (style === 'Bold') thicken(font, BOLDER, build === mono)
+	thicken(font, SLASH, build === mono, '/')
 	await write(font, family, from, file, style)
 	// the specimen page shows the untouched original next to the fork
 	if (original) writeFileSync(`${DIR}/${original}.woff2`, await compress(new Uint8Array(bytes)))
