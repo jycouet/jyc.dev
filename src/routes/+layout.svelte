@@ -85,8 +85,8 @@
 </main>
 
 <footer>
-	<pre class="pagefoot"><span>jyc.dev</span><span>Personal · press <kbd>?</kbd></span><span
-			>[Page 1]</span
+	<pre class="pagefoot"><a href={route('/')}>jyc.dev</a><span>Personal</span><span
+			>press <kbd>?</kbd></span
 		></pre>
 	<p class="links">
 		<span><a href={profileUrl('jyc.dev')}>atmosphere</a><Clients compact /></span>

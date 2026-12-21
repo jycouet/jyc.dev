@@ -1,3 +1,5 @@
+import type { Attachment } from 'svelte/attachments'
+
 import blacksky from './assets/clients/blacksky.svg'
 import bluesky from './assets/clients/bluesky.svg'
 import mu from './assets/clients/mu.svg'
@@ -39,3 +41,15 @@ export const postUrl = (actor: string, rkey: string) => `${host()}/profile/${act
 /** A bsky.app link opened in the given app (the chosen one by default); any other link stays as is. */
 export const inClient = (url: string, id: ClientId = client.id) =>
 	url.startsWith(BSKY) ? host(id) + url.slice(BSKY.length) : url
+
+// data-bsky keeps the original, so a later pick still knows where the link pointed
+const BSKY_LINKS = `a[href^="${BSKY}/"], a[data-bsky]`
+
+/** Markdown links are static html: this keeps their bsky.app ones in the chosen app. */
+export const linksInClient: Attachment<HTMLElement> = (node) => {
+	const id = client.id
+	for (const a of node.querySelectorAll<HTMLAnchorElement>(BSKY_LINKS)) {
+		a.dataset.bsky ??= a.getAttribute('href')!
+		a.setAttribute('href', inClient(a.dataset.bsky, id))
+	}
+}

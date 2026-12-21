@@ -118,6 +118,7 @@ type OgPost = {
 	number: number
 	minutes: number
 	tags: string[]
+	draft?: boolean
 }
 
 const PAD = 80
@@ -168,7 +169,7 @@ export const postOg = (post: OgPost) => {
 	)
 
 	return memo(
-		`Request for Comments: ${rfc(post.number)}`,
+		`${post.draft ? 'Internet-Draft' : 'Request for Comments'}: ${rfc(post.number)}`,
 		monthYear(post.date),
 		[...titleSvg, ...abstractSvg],
 		[`${post.minutes} min read`, ...post.tags.slice(0, 2)].join(' · '),
