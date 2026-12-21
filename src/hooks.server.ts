@@ -41,6 +41,9 @@ export const handleRedirects: Handle = async ({ event, resolve }) => {
 	if (pathname === '/thumb-meta' || pathname.startsWith('/thumb-meta/')) {
 		redirect(301, '/')
 	}
+	if (pathname === '/blog/nobody-should-have-to-care') {
+		redirect(301, '/blog/atproto-a-la-carte')
+	}
 	const old = pathname.match(REGEX_OLD_BLOG)
 	if (old) redirect(301, `/blog/${old[1]}`)
 	const whtwnd = pathname.match(REGEX_WHTWND)
