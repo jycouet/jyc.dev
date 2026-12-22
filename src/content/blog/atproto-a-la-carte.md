@@ -3,6 +3,7 @@ title: atproto, à la carte
 date: 2026-12-22
 description: A comedian, a chef, a runner and a developer. Sounds like the beginning of a joke? Well... it's my family!
 tags: [atproto, kimbia, ux]
+bsky: https://bsky.app/profile/jyc.dev/post/3n5bpeo6wsc2b
 ---
 
 <script>
