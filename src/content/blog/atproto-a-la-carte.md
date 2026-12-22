@@ -1,9 +1,8 @@
 ---
 title: atproto, à la carte
-date: 2026-12-18
+date: 2026-12-22
 description: A comedian, a chef, a runner and a developer. Sounds like the beginning of a joke? Well... it's my family!
 tags: [atproto, kimbia, ux]
-draft: true
 ---
 
 <script>
@@ -20,7 +19,7 @@ I had a small app, 2 days old. You typed a Bluesky handle, I put the posts, repl
 
 3 days after the peacock, I was at [19,635 users](https://bsky.app/profile/jyc.dev/post/3lag7qxibx32m). Usually, my apps have... let's say... 100?
 
-This thing became [skyzoo.blue](https://skyzoo.jyc.dev), and it's how I discovered atproto, the tech under Bluesky. As a dev, I couldn't believe it. No account to create, nothing to import. You give me a handle, and paff, I can play with your public posts!
+This thing became [skyzoo.blue](https://skyzoo.jyc.dev) _(go on, find your animal, I'll wait!)_, and it's how I discovered atproto, the tech under Bluesky. As a dev, I couldn't believe it. No account to create, nothing to import. You give me a handle, and paff, I can play with your public posts!
 
 So in the same post as the peacock, very calmly, I added this.
 
@@ -107,7 +106,7 @@ To change the menu on his website, he has to ask the person managing his online 
 
 For Geoffrey it takes 2 clicks. For Alexis it takes 2 people!
 
-I'd love Alexis to be able to update it himself every week. Blento doesn't quite fit here. Maybe he needs something a bit more custom? I'm still looking... If you know something, ping me ;)
+I'd love Alexis to be able to update it himself every week. Blento doesn't quite fit here. Maybe he needs something a bit more custom? If you know something, ping me ;)
 
 ### The runner
 
@@ -158,6 +157,8 @@ The Atmosphere is complicated to explain. So, dear dev (me), stop explaining it!
 `Build experiences`. Sell the experience.
 
 If people love it, they will talk about it. Geoffrey did it with his husband, way better than me!
+
+<Didascalie cue="jyc, watching from distance">(His husband runs every week. Still no Kimbia. I say nothing... I wait.)</Didascalie>
 
 They don't need to solve data ownership.
 
